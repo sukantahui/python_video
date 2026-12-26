@@ -1,0 +1,32 @@
+# Python / Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Manim Generated Output & Caches
+media/
+partial_movie_files/
+Tex/
+
+# Generated Video & Audio Files (rebuilt on demand)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.mp3
+*.wav
+*.aac
+*.ogg
+*.flac
+
+# IDE / OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
