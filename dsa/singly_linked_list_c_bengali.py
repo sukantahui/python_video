@@ -18,6 +18,7 @@ from digital_logic_common import (
     RIGHT_X,
     export_srt_copies,
     load_audio_clips,
+    make_aligned_code_block,
     setup_scene_chrome,
 )
 
@@ -195,15 +196,16 @@ class SinglyLinkedListCBengali(Scene):
             clip_map,
         )
 
-        # --- Left Panel: 28-Line C Code + Highlight Bar + Complexity Card ---
-        code_mobs = VGroup()
-        code_ys: list[float] = []
-        for idx, (ln, col) in enumerate(C_LINES):
-            y = 1.98 - idx * 0.143
-            code_ys.append(y)
-            t = Text(ln, font="Consolas", font_size=8.0, color=col)
-            t.move_to(np.array([LEFT_X - 2.86 + t.width / 2.0, y, 0.0]))
-            code_mobs.add(t)
+        # --- Left Panel: 28-Line Indented C Code + Highlight Bar + Complexity Card ---
+        code_mobs, code_ys = make_aligned_code_block(
+            C_LINES,
+            LEFT_X,
+            1.98,
+            row_step=0.143,
+            font_size=7.9,
+            left_pad=2.90,
+            show_line_numbers=True,
+        )
 
         code_hl = RoundedRectangle(
             width=5.92, height=0.145, corner_radius=0.03, fill_color="#FFD166", fill_opacity=0.18, stroke_color="#FFD166", stroke_width=1.0

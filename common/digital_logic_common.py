@@ -325,6 +325,39 @@ def make_table_group(
     return grp, row_ys
 
 
+def make_aligned_code_block(
+    lines: list[tuple[str, str]],
+    center_x: float,
+    top_y: float,
+    row_step: float = 0.175,
+    font_size: float = 9.0,
+    left_pad: float = 2.86,
+    show_line_numbers: bool = True,
+) -> tuple[VGroup, list[float]]:
+    """Build an IDE-style code listing preserving leading indentation and returning (group, ys)."""
+    indent_step = font_size * 0.0095
+    num_x = center_x - left_pad + 0.08
+    code_origin_x = center_x - left_pad + (0.28 if show_line_numbers else 0.0)
+    grp = VGroup()
+    ys: list[float] = []
+
+    for idx, (raw, col) in enumerate(lines):
+        y = top_y - idx * row_step
+        ys.append(y)
+        if show_line_numbers:
+            ln_txt = Text(f"{idx + 1:02d}", font="Consolas", font_size=max(font_size - 1.2, 6.8), color="#56658A")
+            ln_txt.move_to(np.array([num_x, y, 0.0]))
+            grp.add(ln_txt)
+        spaces = len(raw) - len(raw.lstrip(" "))
+        stripped = raw.lstrip(" ")
+        if stripped:
+            t = Text(stripped, font="Consolas", font_size=font_size, color=col)
+            t.move_to(np.array([code_origin_x + spaces * indent_step + t.width / 2.0, y, 0.0]))
+            grp.add(t)
+
+    return grp, ys
+
+
 def make_table_row_hl(center_x: float, y: float, color: str = "#FFD166", height: float = 0.42) -> RoundedRectangle:
     """Create a glowing truth-table row highlight."""
     return RoundedRectangle(
