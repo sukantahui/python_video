@@ -36,15 +36,15 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
     "seg_01_intro": [
-        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.13),
-        ("আজ আমরা C language-এ Singly Linked List শিখবো।", 2.13, 5.95),
-        ("Array-তে memory পাশাপাশি থাকে,", 5.95, 8.37),
-        ("তাই মাঝখানে insert বা delete করতে অনেক element সরাতে হয়।", 8.37, 12.62),
-        ("কিন্তু Linked List-এ প্রতিটি Node heap memory-তে", 12.62, 17.66),
-        ("আলাদা জায়গায় থাকে এবং দুটি অংশ নিয়ে গঠিত:", 17.66, 20.47),
-        ("data ও পরের Node-এর address বা next pointer।", 20.47, 23.63),
-        ("সবার প্রথম Node-টিকে ধরে রাখে head pointer,", 23.63, 27.12),
-        ("আর শেষ Node-এর next থাকে NULL।", 27.12, 29.976),
+        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.37),
+        ("আজ আমরা C language-এ Singly Linked List শিখবো।", 2.37, 5.98),
+        ("Array-তে memory পাশাপাশি থাকে,", 5.98, 8.36),
+        ("তাই মাঝখানে insert বা delete করতে অনেক element সরাতে হয়।", 8.36, 12.39),
+        ("কিন্তু Linked List-এ প্রতিটি Node heap memory-তে", 12.39, 16.80),
+        ("আলাদা জায়গায় থাকে এবং দুটি অংশ নিয়ে গঠিত:", 16.80, 18.84),
+        ("data ও পরের Node-এর address বা next pointer।", 18.84, 22.15),
+        ("সবার প্রথম Node-টিকে ধরে রাখে head pointer,", 22.15, 25.31),
+        ("আর শেষ Node-এর next থাকে NULL।", 25.31, 27.864),
     ],
     "seg_02_insert_front": [
         ("প্রথমে দেখুন insertFront operation—যেমন শুরুতে 10 যোগ করা।", 0.00, 5.06),
@@ -54,13 +54,13 @@ SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
         ("কোনো loop না লাগায় insertFront-এর complexity মাত্র O(1)!", 17.20, 22.680),
     ],
     "seg_03_insert_end": [
-        ("এবার দেখুন insertEnd—যেমন শেষে 40 যোগ করা।", 0.00, 4.71),
-        ("নতুন Node n তৈরি করে তার next অংশে NULL রাখা হয়।", 4.71, 8.77),
-        ("এরপর temporary pointer t দিয়ে", 8.77, 11.66),
-        ("head থেকে এগিয়ে শেষ Node পর্যন্ত যেতে হয়,", 11.66, 14.68),
-        ("যতক্ষণ না t-এর next হয় NULL।", 14.68, 17.76),
-        ("শেষ Node-এ পৌঁছে t->next-কে নতুন Node n-এর সাথে", 17.76, 21.96),
-        ("যুক্ত করে দিলেই কাজ শেষ!", 21.96, 24.240),
+        ("এবার দেখুন insertEnd—যেমন শেষে 40 যোগ করা।", 0.00, 4.40),
+        ("নতুন Node n তৈরি করে তার next অংশে NULL রাখা হয়।", 4.40, 8.38),
+        ("এরপর temporary pointer t দিয়ে", 8.38, 11.11),
+        ("head থেকে এগিয়ে শেষ Node পর্যন্ত যেতে হয়,", 11.11, 13.95),
+        ("যতক্ষণ না t-এর next হয় NULL।", 13.95, 16.69),
+        ("শেষ Node-এ পৌঁছে t->next-কে নতুন Node n-এর সাথে", 16.69, 19.58),
+        ("যুক্ত করে দিলেই কাজ শেষ!", 19.58, 22.824),
     ],
     "seg_04_delete": [
         ("এবার মাঝখান থেকে Node 20 delete করার নিয়ম দেখুন।", 0.00, 4.57),
@@ -71,14 +71,14 @@ SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
         ("সবশেষে free ফাংশন দিয়ে Node 20-এর memory মুক্ত করা হয়!", 17.17, 21.936),
     ],
     "seg_05_reverse": [
-        ("এবার সবচেয়ে জনপ্রিয় ইন্টারভিউ প্রশ্ন—", 0.00, 2.50),
-        ("3-Pointer পদ্ধতিতে Linked List Reverse করা।", 2.50, 5.54),
-        ("তিনটি pointer লাগে: prev=NULL, curr=head আর next।", 5.54, 11.60),
-        ("প্রথম কাজ হলো next-এ পরের Node বাঁচিয়ে রাখা,", 11.60, 15.58),
-        ("তারপর curr-এর next ঘুরিয়ে prev-এর দিকে দেওয়া,", 15.58, 18.86),
-        ("এবং prev ও curr-কে এক ধাপ এগিয়ে নেওয়া।", 18.86, 21.62),
-        ("এভাবে curr যখন NULL হয়, prev থাকে নতুন প্রথম Node 40-তে—", 21.62, 26.44),
-        ("তাই head = prev করলেই পুরো list উল্টে যায়!", 26.44, 30.048),
+        ("এবার সবচেয়ে জনপ্রিয় ইন্টারভিউ প্রশ্ন—", 0.00, 2.27),
+        ("3-Pointer পদ্ধতিতে Linked List Reverse করা।", 2.27, 5.66),
+        ("তিনটি pointer লাগে: prev=NULL, curr=head আর next।", 5.66, 11.52),
+        ("প্রথম কাজ হলো next-এ পরের Node বাঁচিয়ে রাখা,", 11.52, 15.69),
+        ("তারপর curr-এর next ঘুরিয়ে prev-এর দিকে দেওয়া,", 15.69, 18.67),
+        ("এবং prev ও curr-কে এক ধাপ এগিয়ে নেওয়া।", 18.67, 21.61),
+        ("এভাবে curr যখন NULL হয়, prev থাকে নতুন প্রথম Node 40-তে—", 21.61, 26.63),
+        ("তাই head = prev করলেই পুরো list উল্টে যায়!", 26.63, 30.048),
     ],
     "seg_06_complexity": [
         ("তাহলে Linked List-এ শুরুতে insert হয় O(1) সময়ে,", 0.00, 4.56),
@@ -331,7 +331,7 @@ class SinglyLinkedListCBengali(Scene):
         self.play(FadeIn(n40, scale=0.75), FadeIn(n_ptr), run_time=0.85)
         ui["set_mode_vars"]("1. malloc Node n (40) with n->next = NULL", "#FFD166", "n = 0x412 (n->next = NULL)")
 
-        ui["wait_until"](t0 + 8.6)
+        ui["wait_until"](t0 + 8.3)
         hl_line(10, "#FFD166")
         t_ptr = make_ptr_tag("t", p10_final, "#4ECDC4", above=False, y_off=0.88)
         self.play(FadeIn(t_ptr), run_time=0.5)
@@ -340,7 +340,7 @@ class SinglyLinkedListCBengali(Scene):
         self.play(Transform(t_ptr, make_ptr_tag("t", p30, "#4ECDC4", above=False, y_off=0.88)), run_time=0.65)
         ui["set_mode_vars"]("2. Traverse t from head until t->next == NULL (at Node 30)", "#C792EA", "t = 0x308 (t->next == NULL!)")
 
-        ui["wait_until"](t0 + 17.6)
+        ui["wait_until"](t0 + 16.6)
         hl_line(12, "#C3E88D")
         self.play(FadeOut(e_30_null), FadeOut(n_ptr), null_box.animate.move_to(p_null_end), run_time=0.55)
         self.remove(e_30_null, n_ptr)
@@ -476,7 +476,7 @@ class SinglyLinkedListCBengali(Scene):
         )
 
         # Finalize: head = prev (40)
-        ui["wait_until"](t0 + 25.0)
+        ui["wait_until"](t0 + 26.0)
         hl_line(26, "#4ECDC4")
         self.play(
             Transform(head_ptr, make_ptr_tag("head", p40_r, "#FFD166", above=True, y_off=0.68)),
