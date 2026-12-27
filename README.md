@@ -7,7 +7,8 @@ Python & Manim Community (`v0.22.1`) animation suite producing 4K (`3840x2160`, 
 ## Folder Structure
 
 - `dsa/` — Data Structures & Algorithms tutorials (`.py`, `.srt`, `.md`):
-  - `singly_linked_list_c_bengali.py`, `avl_tree_bengali.py`, `queue_c_bengali.py`, `circular_queue_c_bengali.py`, `bst_delete*.py`, `binary_tree.py`
+  - `singly_linked_list_c_bengali.py`, `avl_tree_bengali.py`, `queue_c_bengali.py`, `circular_queue_c_bengali.py`, `bst_delete*.py`, `binary_tree.py`, `graph_c_bengali.py`, `insertion_sort_c_bengali.py`
+- `excel/` — Microsoft Excel Formula & Function tutorials in Bengali (`.py`, `.srt`, `.md`)
 - `digital_electronics/` — Digital Logic & Electronics tutorials (`.py`, `.srt`):
   - `flip_flop_bengali.py`, `sr_latch_nand_bengali.py`, `sr_flipflop_clock_nand_bengali.py`, `jk_flipflop_race_around_bengali.py`, `clock_triggering_bengali.py`, `master_slave_jk_bengali.py`, `encoder_bengali.py`, `priority_encoder_bengali.py`
 - `branding/` — YouTube Intros, Outros, Logo Animations & Music:
