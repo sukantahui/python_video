@@ -44,43 +44,43 @@ SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
         ("এরপর Unsorted দিক থেকে key তুলে বাঁদিকে ঠিক জায়গায় বসাই।", 16.63, 23.184),
     ],
     "seg_02_code_shift": [
-        ("এবার C কোড ও Shift বনাম Swap পার্থক্য বুঝে নিই।", 0.00, 3.93),
-        ("লুপ চলে i = 1 থেকে n পর্যন্ত।", 3.93, 7.15),
-        ("প্রথমে key = a[i]-তে বর্তমান মানটি আলাদা তুলে রাখা হয়।", 7.15, 12.36),
-        ("তারপর while লুপে বাঁদিকের বড় উপাদানগুলো এক ঘর ডানদিকে shift হয়,", 12.36, 18.87),
-        ("কোনো swap নয়!", 18.87, 20.41),
-        ("Swap-এ ৩টি write লাগে, কিন্তু shift-এ মাত্র ১টি write—", 20.41, 25.12),
-        ("তাই মেমোরি ও cache-এ Insertion Sort অনেক দ্রুত।", 25.12, 28.96),
-        ("শেষে ফাঁকা জায়গায় key বসিয়ে দেওয়া হয়।", 28.96, 31.800),
+        ("এবার C কোড ও Shift বনাম Swap পার্থক্য বুঝে নিই।", 0.00, 4.07),
+        ("লুপ চলে i = 1 থেকে n পর্যন্ত।", 4.07, 7.24),
+        ("প্রথমে key = a[i]-তে বর্তমান মানটি আলাদা তুলে রাখা হয়।", 7.24, 11.95),
+        ("তারপর while লুপে বাঁদিকের বড় উপাদানগুলো এক ঘর ডানদিকে shift হয়,", 11.95, 18.37),
+        ("কোনো swap নয়!", 18.37, 19.90),
+        ("Swap-এ 3 writes লাগে, কিন্তু shift-এ মাত্র 1 write—", 19.90, 24.23),
+        ("তাই মেমোরি ও cache-এ Insertion Sort অনেক দ্রুত।", 24.23, 28.13),
+        ("শেষে ফাঁকা জায়গায় key বসিয়ে দেওয়া হয়।", 28.13, 31.056),
     ],
     "seg_03_trace_early": [
-        ("চলুন [29, 10, 14, 37, 13] অ্যারেতে লাইভ ট্রেস দেখি।", 0.00, 5.70),
-        ("শুরুতে 29 বাঁদিকে Sorted।", 5.70, 8.21),
-        ("Pass 1: i = 1, key = 10।", 8.21, 12.33),
-        ("বাঁদিকের 29 > 10 হওয়ায় 29 ডানদিকে shift হলো,", 12.33, 17.29),
-        ("আর 10 বসলো index 0-তে: [10, 29]।", 17.29, 21.64),
-        ("Pass 2: i = 2, key = 14।", 21.64, 25.82),
-        ("29 বড় বলে ডানদিকে shift হলো;", 25.82, 28.52),
-        ("10 ছোট হওয়ায় লুপ থামলো—", 28.52, 31.04),
-        ("14 বসলো index 1-এ; এখন Sorted: [10, 14, 29]।", 31.04, 36.072),
+        ("চলুন [29, 10, 14, 37, 13] অ্যারেতে লাইভ ট্রেস দেখি।", 0.00, 6.96),
+        ("শুরুতে 29 বাঁদিকে Sorted।", 6.96, 9.74),
+        ("Pass 1: i = 1, key হলো 10।", 9.74, 14.28),
+        ("বাঁদিকের 29, 10-এর চেয়ে বড়—তাই 29 ডানদিকে shift হলো,", 14.28, 19.97),
+        ("আর 10 বসলো index 0-তে: [10, 29]।", 19.97, 24.53),
+        ("Pass 2: i = 2, key হলো 14।", 24.53, 28.68),
+        ("29 বড় বলে ডানদিকে shift হলো;", 28.68, 31.99),
+        ("10 ছোট হওয়ায় লুপ থামলো—", 31.99, 34.61),
+        ("14 বসলো index 1-এ; এখন Sorted: [10, 14, 29]।", 34.61, 40.824),
     ],
     "seg_04_trace_late": [
-        ("Pass 3 দেখুন: i = 3, key = 37।", 0.00, 4.35),
-        ("29 ছোট হওয়ায় প্রথম তুলনাতেই while লুপ থেমে গেল—", 4.35, 11.18),
-        ("একটিও shift লাগলো না! একেই বলে Adaptive ধর্ম।", 11.18, 13.49),
-        ("এবার শেষ Pass 4: i = 4, key = 13।", 13.49, 18.31),
-        ("37, 29 এবং 14—সবাই 13-এর চেয়ে বড় বলে ডানদিকে shift হলো।", 18.31, 24.49),
-        ("10-এর পর ফাঁকা index 1-এ 13 বসলো।", 24.49, 27.56),
-        ("পুরো অ্যারে Sorted: [10, 13, 14, 29, 37]!", 27.56, 33.168),
+        ("Pass 3 দেখুন: i = 3, key হলো 37।", 0.00, 4.48),
+        ("29 ছোট হওয়ায় প্রথম তুলনাতেই while লুপ থেমে গেল—", 4.48, 11.15),
+        ("একটিও shift লাগলো না! একেই বলে Adaptive ধর্ম।", 11.15, 13.70),
+        ("এবার শেষ Pass 4: i = 4, key হলো 13।", 13.70, 19.09),
+        ("37, 29 এবং 14—তিনজনই 13-এর চেয়ে বড় বলে ডানদিকে shift হলো।", 19.09, 25.78),
+        ("10-এর পর ফাঁকা index 1-এ 13 বসলো।", 25.78, 29.38),
+        ("পুরো অ্যারে Sorted: [10, 13, 14, 29, 37]!", 29.38, 35.040),
     ],
     "seg_05_complexity_qr": [
-        ("এখন Complexity ও বৈশিষ্ট্য দেখে নিই।", 0.00, 2.47),
-        ("অ্যারে সাজানো থাকলে Best Case Time O(n)—while লুপ চলে না!", 2.47, 9.01),
-        ("উল্টো সাজানো থাকলে Worst Case O(n^2)।", 9.01, 12.98),
-        ("এটি In-place বলে Space মাত্র O(1),", 12.98, 16.59),
-        ("এবং ক্রম বজায় রাখে বলে Stable ও Online algorithm।", 16.59, 21.65),
-        ("পূর্ণ C কোড ও কুইজের জন্য QR কোড স্ক্যান করুন,", 21.65, 27.08),
-        ("অথবা codernaccotax.co.in ভিজিট করুন। ধন্যবাদ!", 27.08, 32.304),
+        ("এখন Complexity ও বৈশিষ্ট্য দেখে নিই।", 0.00, 2.48),
+        ("অ্যারে সাজানো থাকলে Best Case Time O(n)—while লুপ চলে না!", 2.48, 9.17),
+        ("উল্টো সাজানো থাকলে Worst Case O(n^2)।", 9.17, 13.35),
+        ("এটি In-place বলে Space মাত্র O(1),", 13.35, 16.97),
+        ("এবং ক্রম বজায় রাখে বলে Stable ও Online algorithm।", 16.97, 22.09),
+        ("পূর্ণ C কোড ও কুইজের জন্য QR কোড স্ক্যান করুন,", 22.09, 27.28),
+        ("অথবা codernaccotax.co.in ভিজিট করুন। ধন্যবাদ!", 27.28, 33.000),
     ],
 }
 
@@ -315,14 +315,14 @@ class InsertionSortCBengali(Scene):
         ui["wait_until"](t0 + 7.2)
         hl(2, "#FFD166")
         set_rule("Step 1: key = a[i] stores value safely in register", "#FFD166")
-        ui["wait_until"](t0 + 12.5)
+        ui["wait_until"](t0 + 12.0)
         hl(5, "#F78C6C")
         ui["set_mode_vars"]("while (j >= 0 && a[j] > key) -> Shift bigger right!", "#F78C6C", "a[j + 1] = a[j] overwrites right slot (no temp swap)")
-        ui["wait_until"](t0 + 20.4)
+        ui["wait_until"](t0 + 19.9)
         hl(6, "#C3E88D")
         set_rule("Swap = 3 Writes  |  Shift = ONLY 1 Write (~3x fewer!)", "#C3E88D")
         ui["set_trace"]("Fewer memory writes -> Fast L1 CPU Cache performance!", "#C3E88D")
-        ui["wait_until"](t0 + 28.8)
+        ui["wait_until"](t0 + 28.1)
         hl(9, "#FFD166")
         ui["wait_until"](t_end)
 
@@ -333,31 +333,31 @@ class InsertionSortCBengali(Scene):
         ui["set_mode_vars"]("Input: [29, 10, 14, 37, 13] | Start Pass 1 (i=1)", "#7CE0F7", "Sorted = [29]  |  Unsorted = [10, 14, 37, 13]")
 
         # Pass 1: key = 10
-        ui["wait_until"](t0 + 8.3)
+        ui["wait_until"](t0 + 9.8)
         k1 = pick_key(1, 10)
         set_rule("Pass 1: key = 10 | Compare a[0]=29 > 10 -> TRUE!", "#FFD166")
-        ui["wait_until"](t0 + 12.4)
+        ui["wait_until"](t0 + 16.2)
         shift_right(0)
         ui["set_mode_vars"]("29 shifted right to [1] -> j becomes -1 (stop)", "#C3E88D", "Gap is now at index [0]")
-        ui["wait_until"](t0 + 17.3)
+        ui["wait_until"](t0 + 20.0)
         place_key(k1, 0, 1)
         set_rule("Pass 1 Done: Placed 10 at [0] -> [10, 29 | 14, 37, 13]", "#C3E88D")
         ui["set_trace"]("Sorted Prefix: [ 10, 29 ]  (1 shift)", "#C3E88D")
 
         # Pass 2: key = 14
-        ui["wait_until"](t0 + 21.7)
+        ui["wait_until"](t0 + 24.6)
         k2 = pick_key(2, 14)
         set_rule("Pass 2: key = 14 | Check a[1]=29 > 14 -> TRUE!", "#FFD166")
-        ui["wait_until"](t0 + 25.8)
+        ui["wait_until"](t0 + 28.7)
         shift_right(1)
-        ui["wait_until"](t0 + 28.5)
+        ui["wait_until"](t0 + 32.0)
         self.play(
             code_hl.animate.move_to(np.array([LEFT_X, code_ys[5], 0.0])).set_stroke("#F78C6C").set_fill("#F78C6C", opacity=0.18),
             j_ptr.animate.move_to(np.array([slots_xs[0], ARR_Y - 0.78, 0.0])),
             run_time=0.40,
         )
         set_rule("Check a[0]=10 > 14 -> FALSE! While-loop stops early", "#7CE0F7")
-        ui["wait_until"](t0 + 31.1)
+        ui["wait_until"](t0 + 34.6)
         place_key(k2, 1, 2)
         ui["set_mode_vars"]("Pass 2 Done: Placed 14 at [1] -> [10, 14, 29]", "#C3E88D", "Only 1 shift needed because 10 <= 14!")
         ui["set_trace"]("Sorted Prefix: [ 10, 14, 29 ]  (2 shifts total)", "#C3E88D")
@@ -375,21 +375,21 @@ class InsertionSortCBengali(Scene):
             run_time=0.38,
         )
         set_rule("Pass 3: a[2]=29 > 37 is FALSE! -> 0 Shifts!", "#C3E88D")
-        ui["wait_until"](t0 + 7.5)
+        ui["wait_until"](t0 + 8.0)
         place_key(k3, 3, 3)
         ui["set_mode_vars"]("ADAPTIVE: Already-in-order items take O(1) per pass!", "#C3E88D", "Sorted Prefix: [10, 14, 29, 37]")
         ui["set_trace"]("Sorted Prefix: [ 10, 14, 29, 37 ]  (0 shifts in Pass 3!)", "#C3E88D")
 
         # Pass 4: key = 13 -> shift 37, 29, 14
-        ui["wait_until"](t0 + 13.5)
+        ui["wait_until"](t0 + 13.8)
         k4 = pick_key(4, 13)
         set_rule("Pass 4: key = 13 | Compare backward & shift > 13", "#FFD166")
-        ui["wait_until"](t0 + 18.3)
+        ui["wait_until"](t0 + 19.2)
         shift_right(3)
         shift_right(2)
         shift_right(1)
         ui["set_mode_vars"]("Shifted 37, 29, 14 right -> Stop at a[0]=10 (< 13)", "#F78C6C", "Gap opened at index [1]")
-        ui["wait_until"](t0 + 24.5)
+        ui["wait_until"](t0 + 25.8)
         place_key(k4, 1, 4)
         set_key_lbl("KEY = Done!")
         set_rule("ALL SORTED: [ 10, 13, 14, 29, 37 ]", "#C3E88D")
