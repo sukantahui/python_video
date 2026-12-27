@@ -43,12 +43,12 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
     "seg_01_if_and_or": [
-        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 1.93),
-        ("আজ এক্সেল ফাংশনস Part 2: Logical ও Conditional ফাংশন।", 1.93, 7.06),
-        ("IF-এর ৩টি অংশ: condition, value_if_true, value_if_false।", 7.06, 14.37),
-        ("=IF(C2>=40, \"Pass\", \"Fail\") -> Amit 85 (Pass), Suman 34 (Fail)!", 14.37, 25.76),
-        ("AND দিয়ে দুই শর্ত চেক: Score>=40 এবং Attend>=75।", 25.76, 35.25),
-        ("Neha 91 পেলেও Attend 65 বলে Short%; OR দিলে ১টি সত্যই যথেষ্ট!", 35.25, 42.696),
+        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.00),
+        ("আজ এক্সেল ফাংশনস Part 2: Logical ও Conditional ফাংশন।", 2.00, 7.78),
+        ("IF-এর ৩টি অংশ: condition, value_if_true, value_if_false।", 7.78, 14.93),
+        ("=IF(C2>=40, \"Pass\", \"Fail\") -> Amit 85 (Pass), Suman 34 (Fail)!", 14.93, 26.90),
+        ("AND দিয়ে দুই শর্ত চেক: Score>=40 এবং Attend>=75।", 26.90, 37.50),
+        ("Neha 91 পেলেও Attend 65 বলে Short%; OR দিলে ১টি সত্যই যথেষ্ট!", 37.50, 46.032),
     ],
     "seg_02_ifs_branching": [
         ("একাধিক গ্রেডে Nested IF পড়া খুব কঠিন।", 0.00, 6.28),
@@ -62,11 +62,11 @@ SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
         ("ভুল না থাকলে আসল ফল, এরর এলে পরিষ্কার মেসেজ বা 0 দেখাবে।", 15.74, 27.048),
     ],
     "seg_04_sumif_countif": [
-        ("এবার Conditional গণনা: COUNTIF ও SUMIF!", 0.00, 4.86),
-        ("=COUNTIF(B2:B6, \"IT\") -> B কলামে মোট IT ছাত্র = 2।", 4.86, 13.32),
-        ("=SUMIF(B2:B6, \"Sales\", C2:C6) -> Sales-এর মোট Score = 136।", 13.32, 25.30),
-        ("COUNTIFS ও SUMIFS-এ সাবধান—sum_range সবার প্রথমে বসে!", 25.30, 33.71),
-        ("=SUMIFS(C2:C6, B2:B6,\"IT\", D2:D6,\">=75\") -> Amit=85, COUNTIFS=1!", 33.71, 43.464),
+        ("এবার Conditional গণনা: COUNTIF ও SUMIF!", 0.00, 4.50),
+        ("=COUNTIF(B2:B6, \"IT\") -> B কলামে মোট IT ছাত্র = 2।", 4.50, 13.65),
+        ("=SUMIF(B2:B6, \"Sales\", C2:C6) -> Sales-এর মোট Score = 136।", 13.65, 24.60),
+        ("COUNTIFS ও SUMIFS-এ সাবধান—sum_range সবার প্রথমে বসে!", 24.60, 33.12),
+        ("=SUMIFS(C2:C6, B2:B6,\"IT\", D2:D6,\">=75\") -> Amit=85, COUNTIFS=1!", 33.12, 42.648),
     ],
     "seg_05_summary_qr": [
         ("Part 2 সারাংশ: IF (একক শর্ত), AND (সব সত্য), OR (যেকোনো ১টি),", 0.00, 9.45),
@@ -179,13 +179,13 @@ class ExcelLogicalConditionalBengali(Scene):
             FadeIn(VGroup(ui["mode_pill"], ui["mode_txt"], ui["vars_pill"], ui["vars_txt"], ui["trace_box"], ui["trace_text"])),
             run_time=1.0,
         )
-        ui["wait_until"](t0 + 14.3)
+        ui["wait_until"](t0 + 14.9)
         hl(1, "#C3E88D")
         update_excel_cell(self, cells, ("E", 2), "Pass", text_color="#C3E88D", fill_color="#142A24", stroke_color="#C3E88D", font_size=7.8)
         update_excel_cell(self, cells, ("E", 4), "Fail", text_color="#FF6B6B", fill_color="#2E1318", stroke_color="#FF6B6B", font_size=7.8)
         ui["set_mode_vars"]("IF(C2>=40): Amit 85 -> Pass  |  Suman 34 -> Fail", "#C3E88D", "Single test evaluates True branch vs False branch")
 
-        ui["wait_until"](t0 + 25.8)
+        ui["wait_until"](t0 + 26.9)
         hl(2, "#FFD166")
         set_formula_bar(self, fbar, "E5", '=IF(AND(C5>=40,D5>=75),"Pass","Short%")', "#FFD166")
         neha_box = make_range_box(cells, ("C", 5), ("D", 5), color="#FFD166")
@@ -230,18 +230,18 @@ class ExcelLogicalConditionalBengali(Scene):
         dept_box = make_range_box(cells, ("B", 2), ("B", 6), color="#7CE0F7")
         self.play(Create(dept_box), run_time=0.4)
 
-        ui["wait_until"](t0 + 4.9)
+        ui["wait_until"](t0 + 4.5)
         hl(13, "#7CE0F7")
         set_formula_bar(self, fbar, "B7", '=COUNTIF(B2:B6, "IT")', "#7CE0F7")
         update_excel_cell(self, cells, ("B", 7), "2", text_color="#7CE0F7", fill_color="#102238", stroke_color="#7CE0F7", font_size=8.2)
 
-        ui["wait_until"](t0 + 13.3)
+        ui["wait_until"](t0 + 13.6)
         hl(14, "#C3E88D")
         set_formula_bar(self, fbar, "D7", '=SUMIF(B2:B6, "Sales", C2:C6)', "#C3E88D")
         update_excel_cell(self, cells, ("D", 7), "136", text_color="#C3E88D", fill_color="#142A24", stroke_color="#C3E88D", font_size=8.2)
         ui["set_mode_vars"]("Sales: Riya 62 + Raj 74 = 136  |  sum_range LAST", "#C3E88D", "COUNTIF('IT') = 2 (Amit & Suman)")
 
-        ui["wait_until"](t0 + 25.3)
+        ui["wait_until"](t0 + 24.6)
         hl(15, "#FFD166")
         set_formula_bar(self, fbar, "D8", '=SUMIFS(C2:C6,B2:B6,"IT",D2:D6,">=75")', "#FFD166")
         update_excel_cell(self, cells, ("B", 8), "1", text_color="#FFD166", fill_color="#2E240B", stroke_color="#FFD166", font_size=8.2)
