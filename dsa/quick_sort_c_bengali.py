@@ -36,13 +36,13 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
     "seg_01_intro": [
-        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 1.96),
-        ("আজ আমরা C প্রোগ্রামিংয়ে Quick Sort শিখবো।", 1.96, 4.85),
-        ("এটিও Divide and Conquer পদ্ধতিতে কাজ করে,", 4.85, 7.74),
-        ("তবে এর শক্তি হলো Partitioning এবং In-place sorting—", 7.74, 12.05),
-        ("অর্থাৎ বাড়তি কোনো বড় অ্যারে লাগে না!", 12.05, 14.96),
-        ("একটি Pivot-কে তার সঠিক অবস্থানে বসাই,", 14.96, 20.36),
-        ("যাতে বাঁদিকে ছোট ও ডানদিকে বড় সংখ্যা থাকে।", 20.36, 24.672),
+        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.04),
+        ("আজ আমরা C প্রোগ্রামিংয়ে Quick Sort শিখবো।", 2.04, 5.02),
+        ("এটিও Divide and Conquer পদ্ধতিতে কাজ করে,", 5.02, 8.07),
+        ("তবে এর শক্তি হলো Partitioning এবং In-place sorting—", 8.07, 11.77),
+        ("অর্থাৎ বাড়তি কোনো বড় অ্যারে লাগে না!", 11.77, 14.28),
+        ("একটি Pivot-কে তার সঠিক অবস্থানে বসাই,", 14.28, 20.01),
+        ("যাতে বাঁদিকে ছোট ও ডানদিকে বড় সংখ্যা থাকে।", 20.01, 23.952),
     ],
     "seg_02_partition_algo": [
         ("কোডে Lomuto Partition দেখুন: শেষ উপাদানটি pivot,", 0.00, 4.83),
@@ -60,19 +60,19 @@ SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
         ("শেষে 80 ও 50 swap হয়ে pivot 50 index 3-এ বসলো!", 24.59, 31.848),
     ],
     "seg_04_recurse": [
-        ("এবার দুই ভাগে Recursion চলে!", 0.00, 1.69),
-        ("বাঁদিকে [40, 10, 30]-এ pivot 30 নিলে", 1.69, 5.63),
-        ("10 ছোট ও 40 বড় বলে হয় [10, 30, 40]।", 5.63, 10.91),
-        ("এখানে 30 সঠিক স্থানে বসলো।", 10.91, 13.07),
-        ("ডানদিকে [90, 80]-এ pivot 80 নিলে swap হয়ে হয় [80, 90]।", 13.07, 18.88),
-        ("পুরো অ্যারে Sorted: 10, 30, 40, 50, 80, 90!", 18.88, 25.152),
+        ("এবার দুই ভাগে Recursion চলে!", 0.00, 1.73),
+        ("বাঁদিকে [40, 10, 30]-এ pivot 30 নিলে", 1.73, 5.14),
+        ("10 ছোট ও 40 বড় বলে হয় [10, 30, 40]।", 5.14, 10.04),
+        ("এখানে 30 সঠিক স্থানে বসলো।", 10.04, 12.35),
+        ("ডানদিকে [90, 80]-এ pivot 80 নিলে swap হয়ে হয় [80, 90]।", 12.35, 18.41),
+        ("পুরো অ্যারে Sorted: 10, 30, 40, 50, 80, 90!", 18.41, 23.832),
     ],
     "seg_05_complexity": [
-        ("Best ও Average ক্ষেত্রে Quick Sort-এর Time O(n log n)—", 0.00, 4.62),
-        ("আর In-place বলে Space মাত্র O(log n)!", 4.62, 8.07),
-        ("তবে সাজানো অ্যারেতে খারাপ pivot পড়লে Worst Case O(n^2);", 8.07, 13.82),
-        ("তাই Randomized Pivot ব্যবহার করা হয়।", 13.82, 16.31),
-        ("www.codernaccotax.co.in-এ আরও শিখুন। ধন্যবাদ!", 16.31, 23.064),
+        ("Best ও Average ক্ষেত্রে Quick Sort-এর Time O(n log n)—", 0.00, 5.11),
+        ("আর In-place বলে Space মাত্র O(log n)!", 5.11, 9.45),
+        ("তবে সাজানো অ্যারেতে খারাপ pivot পড়লে Worst Case O(n^2);", 9.45, 15.65),
+        ("তাই Randomized Pivot ব্যবহার করা হয়।", 15.65, 18.09),
+        ("www.codernaccotax.co.in-এ আরও শিখুন। ধন্যবাদ!", 18.09, 24.504),
     ],
 }
 
@@ -293,7 +293,7 @@ class QuickSortCBengali(Scene):
         ui["set_status"]("Recursion: Sort Left [40, 10, 30] & Right [90, 80]", "#7CE0F7")
         hl(18, "#7CE0F7")
         self.play(FadeOut(i_tag), FadeOut(j_tag), FadeOut(piv_tag), run_time=0.35)
-        ui["wait_until"](t0 + 5.5)
+        ui["wait_until"](t0 + 5.1)
 
         # Left [40, 10, 30]: pivot = 30 -> swap 40 & 10 stays/moves, lock 30 at idx 1 -> [10, 30, 40]
         swap_cells(0, 1)  # [10, 40, 30]
@@ -302,7 +302,7 @@ class QuickSortCBengali(Scene):
         lock_pivot(0)
         lock_pivot(2)
         ui["set_mode_vars"]("Left [40,10,30] (pivot=30) -> [10, 30, 40]", "#4ECDC4", "Index 0, 1, 2 sorted: [ 10, 30, 40 ]")
-        ui["wait_until"](t0 + 13.0)
+        ui["wait_until"](t0 + 12.3)
 
         # Right [90, 80]: pivot = 80 -> swap(4, 5) -> [80, 90]
         hl(19, "#7CE0F7")
@@ -320,7 +320,7 @@ class QuickSortCBengali(Scene):
         ui["set_mode_vars"]("Avg: O(n log n) | Worst: O(n^2) -> Use Random Pivot!", "#FFD166", "Space: O(log n) In-Place Stack  |  Unstable Sort")
         ui["set_trace"]("Visit www.codernaccotax.co.in for more C & DSA tutorials!", "#FFD166")
         self.play(Circumscribe(comp_box, color="#4ECDC4"), run_time=1.2)
-        ui["wait_until"](t0 + 16.2)
+        ui["wait_until"](t0 + 18.0)
         self.play(Circumscribe(ui["brand_ur"], color="#7CE0F7"), run_time=1.0)
         ui["wait_until"](t_end + 0.7)
 

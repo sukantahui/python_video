@@ -36,12 +36,12 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
     "seg_01_intro": [
-        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 1.94),
-        ("আজ আমরা C প্রোগ্রামিংয়ে Binary Search শিখবো।", 1.94, 5.52),
-        ("Linear Search-এ প্রতিটি ঘর একে একে খুঁজতে হয়,", 5.52, 9.31),
-        ("কিন্তু Binary Search-এর শর্ত—অ্যারেটি Sorted হতে হবে!", 9.31, 14.81),
-        ("এখানে দুটি pointer থাকে: low = 0 এবং high = n - 1।", 14.81, 20.96),
-        ("প্রতি ধাপে মাঝখানের mid বের করে অর্ধেক অ্যারে বাদ দিই।", 20.96, 25.944),
+        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 1.96),
+        ("আজ আমরা C প্রোগ্রামিংয়ে Binary Search শিখবো।", 1.96, 5.05),
+        ("Linear Search-এ প্রতিটি ঘর একে একে খুঁজতে হয়,", 5.05, 8.25),
+        ("কিন্তু Binary Search-এর শর্ত—অ্যারেটি Sorted হতে হবে!", 8.25, 13.89),
+        ("এখানে দুটি pointer থাকে: low = 0 এবং high = n - 1।", 13.89, 19.91),
+        ("প্রতি ধাপে মাঝখানের mid বের করে অর্ধেক অ্যারে বাদ দিই।", 19.91, 24.696),
     ],
     "seg_02_code": [
         ("কোডে দেখুন, while লুপের শর্ত হলো low <= high।", 0.00, 4.89),
@@ -254,10 +254,10 @@ class BinarySearchCBengali(Scene):
             run_time=1.0,
         )
         self.play(Create(code_hl), run_time=0.5)
-        ui["wait_until"](t0 + 14.5)
+        ui["wait_until"](t0 + 13.8)
         self.play(FadeIn(low_tag), FadeIn(high_tag), run_time=0.6)
         hl(1, "#7CE0F7")
-        ui["wait_until"](t0 + 20.8)
+        ui["wait_until"](t0 + 19.8)
         self.play(FadeIn(mid_tag), run_time=0.6)
         hl(5, "#FFD166")
         ui["wait_until"](t_end)

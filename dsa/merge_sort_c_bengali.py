@@ -36,42 +36,42 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
     "seg_01_intro": [
-        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.25),
-        ("আজ আমরা C প্রোগ্রামিংয়ে Merge Sort শিখবো।", 2.25, 5.43),
-        ("এটি Divide and Conquer পদ্ধতিতে কাজ করে—", 5.43, 8.28),
-        ("বড় সমস্যাকে ছোট ছোট ভাগে ভেঙে সমাধান করা।", 8.28, 12.07),
-        ("প্রথমে অ্যারেটি মাঝখান থেকে ভাগ হয়,", 12.07, 15.85),
-        ("যতক্ষণ না প্রতি ভাগে মাত্র ১টি সংখ্যা থাকে।", 15.85, 19.27),
-        ("একটি সংখ্যা সবসময়ই Sorted! এরপর শুরু Merge ধাপ।", 19.27, 25.584),
+        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 1.94),
+        ("আজ আমরা C প্রোগ্রামিংয়ে Merge Sort শিখবো।", 1.94, 5.29),
+        ("এটি Divide and Conquer পদ্ধতিতে কাজ করে—", 5.29, 8.23),
+        ("বড় সমস্যাকে ছোট ছোট ভাগে ভেঙে সমাধান করা।", 8.23, 12.06),
+        ("প্রথমে অ্যারেটি মাঝখান থেকে ভাগ হয়,", 12.06, 15.57),
+        ("যতক্ষণ না প্রতি ভাগে মাত্র ১টি সংখ্যা থাকে।", 15.57, 18.91),
+        ("একটি সংখ্যা সবসময়ই Sorted! এরপর শুরু Merge ধাপ।", 18.91, 24.792),
     ],
     "seg_02_divide": [
-        ("উদাহরণ দেখুন: অ্যারে হলো 38, 27, 43, 3, 9, 82।", 0.00, 7.99),
-        ("C কোডে mid বের করে বাঁদিকে ও ডানদিকে কল হয়।", 7.99, 12.79),
-        ("প্রথমে [38, 27, 43] ও [3, 9, 82] দুই ভাগে ভাঙলো।", 12.79, 18.77),
-        ("তারপর আরও ভেঙে প্রতিটি একা ১টি উপাদানে ভাগ হলো।", 18.77, 26.03),
-        ("যখন l >= r (size = 1), recursion আর না ভেঙে ফিরে আসে।", 26.03, 34.080),
+        ("উদাহরণ দেখুন: অ্যারে হলো 38, 27, 43, 3, 9, 82।", 0.00, 6.71),
+        ("C কোডে mid বের করে Merge Sort বাঁদিকে ও ডানদিকে কল হয়।", 6.71, 11.44),
+        ("প্রথমে [38, 27, 43] ও [3, 9, 82] দুই ভাগে ভাঙলো।", 11.44, 16.89),
+        ("তারপর আরও ভেঙে প্রতিটি একা ১টি উপাদানে ভাগ হলো।", 16.89, 23.51),
+        ("যখন l >= r (size = 1), recursion আর না ভেঙে ফিরে আসে।", 23.51, 31.224),
     ],
     "seg_03_merge_sub": [
-        ("এবার শুরু Merge ফাংশন—ছোট ভাগ সাজিয়ে জোড়া লাগানো!", 0.00, 5.27),
-        ("দুটি অস্থায়ী অ্যারে L ও R বানিয়ে", 5.27, 8.32),
-        ("i ও j pointer দিয়ে ছোট সংখ্যাটি বেছে নিই।", 8.32, 12.18),
-        ("প্রথমে 38 ও 27 মিলে হলো 27, 38—", 12.18, 16.46),
-        ("তারপর 43 যুক্ত হয়ে হলো [27, 38, 43]।", 16.46, 20.78),
-        ("ডানদিকে 3, 9, 82 মিলে সাজানো ভাগ হলো [3, 9, 82]!", 20.78, 27.936),
+        ("এবার শুরু Merge ফাংশন—ছোট ভাগ সাজিয়ে জোড়া লাগানো!", 0.00, 5.04),
+        ("দুটি অস্থায়ী অ্যারে L ও R বানিয়ে", 5.04, 8.39),
+        ("i ও j pointer দিয়ে ছোট সংখ্যাটি বেছে নিই।", 8.39, 12.97),
+        ("প্রথমে 38 ও 27 মিলে হলো 27, 38—", 12.97, 17.17),
+        ("তারপর 43 যুক্ত হয়ে হলো [27, 38, 43]।", 17.17, 22.08),
+        ("ডানদিকে 3, 9, 82 মিলে সাজানো ভাগ হলো [3, 9, 82]!", 22.08, 29.592),
     ],
     "seg_04_final_merge": [
-        ("এবার সবচেয়ে বড় Merge: [27, 38, 43] ও [3, 9, 82]।", 0.00, 7.04),
-        ("27 ও 3-এর মধ্যে ছোট 3 বসলো,", 7.04, 12.32),
-        ("তারপর 27 ও 9-এর মধ্যে 9 বসলো।", 12.32, 15.31),
-        ("এরপর 82-এর চেয়ে ছোট বলে 27, 38, 43 একে একে বসলো।", 15.31, 23.73),
-        ("শেষে বাকি 82 কপি হয়ে Sorted অ্যারে হলো:", 23.73, 26.77),
-        ("3, 9, 27, 38, 43, 82!", 26.77, 30.864),
+        ("এবার সবচেয়ে বড় Merge: [27, 38, 43] ও [3, 9, 82]।", 0.00, 7.09),
+        ("27 ও 3-এর মধ্যে ছোট 3 বসলো,", 7.09, 11.89),
+        ("তারপর 27 ও 9-এর মধ্যে 9 বসলো।", 11.89, 14.38),
+        ("এরপর 82-এর চেয়ে ছোট বলে 27, 38, 43 একে একে বসলো।", 14.38, 22.61),
+        ("শেষে বাকি 82 কপি হয়ে Sorted অ্যারে হলো:", 22.61, 25.72),
+        ("3, 9, 27, 38, 43, 82!", 25.72, 29.688),
     ],
     "seg_05_complexity": [
-        ("Merge Sort Best, Average ও Worst—সব ক্ষেত্রেই O(n log n)!", 0.00, 7.47),
-        ("এটি একটি Stable sort—সমান সংখ্যার আসল ক্রম বজায় রাখে।", 7.47, 14.04),
-        ("তবে অস্থায়ী অ্যারের জন্য বাড়তি Space লাগে O(n)।", 14.04, 21.23),
-        ("আরও শিখতে visit করুন www.codernaccotax.co.in। ধন্যবাদ!", 21.23, 26.928),
+        ("Merge Sort Best, Average ও Worst—সব ক্ষেত্রেই O(n log n)!", 0.00, 8.32),
+        ("এটি একটি Stable sort—সমান সংখ্যার আসল ক্রম বজায় রাখে।", 8.32, 15.07),
+        ("তবে অস্থায়ী অ্যারের জন্য বাড়তি Space লাগে O(n)।", 15.07, 22.01),
+        ("আরও শিখতে visit করুন www.codernaccotax.co.in। ধন্যবাদ!", 22.01, 27.792),
     ],
 }
 
@@ -219,11 +219,11 @@ class MergeSortCBengali(Scene):
         t0, t_end = ui["start_voice"]("seg_02_divide")
         ui["set_status"]("Phase 1 — DIVIDE: Split recursively until size == 1", "#FFD166")
         hl(15, "#FFD166")
-        ui["wait_until"](t0 + 12.6)
+        ui["wait_until"](t0 + 11.4)
         hl(16, "#7CE0F7")
         self.play(Create(e_0_l), Create(e_0_r), FadeIn(l1_left, shift=DOWN * 0.1), FadeIn(l1_right, shift=DOWN * 0.1), run_time=0.9)
         ui["set_mode_vars"]("Divide: Split [38..82] at mid -> [38,27,43] | [3,9,82]", "#FFD166", "l = 0, r = 5 -> m = 2   |   Left [0..2], Right [3..5]")
-        ui["wait_until"](t0 + 18.6)
+        ui["wait_until"](t0 + 16.8)
         self.play(FadeIn(l2_ll), FadeIn(l2_lr), FadeIn(l2_rl), FadeIn(l2_rr), run_time=0.8)
         self.play(FadeIn(l3_leaves, shift=DOWN * 0.08), run_time=0.9)
         hl(14, "#FF6B6B")
@@ -236,17 +236,17 @@ class MergeSortCBengali(Scene):
         ui["set_status"]("Phase 2 — CONQUER: Merge pairs into sorted subarrays", "#4ECDC4")
         hl(7, "#C3E88D")
         ui["set_mode_vars"]("Merge: Use temp L[], R[] and two pointers i, j", "#4ECDC4", "Compare L[i] <= R[j] -> pick smaller element first!")
-        ui["wait_until"](t0 + 12.0)
+        ui["wait_until"](t0 + 12.8)
 
         # Update l2_ll [38, 27] -> [27, 38], then l1_left -> [27, 38, 43]
         sorted_l2_ll = make_chunk_box([27, 38], (RIGHT_X - 2.25, 0.64), "#C3E88D")
         self.play(Transform(l2_ll, sorted_l2_ll), run_time=0.8)
-        ui["wait_until"](t0 + 16.3)
+        ui["wait_until"](t0 + 17.1)
 
         sorted_l1_left = make_chunk_box([27, 38, 43], (RIGHT_X - 1.55, 1.22), "#C3E88D")
         self.play(Transform(l1_left, sorted_l1_left), run_time=0.8)
         ui["set_trace"]("Left half sorted: [27, 38, 43]!", "#C3E88D")
-        ui["wait_until"](t0 + 20.6)
+        ui["wait_until"](t0 + 22.0)
 
         sorted_l2_rl = make_chunk_box([3, 9], (RIGHT_X + 0.85, 0.64), "#C3E88D")
         sorted_l1_right = make_chunk_box([3, 9, 82], (RIGHT_X + 1.55, 1.22), "#C3E88D")
@@ -271,15 +271,15 @@ class MergeSortCBengali(Scene):
             )
             ui["set_trace"](msg, col)
 
-        ui["wait_until"](t0 + 6.9)
+        ui["wait_until"](t0 + 7.0)
         fill_final(0, 3, "#4ECDC4", 8, "Compare 27 vs 3 -> pick 3 (j = 1)")
-        ui["wait_until"](t0 + 12.2)
+        ui["wait_until"](t0 + 11.8)
         fill_final(1, 9, "#4ECDC4", 8, "Compare 27 vs 9 -> pick 9 (j = 2)")
-        ui["wait_until"](t0 + 15.2)
+        ui["wait_until"](t0 + 14.3)
         fill_final(2, 27, "#C3E88D", 7, "Compare 27 vs 82 -> pick 27 (i = 1)")
         fill_final(3, 38, "#C3E88D", 7, "Compare 38 vs 82 -> pick 38 (i = 2)")
         fill_final(4, 43, "#C3E88D", 7, "Compare 43 vs 82 -> pick 43 (i = 3)")
-        ui["wait_until"](t0 + 23.6)
+        ui["wait_until"](t0 + 22.5)
         fill_final(5, 82, "#FFD166", 11, "Copy remaining R[2] = 82 -> Fully Sorted!")
         ui["set_mode_vars"]("Merge Sort Complete! Output: [3, 9, 27, 38, 43, 82]", "#C3E88D", "Final Array: 3, 9, 27, 38, 43, 82  (Sorted!)")
         self.play(Circumscribe(final_slots, color="#C3E88D"), run_time=0.9)
@@ -291,7 +291,7 @@ class MergeSortCBengali(Scene):
         ui["set_mode_vars"]("log n split levels * O(n) merge/level = O(n log n)", "#7CE0F7", "Stable Sort: Preserves equal-element order | Space O(n)")
         ui["set_trace"]("Learn more C & DSA at www.codernaccotax.co.in!", "#FFD166")
         self.play(Circumscribe(comp_box, color="#4ECDC4"), run_time=1.2)
-        ui["wait_until"](t0 + 21.0)
+        ui["wait_until"](t0 + 21.8)
         self.play(Circumscribe(ui["brand_ur"], color="#7CE0F7"), run_time=1.0)
         ui["wait_until"](t_end + 0.7)
 
