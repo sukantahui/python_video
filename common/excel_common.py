@@ -246,3 +246,72 @@ def make_range_box(
         .move_to(np.array([(x_min + x_max) * 0.5, (y_min + y_max) * 0.5, 0.0]))
         .set_z_index(8)
     )
+
+
+def make_syntax_bar(
+    center_x: float,
+    y: float,
+    width: float = 5.88,
+    height: float = 0.36,
+    syntax: str = "=TRIM(text)",
+    color: str = "#FFD166",
+) -> dict:
+    """Create a dedicated SYNTAX bar displaying the formal Excel function signature."""
+    outer = RoundedRectangle(
+        width=width,
+        height=height,
+        corner_radius=0.07,
+        fill_color="#141F38",
+        fill_opacity=0.96,
+        stroke_color=color,
+        stroke_width=1.3,
+    ).move_to(np.array([center_x, y, 0.0]))
+
+    tag_w = 0.86
+    left_edge = center_x - width * 0.5
+    tag_box = RoundedRectangle(
+        width=tag_w,
+        height=height - 0.08,
+        corner_radius=0.05,
+        fill_color="#232B45",
+        fill_opacity=0.98,
+        stroke_color=color,
+        stroke_width=1.0,
+    ).move_to(np.array([left_edge + tag_w * 0.5 + 0.05, y, 0.0]))
+    tag_lbl = Text("SYNTAX", font="Consolas", font_size=8.5, color=color, weight=BOLD).move_to(
+        tag_box.get_center()
+    )
+
+    s_anchor = np.array([left_edge + tag_w + 0.16, y, 0.0])
+    syn_lbl = Text(syntax, font="Consolas", font_size=9.2, color="#FFFFFF", weight=BOLD).move_to(
+        s_anchor, aligned_edge=LEFT
+    )
+    group = VGroup(outer, tag_box, tag_lbl, syn_lbl).set_z_index(4)
+    return {
+        "group": group,
+        "outer": outer,
+        "tag_box": tag_box,
+        "tag_lbl": tag_lbl,
+        "syn_lbl": syn_lbl,
+        "s_anchor": s_anchor,
+    }
+
+
+def set_syntax_bar(
+    scene: Scene,
+    sbar: dict,
+    syntax: str,
+    color: str = "#FFD166",
+    font_size: float = 9.0,
+    run_time: float = 0.28,
+) -> None:
+    """Animate updating the dedicated SYNTAX signature bar."""
+    new_syn = Text(syntax, font="Consolas", font_size=font_size, color=color, weight=BOLD).move_to(
+        sbar["s_anchor"], aligned_edge=LEFT
+    )
+    scene.play(
+        Transform(sbar["syn_lbl"], new_syn),
+        sbar["outer"].animate.set_stroke(color),
+        sbar["tag_box"].animate.set_stroke(color),
+        run_time=run_time,
+    )
