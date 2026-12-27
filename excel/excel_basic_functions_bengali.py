@@ -43,21 +43,21 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
     "seg_01_anatomy_bodmas": [
-        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.00),
-        ("আজ শুরু হচ্ছে Excel Functions সিরিজ—Part 1।", 2.00, 6.87),
-        ("এক্সেলে যেকোনো ফর্মুলা শুরু হয় '=' (equal) দিয়ে।", 6.87, 11.57),
-        ("মনে রাখুন BODMAS নিয়ম—", 11.57, 14.54),
-        ("বন্ধনী (), সূচক ^, গুণ-ভাগ *,/, শেষে যোগ-বিয়োগ +,-।", 14.54, 20.27),
-        ("যেমন =10+5*2 দিলে উত্তর হবে 20,", 20.27, 25.40),
-        ("কিন্তু =(10+5)*2 দিলে ব্র্যাকেটের জন্য উত্তর হবে 30!", 25.40, 32.016),
+        ("Coder and AccoTax-এ স্বাগতম।", 0.00, 2.07),
+        ("আজ শুরু হচ্ছে Excel Functions সিরিজ—Part 1।", 2.07, 7.64),
+        ("এক্সেলে যেকোনো ফর্মুলা শুরু হয় '=' (equal) দিয়ে।", 7.64, 11.84),
+        ("মনে রাখুন BODMAS নিয়ম—", 11.84, 14.86),
+        ("Parentheses (), Exponential ^, গুণ-ভাগ *,/, শেষে যোগ-বিয়োগ +,-।", 14.86, 21.30),
+        ("যেমন =10+5*2 দিলে উত্তর হবে 20,", 21.30, 25.94),
+        ("কিন্তু Parentheses দিলে =(10+5)*2 উত্তর হবে 30!", 25.94, 33.984),
     ],
     "seg_02_sum_avg": [
-        ("এবার আসল শীটে দেখি।", 0.00, 1.61),
-        ("B2:B6-এ আছে 80, 92, 'Absent', ফাঁকা সেল ও 70।", 1.61, 11.74),
-        ("=SUM(B2:B6) লিখুন বা শর্টকাট Alt + = চাপুন।", 11.74, 19.00),
-        ("SUM শুধু সংখ্যা যোগ করে দেবে 242।", 19.00, 23.43),
-        ("এবার =AVERAGE(B2:B6) দেখুন—", 23.43, 27.43),
-        ("টেক্সট ও ফাঁকা বাদ দিয়ে 242 / 3 = 80.67!", 27.43, 36.048),
+        ("এবার আসল শীটে দেখি।", 0.00, 1.79),
+        ("B2:B6-এ আছে 80, 92, 'Absent', ফাঁকা সেল ও 70।", 1.79, 13.04),
+        ("=SUM(B2:B6) লিখুন বা শর্টকাট Alt + = চাপুন।", 13.04, 22.00),
+        ("SUM শুধু সংখ্যা যোগ করে দেবে 242।", 22.00, 26.48),
+        ("এবার =AVERAGE(B2:B6) দেখুন—", 26.48, 30.71),
+        ("টেক্সট ও ফাঁকা বাদ দিয়ে 242 / 3 = 80.67!", 30.71, 39.936),
     ],
     "seg_03_count_family": [
         ("এবার গুরুত্বপূর্ণ ৩টি ফাংশন: COUNT, COUNTA ও COUNTBLANK!", 0.00, 6.64),
@@ -74,12 +74,12 @@ SEGMENT_CUES: dict[str, list[tuple[str, float, float]]] = {
         ("নির্ভুল ২ দশমিক পর্যন্ত দেখাবে 80.67!", 21.45, 28.200),
     ],
     "seg_05_cell_ref_qr": [
-        ("শেষে Relative বনাম Absolute Cell Reference বুঝে নিই।", 0.00, 4.52),
-        ("C2-তে D2 গুণ করতে লিখুন =B2*$D$2—", 4.52, 10.11),
-        ("F4 চেপে $ চিহ্ন দিয়ে লক করা যায়।", 10.11, 13.71),
-        ("ড্র্যাগ করলে B2 হবে B3, কিন্তু $D$2 স্থির থাকবে!", 13.71, 19.85),
-        ("লক না করলে D3 ফাঁকা থাকায় উত্তর 0 হতো।", 19.85, 24.40),
-        ("প্র্যাকটিস শিট ও কুইজের জন্য QR স্ক্যান বা codernaccotax.co.in ভিজিট করুন!", 24.40, 34.416),
+        ("শেষে Relative বনাম Absolute Cell Reference বুঝে নিই।", 0.00, 4.03),
+        ("C2-তে D2 গুণ করতে লিখুন =B2*$D$2—", 4.03, 9.38),
+        ("F4 চেপে $ চিহ্ন দিয়ে লক করা যায়।", 9.38, 14.14),
+        ("ড্র্যাগ করলে B2 হবে B3, কিন্তু $D$2 স্থির থাকবে!", 14.14, 20.16),
+        ("লক না করলে D3 ফাঁকা থাকায় উত্তর 0 হতো।", 20.16, 24.75),
+        ("প্র্যাকটিস শিট ও কুইজের জন্য QR স্ক্যান বা codernaccotax.co.in ভিজিট করুন!", 24.75, 34.512),
     ],
 }
 
@@ -168,7 +168,7 @@ class ExcelBasicFunctionsBengali(Scene):
         bodmas_hdr = Text("BODMAS Order of Precedence in Excel", font="Consolas", font_size=12.5, color="#FFD166", weight=BOLD).move_to(
             np.array([RIGHT_X, 1.52, 0.0])
         ).set_z_index(6)
-        bodmas_order = Text("1. ( ) Brackets   2. ^ Power   3. *, /   4. +, -", font="Consolas", font_size=9.6, color="#7CE0F7", weight=BOLD).move_to(
+        bodmas_order = Text("1. ( ) Parentheses  2. ^ Exponential  3. *, /  4. +, -", font="Consolas", font_size=8.6, color="#7CE0F7", weight=BOLD).move_to(
             np.array([RIGHT_X, 1.12, 0.0])
         ).set_z_index(6)
         ex1_box = RoundedRectangle(
@@ -208,12 +208,12 @@ class ExcelBasicFunctionsBengali(Scene):
             FadeIn(VGroup(ui["mode_pill"], ui["mode_txt"], ui["vars_pill"], ui["vars_txt"], ui["trace_box"], ui["trace_text"])),
             run_time=1.0,
         )
-        ui["wait_until"](t0 + 11.5)
+        ui["wait_until"](t0 + 11.8)
         self.play(Circumscribe(bodmas_order, color="#7CE0F7"), run_time=1.0)
-        ui["wait_until"](t0 + 20.2)
+        ui["wait_until"](t0 + 21.3)
         hl(0, "#82AAFF")
         self.play(Circumscribe(ex1_box, color="#82AAFF"), run_time=0.9)
-        ui["wait_until"](t0 + 25.4)
+        ui["wait_until"](t0 + 26.0)
         hl(1, "#C3E88D")
         set_formula_bar(self, fbar, "A1", "=(10 + 5) * 2", "#C3E88D")
         self.play(Circumscribe(ex2_box, color="#C3E88D"), run_time=0.9)
@@ -228,18 +228,18 @@ class ExcelBasicFunctionsBengali(Scene):
         ui["set_mode_vars"]("Range B2:B6 = [ 80, 92, 'Absent', (blank), 70 ]", "#FFD166", "Contains 3 Numbers + 1 Text ('Absent') + 1 Empty Cell")
 
         # Highlight SUM
-        ui["wait_until"](t0 + 11.7)
+        ui["wait_until"](t0 + 13.1)
         hl(3, "#C3E88D")
         set_formula_bar(self, fbar, "B7", "=SUM(B2:B6)", "#C3E88D")
-        ui["wait_until"](t0 + 19.0)
+        ui["wait_until"](t0 + 22.0)
         update_excel_cell(self, cells, ("B", 7), "242", text_color="#C3E88D", fill_color="#142A24", stroke_color="#C3E88D")
         ui["set_trace"]("SUM(B2:B6) = 80 + 92 + 70 = 242  (AutoSum: Alt + =)", "#C3E88D")
 
         # Highlight AVERAGE
-        ui["wait_until"](t0 + 23.4)
+        ui["wait_until"](t0 + 26.5)
         hl(4, "#4ECDC4")
         set_formula_bar(self, fbar, "B7", "=AVERAGE(B2:B6)", "#4ECDC4")
-        ui["wait_until"](t0 + 29.5)
+        ui["wait_until"](t0 + 32.5)
         update_excel_cell(self, cells, ("B", 7), "80.67", text_color="#7CE0F7", fill_color="#102238", stroke_color="#4ECDC4")
         ui["set_mode_vars"]("AVERAGE divides by 3 numeric cells (NOT 5!)", "#4ECDC4", "242 / 3 = 80.6667  ->  Ignores Text & Blank cells!")
         ui["wait_until"](t_end)
@@ -296,19 +296,19 @@ class ExcelBasicFunctionsBengali(Scene):
         d2_box = make_range_box(cells, ("D", 2), ("D", 2), color="#FFD166")
         self.play(Create(d2_box), run_time=0.35)
 
-        ui["wait_until"](t0 + 4.5)
+        ui["wait_until"](t0 + 4.1)
         hl(14, "#C3E88D")
         set_formula_bar(self, fbar, "C2", "=B2*$D$2", "#C3E88D")
         update_excel_cell(self, cells, ("C", 2), "88.0", text_color="#C3E88D", fill_color="#142A24", stroke_color="#C3E88D")
         ui["set_mode_vars"]("Press F4 -> $D$2 locks both Column D and Row 2!", "#FFD166", "C2 = 80 * 1.1 = 88.0")
 
-        ui["wait_until"](t0 + 13.7)
+        ui["wait_until"](t0 + 14.1)
         set_formula_bar(self, fbar, "C3", "=B3*$D$2", "#C3E88D")
         update_excel_cell(self, cells, ("C", 3), "101.2", text_color="#C3E88D", fill_color="#142A24", stroke_color="#C3E88D")
         ui["set_mode_vars"]("Dragged C2->C3: B2->B3 (Relative) & $D$2 stays locked!", "#C3E88D", "Without '$': =B3*D3 gives 92 * 0 = 0 (D3 is blank!)")
 
-        # Show QR Card at t0 + 23.8
-        ui["wait_until"](t0 + 23.8)
+        # Show QR Card at t0 + 24.7
+        ui["wait_until"](t0 + 24.7)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
