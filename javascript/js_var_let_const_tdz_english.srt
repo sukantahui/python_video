@@ -1,0 +1,63 @@
+1
+00:00:01,800 --> 00:00:05,680
+Welcome to Coder & AccoTax's JavaScript Masterclass!
+
+2
+00:00:05,680 --> 00:00:16,350
+Today's topic: var vs let vs const and Scoping Rules.
+
+3
+00:00:16,350 --> 00:00:30,550
+var is function-scoped (leaks out); let & const are block-scoped ({}).
+
+4
+00:00:30,550 --> 00:00:41,472
+let allows reassign; const throws TypeError; redeclaring throws SyntaxError!
+
+5
+00:00:41,933 --> 00:00:51,883
+Inside V8 Engine: how Hoisting and Temporal Dead Zone (TDZ) work.
+
+6
+00:00:51,883 --> 00:00:59,053
+Creation Phase scans every declaration and reserves memory first.
+
+7
+00:00:59,053 --> 00:01:09,283
+var legacyTax starts as undefined -> early console.log prints undefined.
+
+8
+00:01:09,283 --> 00:01:23,357
+let & const stay uninitialized (TDZ) -> early access throws ReferenceError!
+
+9
+00:01:23,817 --> 00:01:30,787
+Classic classroom lab trap: setTimeout inside a for-loop!
+
+10
+00:01:30,787 --> 00:01:45,517
+var i shares ONE memory slot -> loop ends at 5 -> prints 5, 5, 5, 5, 5!
+
+11
+00:01:45,517 --> 00:01:57,489
+let j creates a fresh binding per iteration -> prints 0, 1, 2, 3, 4!
+
+12
+00:01:57,950 --> 00:02:00,970
+Keep one more crucial difference in mind between scripts and modules:
+
+13
+00:02:00,970 --> 00:02:09,300
+Classic script: global var attaches to window and pollutes global scope.
+
+14
+00:02:09,300 --> 00:02:24,998
+Top-level let & const never touch window; type='module' adds strict scope!
+
+15
+00:02:25,450 --> 00:02:40,330
+Golden Rule: default to const, use let when mutating, and avoid var!
+
+16
+00:02:40,330 --> 00:02:53,362
+Scan QR or visit codernaccotax.co.in/javascript/roadmap for labs & notes!
