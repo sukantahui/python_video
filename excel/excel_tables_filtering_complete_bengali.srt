@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:08,080
+Coder & AccoTax-এ স্বাগতম! আজকের বিষয়: Excel Tables, Structured References ও Advanced Filtering.
+
+2
+00:00:08,080 --> 00:00:15,480
+সাধারণ রেঞ্জে Ctrl + T চাপলেই ডেটা ডায়নামিক Excel Table (ListObject)-এ পরিণত হয়!
+
+3
+00:00:15,480 --> 00:00:33,288
+নাম দিন SalesTbl — Row 7 যোগে Auto-Expand হয়ে Total Row 11,300 -> 13,700!
+
+4
+00:00:33,750 --> 00:00:45,400
+=C2*D2 নয় — Table-এ সহজ Structured Reference: =[@Qty]*[@Price]!
+
+5
+00:00:45,400 --> 00:00:56,800
+@ মানে This Row — ১ সেলে Enter দিলেই Calculated Column-এ অটো ফিল!
+
+6
+00:00:56,800 --> 00:01:04,974
+বাইরে লিখুন =SUM(SalesTbl[Total]) — নতুন সারি যোগ হলেও রেফারেন্স ভাঙে না!
+
+7
+00:01:05,433 --> 00:01:18,133
+Single Sort: হেডার ড্রপডাউন থেকে A-Z বা Largest to Smallest সাজান!
+
+8
+00:01:18,133 --> 00:01:34,553
+Multi-Level Sort: Region (A-Z) -> Total (High-Low) = Rohan 3000, Ananya 2400, Arijit 2000!
+
+9
+00:01:34,553 --> 00:01:41,457
+সপ্তাহের দিন বা High -> Medium -> Low সাজাতে Custom List Sort ব্যবহার করুন!
+
+10
+00:01:41,917 --> 00:01:58,617
+AutoFilter + Wildcard: A* দিলে Arijit ও Ananya আসে (? = ১টি অক্ষর)!
+
+11
+00:01:58,617 --> 00:02:13,037
+Advanced Filter (AND = একই সারি): Region=East & Total>2000 -> Rohan, Ananya!
+
+12
+00:02:13,037 --> 00:02:16,981
+Advanced Filter (OR = আলাদা সারি): একাধিক শর্তের যেকোনো একটি মিললে আসে!
+
+13
+00:02:17,433 --> 00:02:32,763
+Table Design -> Remove Duplicates! আর Ctrl+Shift+T চাপলে Total Row আসে!
+
+14
+00:02:32,763 --> 00:02:47,463
+East ফিল্টারে SUM=13,700 (ভুল!), কিন্তু SUBTOTAL(109, SalesTbl[Total])=7,400!
+
+15
+00:02:47,463 --> 00:02:55,665
+সম্পূর্ণ নোটস ও প্র্যাকটিস শিট পেতে QR স্ক্যান বা codernaccotax.co.in দেখুন!
