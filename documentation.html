@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coder &amp; AccoTax — 4K Manim Video Studio Documentation</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --bg-elev: #0f172a;
+    --bg-card: #111c33;
+    --bg-card-hover: #162442;
+    --bg-code: #081020;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(56, 189, 248, 0.35);
+    --text: #e8eefc;
+    --text-muted: #9fb0cc;
+    --text-dim: #7386a6;
+    --accent: #38bdf8;
+    --accent-2: #2dd4bf;
+    --accent-3: #a78bfa;
+    --gold: #fbbf24;
+    --emerald: #34d399;
+    --coral: #fb7185;
+    --orange: #fb923c;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --sidebar-w: 280px;
+    --mono: "Cascadia Code", "Consolas", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f4f7fc;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f6ff;
+    --bg-code: #0f172a;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(2, 132, 199, 0.4);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --accent: #0284c7;
+    --accent-2: #0d9488;
+    --accent-3: #7c3aed;
+    --gold: #b45309;
+    --emerald: #059669;
+    --coral: #e11d48;
+    --orange: #c2410c;
+    --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient top gradient */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 460px;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(640px 280px at 22% 0%, rgba(56, 189, 248, 0.16), transparent 65%),
+      radial-gradient(560px 260px at 78% 10%, rgba(45, 212, 191, 0.12), transparent 65%),
+      radial-gradient(520px 240px at 55% 0%, rgba(167, 139, 250, 0.12), transparent 65%);
+  }
+
+  [data-theme="light"] body::before {
+    background:
+      radial-gradient(640px 280px at 22% 0%, rgba(2, 132, 199, 0.10), transparent 65%),
+      radial-gradient(560px 260px at 78% 10%, rgba(13, 148, 136, 0.08), transparent 65%);
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Layout */
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 40;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+  }
+
+  .brand-text strong {
+    display: block;
+    font-size: 14.5px;
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+
+  .brand-text span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--text-dim);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 9px 12px 9px 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+  }
+
+  .nav-group-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 700;
+    padding: 8px 10px 4px;
+  }
+
+  .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13.2px;
+    color: var(--text-muted);
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+  }
+
+  .nav-links a .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .theme-btn {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .theme-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+  }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Main content */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 36px 46px 80px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, rgba(17, 28, 51, 0.92), rgba(15, 23, 42, 0.88));
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 38px 40px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 34px;
+  }
+
+  [data-theme="light"] .hero {
+    background: linear-gradient(135deg, #ffffff, #eef6ff);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    border: 1px solid transparent;
+  }
+
+  .badge-cyan { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: rgba(56, 189, 248, 0.3); }
+  .badge-teal { background: rgba(45, 212, 191, 0.14); color: var(--accent-2); border-color: rgba(45, 212, 191, 0.3); }
+  .badge-gold { background: rgba(251, 191, 36, 0.14); color: var(--gold); border-color: rgba(251, 191, 36, 0.3); }
+  .badge-purple { background: rgba(167, 139, 250, 0.14); color: var(--accent-3); border-color: rgba(167, 139, 250, 0.3); }
+  .badge-green { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border-color: rgba(52, 211, 153, 0.3); }
+  .badge-coral { background: rgba(251, 113, 133, 0.14); color: var(--coral); border-color: rgba(251, 113, 133, 0.3); }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.18;
+    letter-spacing: -0.4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    margin: 0 0 22px;
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 720px;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    text-decoration: none;
+  }
+
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: #04101d;
+    box-shadow: 0 8px 22px rgba(14, 165, 233, 0.32);
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: rgba(7, 13, 26, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+  }
+
+  [data-theme="light"] .stat-card {
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .stat-card .num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.15;
+  }
+
+  .stat-card .lbl {
+    font-size: 11.8px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 48px;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    flex-shrink: 0;
+  }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.2px;
+  }
+
+  .sec-head p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  h3 {
+    font-size: 16.5px;
+    margin: 22px 0 10px;
+    color: var(--text);
+  }
+
+  p.lead {
+    color: var(--text-muted);
+    margin-top: 0;
+  }
+
+  /* Grids & cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .card:hover { border-color: var(--border-strong); }
+
+  .card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin: 14px 0;
+    border-left: 4px solid var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+    font-size: 13.8px;
+  }
+
+  .callout strong { color: var(--text); }
+  .callout-tip { border-color: var(--emerald); background: rgba(52, 211, 153, 0.08); }
+  .callout-warn { border-color: var(--gold); background: rgba(251, 191, 36, 0.09); }
+  .callout-danger { border-color: var(--coral); background: rgba(251, 113, 133, 0.09); }
+
+  /* Inline code */
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    padding: 1.5px 6px;
+    border-radius: 5px;
+  }
+
+  [data-theme="light"] code {
+    background: rgba(2, 132, 199, 0.1);
+  }
+
+  /* Code block with Copy */
+  .code-block {
+    position: relative;
+    background: var(--bg-code);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-sm);
+    margin: 10px 0;
+    overflow: hidden;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 11.5px;
+    color: #94a3b8;
+    font-family: var(--mono);
+  }
+
+  .copy-btn {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    font-family: var(--sans);
+    font-size: 11.2px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .copy-btn:hover {
+    background: rgba(56, 189, 248, 0.26);
+    color: #ffffff;
+  }
+
+  .copy-btn.copied {
+    background: rgba(52, 211, 153, 0.25);
+    border-color: rgba(52, 211, 153, 0.55);
+    color: #6ee7b7;
+  }
+
+  pre {
+    margin: 0;
+    padding: 13px 15px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.7px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  /* Filter tabs / pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+
+  .pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .pill.active {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: #04101d;
+    border-color: transparent;
+  }
+
+  /* Command cards */
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 14px;
+  }
+
+  .cmd-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cmd-card .cmd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cmd-card h4 {
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .cmd-card p {
+    margin: 0;
+    font-size: 12.8px;
+    color: var(--text-muted);
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    counter-reset: step;
+  }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+
+  .step-num {
+    counter-increment: step;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #04101d;
+    font-weight: 800;
+    font-size: 15px;
+    display: grid;
+    place-items: center;
+  }
+
+  .step-num::before { content: counter(step); }
+
+  .step-body { flex: 1; min-width: 0; }
+  .step-body h4 { margin: 2px 0 6px; font-size: 15.5px; }
+  .step-body p { margin: 0 0 8px; font-size: 13.6px; color: var(--text-muted); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    text-align: left;
+    padding: 11px 13px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    background: rgba(56, 189, 248, 0.06);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+
+  .mini-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    cursor: pointer;
+    margin: 2px 4px 2px 0;
+    white-space: nowrap;
+  }
+
+  .mini-copy:hover { background: rgba(56, 189, 248, 0.22); }
+  .mini-copy.copied { background: rgba(52, 211, 153, 0.2); border-color: var(--emerald); color: var(--emerald); }
+
+  /* Diagram */
+  .diagram-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .diagram-box svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Tree */
+  .tree {
+    font-family: var(--mono);
+    font-size: 12.8px;
+    line-height: 1.75;
+    background: var(--bg-code);
+    color: #dbeafe;
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    overflow-x: auto;
+  }
+
+  .tree .dir { color: #38bdf8; font-weight: 700; }
+  .tree .cmt { color: #64748b; }
+  .tree .hl { color: #fbbf24; }
+  .tree .ign { color: #fb7185; }
+
+  /* FAQ Accordion */
+  details.faq {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  details.faq summary {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 14.3px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  details.faq summary::-webkit-details-marker { display: none; }
+
+  details.faq summary::after {
+    content: "+";
+    font-size: 19px;
+    color: var(--accent);
+    font-weight: 600;
+    transition: transform 0.2s;
+  }
+
+  details.faq[open] summary::after { transform: rotate(45deg); }
+  details.faq[open] summary { border-bottom: 1px solid var(--border); }
+
+  details.faq .faq-body {
+    padding: 14px 18px;
+    font-size: 13.6px;
+    color: var(--text-muted);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #0f172a;
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 100;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .hidden { display: none !important; }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px;
+    color: var(--text-dim);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 50px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12.8px;
+  }
+
+  @media (max-width: 960px) {
+    .mobile-bar { display: flex; }
+    .sidebar {
+      position: fixed;
+      left: -300px;
+      top: 0;
+      transition: left 0.22s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    .sidebar.open { left: 0; }
+    .main { padding: 24px 18px 60px; }
+    .hero { padding: 26px 22px; }
+    .cmd-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .sidebar, .mobile-bar, .copy-btn, .mini-copy, .theme-btn { display: none !important; }
+    .main { max-width: 100%; padding: 10px; }
+    body { background: #fff; color: #000; }
+    .card, .step, .cmd-card, details.faq { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>Coder &amp; AccoTax • Video Studio</strong>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="55%" stop-color="#14b8a6"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="12" fill="url(#lg)"/>
+        <polygon points="19,14 35,24 19,34" fill="#061224"/>
+      </svg>
+      <div class="brand-text">
+        <strong>Coder &amp; AccoTax</strong>
+        <span>4K Manim Video Studio</span>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="globalSearch" type="search" placeholder="Search commands or scenes..." aria-label="Search documentation" />
+    </div>
+
+    <nav aria-label="Documentation navigation">
+      <div class="nav-group-label">Getting Started</div>
+      <ul class="nav-links">
+        <li><a href="#overview"><span class="dot"></span>Overview</a></li>
+        <li><a href="#workflow"><span class="dot"></span>How It Works</a></li>
+        <li><a href="#setup"><span class="dot"></span>Beginner Setup</a></li>
+        <li><a href="#structure"><span class="dot"></span>Folder Structure</a></li>
+      </ul>
+
+      <div class="nav-group-label">Daily Usage</div>
+      <ul class="nav-links">
+        <li><a href="#commands"><span class="dot"></span>Command Cheat Sheet</a></li>
+        <li><a href="#catalog"><span class="dot"></span>All 44 Scenes Catalog</a></li>
+        <li><a href="#flags"><span class="dot"></span>Manim Flags Guide</a></li>
+      </ul>
+
+      <div class="nav-group-label">Deep Dive</div>
+      <ul class="nav-links">
+        <li><a href="#audio"><span class="dot"></span>Audio, Voiceover &amp; SRT</a></li>
+        <li><a href="#common"><span class="dot"></span>Shared Helpers &amp; Assets</a></li>
+        <li><a href="#first-video"><span class="dot"></span>Make Your First Video</a></li>
+        <li><a href="#faq"><span class="dot"></span>Troubleshooting FAQ</a></li>
+        <li><a href="#glossary"><span class="dot"></span>Beginner Glossary</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-btn" id="themeToggle" type="button">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Switch to Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- HERO -->
+    <header class="hero" id="overview">
+      <div class="badge-row">
+        <span class="badge badge-cyan">Manim Community v0.22.1</span>
+        <span class="badge badge-teal">Python 3.14.11 (.venv)</span>
+        <span class="badge badge-gold">4K • 3840×2160 @ 60fps</span>
+        <span class="badge badge-purple">Bengali + English Tutorials</span>
+        <span class="badge badge-green">100% Offline Ready</span>
+      </div>
+      <h1>4K Manim Educational Video Studio</h1>
+      <p>
+        A complete beginner-friendly guide to generating stunning <strong>4K educational animations</strong> for
+        <strong>Coder &amp; AccoTax</strong> (<em>www.codernaccotax.co.in</em>) using Python and Manim — covering
+        Data Structures &amp; Algorithms (C), Microsoft Excel (Parts 1–8), Digital Electronics wire diagrams,
+        and YouTube branding intros/outros.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#commands">⚡ Jump to Command List</a>
+        <a class="btn btn-secondary" href="#setup">🚀 5-Minute Setup</a>
+        <a class="btn btn-secondary" href="#catalog">🎬 Browse All 44 Scenes</a>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><div class="num">44</div><div class="lbl">Renderable Video Scenes</div></div>
+        <div class="stat-card"><div class="num">32</div><div class="lbl">Synced Bengali + SRT Lessons</div></div>
+        <div class="stat-card"><div class="num">12</div><div class="lbl">Ready-Now (No External Audio)</div></div>
+        <div class="stat-card"><div class="num">0</div><div class="lbl">LaTeX / FFmpeg Installs Needed</div></div>
+      </div>
+    </header>
+
+    <!-- HOW IT WORKS -->
+    <section id="workflow">
+      <div class="sec-head">
+        <div class="sec-icon">🗺️</div>
+        <div>
+          <h2>How This Project Works</h2>
+          <p>Big-picture flow from a Python script to an organized 4K YouTube video.</p>
+        </div>
+      </div>
+      <p class="lead">
+        Instead of dragging shapes in a video editor, every animation in this studio is written in <strong>Python code</strong>
+        using <strong>Manim</strong>. You run one command, and Manim draws every frame, syncs the voiceover audio, exports
+        <code>.srt</code> subtitles, and saves a crisp MP4 video.
+      </p>
+
+      <div class="diagram-box" aria-label="Video generation pipeline diagram">
+        <svg viewBox="0 0 920 170" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <!-- Box 1 -->
+          <rect x="12" y="28" width="160" height="106" rx="14" fill="#13223e" stroke="#38bdf8" stroke-width="2"/>
+          <text x="92" y="60" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">1. Python Script</text>
+          <text x="92" y="84" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">dsa/*.py</text>
+          <text x="92" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">excel/*.py</text>
+          <text x="92" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Segoe UI,sans-serif">+ common/ helpers</text>
+          <line x1="172" y1="81" x2="210" y2="81" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          <!-- Box 2 -->
+          <rect x="216" y="28" width="162" height="106" rx="14" fill="#13223e" stroke="#2dd4bf" stroke-width="2"/>
+          <text x="297" y="60" text-anchor="middle" fill="#2dd4bf" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">2. Audio &amp; Assets</text>
+          <text x="297" y="84" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">media/audio/*.wav</text>
+          <text x="297" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">assets/*.png</text>
+          <text x="297" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Segoe UI,sans-serif">Voiceover / Logo / QR</text>
+          <line x1="378" y1="81" x2="416" y2="81" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          <!-- Box 3 -->
+          <rect x="422" y="28" width="158" height="106" rx="14" fill="#13223e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="501" y="60" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">3. Manim Engine</text>
+          <text x="501" y="84" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">manim.cfg → 4K60</text>
+          <text x="501" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">PyAV + Cairo</text>
+          <text x="501" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Segoe UI,sans-serif">Draft (-ql) or 4K</text>
+          <line x1="580" y1="81" x2="618" y2="81" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          <!-- Box 4 -->
+          <rect x="624" y="28" width="136" height="106" rx="14" fill="#13223e" stroke="#fbbf24" stroke-width="2"/>
+          <text x="692" y="60" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">4. Output</text>
+          <text x="692" y="84" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">media/videos/</text>
+          <text x="692" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">*.mp4 + *.srt</text>
+          <text x="692" y="120" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Segoe UI,sans-serif">Ready to play</text>
+          <line x1="760" y1="81" x2="796" y2="81" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+
+          <!-- Box 5 -->
+          <rect x="802" y="28" width="106" height="106" rx="14" fill="#13223e" stroke="#34d399" stroke-width="2"/>
+          <text x="855" y="60" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700" font-family="Segoe UI,sans-serif">5. Sort</text>
+          <text x="855" y="84" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Consolas,monospace">./videos/</text>
+          <text x="855" y="102" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Segoe UI,sans-serif">Hardlinks</text>
+          <text x="855" y="118" text-anchor="middle" fill="#34d399" font-size="10.5" font-family="Segoe UI,sans-serif">0 extra GB!</text>
+        </svg>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card">
+          <h4>🎨 Zero External Tools</h4>
+          <p>No LaTeX (MiKTeX) or standalone <code>ffmpeg</code> needed. Text uses Windows fonts (<code>Nirmala UI</code> for Bengali &amp; <code>Consolas</code> for code), and Manim v0.22.1 bundles audio/video encoding via <strong>PyAV</strong>.</p>
+        </div>
+        <div class="card">
+          <h4>⚡ Fast Drafts, Crisp 4K</h4>
+          <p>Always test changes with <code>-ql</code> (480p @ 15fps — finishes in seconds!). When happy, remove <code>-ql</code> to render full <strong>4K (3840×2160 @ 60fps)</strong> using <code>manim.cfg</code>.</p>
+        </div>
+        <div class="card">
+          <h4>💾 Smart Hardlinks</h4>
+          <p>Running <code>organize_videos.py</code> creates NTFS hardlinks in <code>./videos/</code> sorted by topic. You get neat folders without doubling your hard drive usage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <div class="sec-head">
+        <div class="sec-icon">🚀</div>
+        <div>
+          <h2>Complete Beginner Setup</h2>
+          <p>Already configured on this PC! Keep these steps for any new computer you use.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>Good news!</strong> On this computer, Python 3.14.11, <code>.venv</code>, Manim v0.22.1, and all fonts are <strong>already installed and tested</strong>. You can skip straight to the <a href="#commands">Command List</a>!
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>Important Python Version Note:</strong> Use <strong>Python 3.14</strong> (or 3.12 / 3.13) — <strong>not Python 3.15</strong>. The dependency <code>glcontext</code> does not yet ship a prebuilt Windows wheel for Python 3.15, which causes pip to fail asking for Microsoft C++ Build Tools. On this PC, Python 3.14.11 is installed side-by-side alongside Python 3.15.3 without changing your global default.
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Open PowerShell in the project folder</h4>
+            <p>Navigate to <code>E:\python based softwares\python_video</code> (or right-click inside the folder → <em>Open in Terminal</em>).</p>
+            <div class="code-block">
+              <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+<pre>cd "E:\python based softwares\python_video"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>(New PC only) Install Python 3.14 &amp; create <code>.venv</code></h4>
+            <p>A virtual environment (<code>.venv</code>) keeps this project's packages isolated so they never clash with other Python projects.</p>
+            <div class="code-block">
+              <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+<pre>py install 3.14
+py -3.14 -m venv .venv</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Activate <code>.venv</code> (do this in each new terminal session)</h4>
+            <p>Once activated, you'll see <code>(.venv)</code> at the start of your prompt, and you can type <code>manim</code> or <code>python</code> directly. (Or use <code>.\.venv\Scripts\manim.exe</code> without activating!)</p>
+            <div class="code-block">
+              <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+<pre>.\.venv\Scripts\Activate.ps1</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>(New PC only) Install all required packages</h4>
+            <p>Installs exact versions pinned in <code>requirements.txt</code>: Manim 0.22.1, PyAV 19.1.0, NumPy 2.5.5, Pillow 13.0.0, SciPy 1.18.1.</p>
+            <div class="code-block">
+              <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+<pre>pip install -r requirements.txt</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Verify everything works with a 10-second test render</h4>
+            <p>Renders a tiny test animation from <code>basics/main.py</code> in low quality (no audio files needed).</p>
+            <div class="code-block">
+              <div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div>
+<pre>.\.venv\Scripts\manim.exe --disable_caching -ql -p basics/main.py MyVideo</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOLDER STRUCTURE -->
+    <section id="structure">
+      <div class="sec-head">
+        <div class="sec-icon">📁</div>
+        <div>
+          <h2>Project Folder Structure</h2>
+          <p>Where every script, subtitle, image, and generated video lives.</p>
+        </div>
+      </div>
+
+      <div class="tree"><span class="dir">python_video/</span>
+├── <span class="hl">manim.cfg</span>                 <span class="cmt"># Default render settings (quality = fourk_quality → 2160p60)</span>
+├── <span class="hl">requirements.txt</span>          <span class="cmt"># Exact Python package versions</span>
+├── <span class="hl">documentation.html</span>        <span class="cmt"># You are reading this file!</span>
+├── README.md                 <span class="cmt"># Short project overview</span>
+├── .gitignore                <span class="cmt"># Excludes .venv/, media/, videos/, *.mp4, *.wav from Git</span>
+│
+├── <span class="dir">basics/</span>                   <span class="cmt"># 2 beginner starter scenes (NO audio required)</span>
+├── <span class="dir">branding/</span>                 <span class="cmt"># 8 YouTube intro/outro/logo scenes + intro_music.py (auto-audio!)</span>
+├── <span class="dir">dsa/</span>                      <span class="cmt"># 18 Data Structures &amp; Algorithms tutorials + .srt + voiceover .md</span>
+├── <span class="dir">excel/</span>                    <span class="cmt"># 8 Excel formula tutorials (Parts 1–8) + .srt + README.md</span>
+├── <span class="dir">digital_electronics/</span>      <span class="cmt"># 8 Logic gate &amp; flip-flop wire-diagram tutorials + .srt</span>
+├── <span class="dir">common/</span>                   <span class="cmt"># Shared UI builders, voiceover TTS, SRT tools &amp; video organizer</span>
+├── <span class="dir">assets/</span>                   <span class="cmt"># Logos, portraits (sukanta_hui.png, santa.png) &amp; QR note images</span>
+│
+├── <span class="ign">.venv/</span>                    <span class="cmt"># (gitignored) Python 3.14.11 virtual environment</span>
+├── <span class="ign">media/</span>                    <span class="cmt"># (gitignored) Raw Manim outputs, caches &amp; media/audio/*.wav clips</span>
+└── <span class="ign">videos/</span>                   <span class="cmt"># (gitignored) Organized 4K MP4s &amp; SRTs created by organize_videos.py</span></div>
+    </section>
+
+    <!-- COMMAND LIST -->
+    <section id="commands">
+      <div class="sec-head">
+        <div class="sec-icon">⚡</div>
+        <div>
+          <h2>Command List for Various Jobs</h2>
+          <p>Click <strong>Copy</strong> on any command and paste it into PowerShell from the project root folder.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Beginner Tip:</strong> Notice every command uses <code>.\.venv\Scripts\manim.exe</code> or <code>.\.venv\Scripts\python.exe</code>. That means it works <strong>even if you forgot to activate <code>.venv</code>!</strong> If you already activated it, you can simply shorten it to <code>manim</code> or <code>python</code>.
+      </div>
+
+      <div class="filter-bar" id="cmdFilters">
+        <button class="pill active" data-cmd-filter="all" type="button">All Jobs</button>
+        <button class="pill" data-cmd-filter="setup" type="button">Setup &amp; Env</button>
+        <button class="pill" data-cmd-filter="preview" type="button">Preview &amp; Draft</button>
+        <button class="pill" data-cmd-filter="render4k" type="button">4K Final Render</button>
+        <button class="pill" data-cmd-filter="audio" type="button">Audio &amp; Music</button>
+        <button class="pill" data-cmd-filter="organize" type="button">Organize &amp; Clean</button>
+        <button class="pill" data-cmd-filter="git" type="button">Git &amp; Updates</button>
+        <button class="pill" data-cmd-filter="debug" type="button">Diagnostics</button>
+      </div>
+
+      <div class="cmd-grid" id="cmdGrid">
+        <!-- SETUP -->
+        <div class="cmd-card" data-cat="setup">
+          <div class="cmd-top"><h4>Activate Virtual Environment</h4><span class="badge badge-cyan">Setup</span></div>
+          <p>Turns on <code>.venv</code> in the current PowerShell window so you can type <code>manim</code> and <code>python</code> directly.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\Activate.ps1</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="setup">
+          <div class="cmd-top"><h4>Deactivate Virtual Environment</h4><span class="badge badge-cyan">Setup</span></div>
+          <p>Exits the active <code>.venv</code> and returns to your system Python.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>deactivate</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="setup">
+          <div class="cmd-top"><h4>Install / Sync Requirements</h4><span class="badge badge-cyan">Setup</span></div>
+          <p>Run after pulling updates from Git if <code>requirements.txt</code> changed.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\pip.exe install -r requirements.txt</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="setup">
+          <div class="cmd-top"><h4>Recreate .venv from Scratch (Python 3.14)</h4><span class="badge badge-cyan">Setup</span></div>
+          <p>Fixes a broken virtual environment safely without touching your source files.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Remove-Item -Recurse -Force .venv; py -3.14 -m venv .venv; .\.venv\Scripts\pip.exe install -r requirements.txt</pre></div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Quick Starter Test (Auto-Opens Video)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Fastest way to confirm Manim works — renders <code>MyVideo</code> at 480p15 and opens it automatically (<code>-p</code>).</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -ql -p basics/main.py MyVideo</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Fast Draft Preview (480p @ 15fps)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Best for checking layout, timing, text alignment, and Bengali fonts before a slow 4K render.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -ql dsa/singly_linked_list_c_bengali.py SinglyLinkedListCBengali</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Medium Quality Draft (720p @ 30fps)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Clear enough to read small code lines and Excel formulas while still rendering much faster than 4K.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -qm excel/excel_basic_functions_bengali.py ExcelBasicFunctionsBengali</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Full HD Preview (1080p @ 60fps)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Great balance of crispness and speed — ideal for quick YouTube uploads or final reviews.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -qh digital_electronics/flip_flop_bengali.py FlipFlopBengali</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Save Last Frame as PNG Screenshot</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Instantly grabs a single image of the final frame (<code>-s</code>) — awesome for thumbnails or layout checks!</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql -s branding/youtube_intro_full.py YouTubeIntroFull</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>List All Scenes Inside a File</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Don't remember the exact Scene class name? Check with <code>--list_scenes</code> (or pick interactively).</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql dsa/bst_delete.py --list_scenes</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Render Only Specific Animations (Fast Debug)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Use <code>-n start,end</code> to render only animations 5 through 10 instead of waiting for the entire video.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql -n 5,10 dsa/binary_tree.py BinaryTreeScene</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="preview">
+          <div class="cmd-top"><h4>Render Animated GIF (for Slides/Social)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Outputs a looping <code>.gif</code> instead of an <code>.mp4</code> — great for blog posts or WhatsApp previews.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql --format=gif branding/logo_animation.py LogoAnimation</pre></div>
+        </div>
+
+        <!-- 4K RENDER -->
+        <div class="cmd-card" data-cat="render4k">
+          <div class="cmd-top"><h4>Render Full 4K Video (Default from manim.cfg)</h4><span class="badge badge-gold">4K</span></div>
+          <p><code>manim.cfg</code> sets <code>fourk_quality</code> (3840×2160 @ 60fps). No quality flag needed!</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching dsa/singly_linked_list_c_bengali.py SinglyLinkedListCBengali</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="render4k">
+          <div class="cmd-top"><h4>Render 4K + Custom Output Filename</h4><span class="badge badge-gold">4K</span></div>
+          <p>Save the final MP4 with a friendly name (e.g. <code>SLL_Final.mp4</code>) using <code>-o</code>.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -o SLL_Final dsa/singly_linked_list_c_bengali.py SinglyLinkedListCBengali</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="render4k">
+          <div class="cmd-top"><h4>Render YouTube Intro in 4K (Auto-Music!)</h4><span class="badge badge-gold">4K</span></div>
+          <p>Automatically generates its piano music track via <code>intro_music.py</code> — works out of the box!</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/youtube_intro_full.py YouTubeIntroFull</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="render4k">
+          <div class="cmd-top"><h4>Render YouTube Outro / End Screen in 4K</h4><span class="badge badge-gold">4K</span></div>
+          <p>Renders the 20-second end screen with auto-generated background music.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/youtube_end.py YouTubeEnd</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="render4k">
+          <div class="cmd-top"><h4>Render Transparent Logo Overlay (MOV/WebM)</h4><span class="badge badge-gold">4K</span></div>
+          <p>Add <code>-t</code> for a transparent background so you can overlay the logo in Premiere/DaVinci/CapCut.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -qh -t --format=webm branding/logo_animation.py LogoAnimation</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="render4k">
+          <div class="cmd-top"><h4>Render Multiple Videos Back-to-Back (Batch)</h4><span class="badge badge-gold">4K</span></div>
+          <p>Chain several branding scenes in one PowerShell line — go grab a coffee while it finishes!</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/youtube_intro_full.py YouTubeIntroFull; .\.venv\Scripts\manim.exe --disable_caching branding/youtube_end.py YouTubeEnd; .\.venv\Scripts\python.exe common/organize_videos.py</pre></div>
+        </div>
+
+        <!-- AUDIO -->
+        <div class="cmd-card" data-cat="audio">
+          <div class="cmd-top"><h4>Generate English BST Voiceover (Windows TTS)</h4><span class="badge badge-purple">Audio</span></div>
+          <p>Creates all 7 English <code>.wav</code> clips in <code>media/audio/bst_voiceover/</code> using Microsoft David Desktop.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe common/bst_voiceover.py</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="audio">
+          <div class="cmd-top"><h4>Generate Intro Background Music WAV</h4><span class="badge badge-purple">Audio</span></div>
+          <p>Synthesizes the piano track into <code>media/audio/youtube_intro.wav</code> (12.5 s) using NumPy + SciPy.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe branding/intro_music.py</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="audio">
+          <div class="cmd-top"><h4>List Installed Windows TTS Voices</h4><span class="badge badge-purple">Audio</span></div>
+          <p>Check which voices Windows has available for <code>common/bst_voiceover.py</code>.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis.SpeechSynthesizer).GetInstalledVoices() | ForEach-Object { $_.VoiceInfo.Name }</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="audio">
+          <div class="cmd-top"><h4>List Available Audio Clip Folders</h4><span class="badge badge-purple">Audio</span></div>
+          <p>See which voiceover clip folders you already have inside <code>media/audio/</code>.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Get-ChildItem media\audio -Directory -ErrorAction SilentlyContinue | Select-Object Name, @{N='WAVs';E={(Get-ChildItem $_.FullName -Filter *.wav).Count}}</pre></div>
+        </div>
+
+        <!-- ORGANIZE & CLEAN -->
+        <div class="cmd-card" data-cat="organize">
+          <div class="cmd-top"><h4>Organize 4K Videos into ./videos/</h4><span class="badge badge-green">Organize</span></div>
+          <p>Groups all rendered <code>2160p60/*.mp4</code> and matching <code>.srt</code> files into <code>videos/{dsa,excel,digital_electronics,branding,basics}/</code> using zero-extra-space hardlinks.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe common/organize_videos.py</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="organize">
+          <div class="cmd-top"><h4>Open the Organized Videos Folder</h4><span class="badge badge-green">Organize</span></div>
+          <p>Opens <code>./videos/</code> (or <code>media/videos</code>) directly in Windows File Explorer.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>explorer.exe .\videos</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="organize">
+          <div class="cmd-top"><h4>Check Disk Usage of media/ &amp; videos/</h4><span class="badge badge-green">Organize</span></div>
+          <p>See how much disk space rendered MP4s and cached partial files are using.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>"{0:N2} MB" -f ((Get-ChildItem media\videos -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1MB)</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="organize">
+          <div class="cmd-top"><h4>Clean Partial Render Cache (Keep Audio!)</h4><span class="badge badge-green">Organize</span></div>
+          <p>Safely deletes Manim's temporary partial movie chunks without touching your precious <code>media/audio/</code> voiceovers!</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Get-ChildItem media\videos -Recurse -Directory -Filter partial_movie_files | Remove-Item -Recurse -Force</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="organize">
+          <div class="cmd-top"><h4>Delete Draft 480p/720p Videos Only</h4><span class="badge badge-green">Organize</span></div>
+          <p>Removes low/medium test renders while keeping final 4K (<code>2160p60</code>) MP4s and audio intact.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Get-ChildItem media\videos -Recurse -Directory | Where-Object { $_.Name -in '480p15','720p30' } | Remove-Item -Recurse -Force</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="organize">
+          <div class="cmd-top"><h4>Open This Documentation in Browser</h4><span class="badge badge-green">Organize</span></div>
+          <p>Quickly reopen <code>documentation.html</code> anytime from PowerShell.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Start-Process .\documentation.html</pre></div>
+        </div>
+
+        <!-- GIT -->
+        <div class="cmd-card" data-cat="git">
+          <div class="cmd-top"><h4>Check Modified Files (Git Status)</h4><span class="badge badge-purple">Git</span></div>
+          <p>Shows which scripts or subtitles you changed. Remember <code>media/</code> and <code>.venv/</code> are ignored.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>git status</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="git">
+          <div class="cmd-top"><h4>Get Latest Updates from Another PC</h4><span class="badge badge-purple">Git</span></div>
+          <p>Pulls new lessons, fixes, and <code>.srt</code> files from your remote repository.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>git pull</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="git">
+          <div class="cmd-top"><h4>View Recent Lessons Added</h4><span class="badge badge-purple">Git</span></div>
+          <p>Lists the 10 most recent commits in compact one-line format.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>git log -n 10 --oneline</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="git">
+          <div class="cmd-top"><h4>Save &amp; Push Your Work</h4><span class="badge badge-purple">Git</span></div>
+          <p>Stages your changes, saves a commit with a message, and uploads to GitHub.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>git add .; git commit -m "Describe your change here"; git push</pre></div>
+        </div>
+
+        <!-- DEBUG -->
+        <div class="cmd-card" data-cat="debug">
+          <div class="cmd-top"><h4>Check Manim &amp; Python Versions</h4><span class="badge badge-coral">Debug</span></div>
+          <p>Verify you're running Python 3.14.x and Manim Community v0.22.1 inside <code>.venv</code>.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe --version; .\.venv\Scripts\manim.exe --version</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="debug">
+          <div class="cmd-top"><h4>Check Required Fonts (Bengali &amp; Code)</h4><span class="badge badge-coral">Debug</span></div>
+          <p>Confirms ManimPango can see <code>Nirmala UI</code> (Bengali) and <code>Consolas</code> (code).</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe -c "import manimpango; print([f for f in manimpango.list_fonts() if f in ('Consolas','Nirmala UI')])"</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="debug">
+          <div class="cmd-top"><h4>Check All Python Imports</h4><span class="badge badge-coral">Debug</span></div>
+          <p>Instantly verifies Manim, PyAV, NumPy, Pillow, SciPy, ModernGL, Cairo, and shared <code>common/</code> modules.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe -c "import manim, av, numpy, PIL, scipy, moderngl, manimpango, cairo; import common.project_paths, common.digital_logic_common, common.excel_common, common.bst_voiceover, common.organize_videos; print('ALL OK!')"</pre></div>
+        </div>
+
+        <div class="cmd-card" data-cat="debug">
+          <div class="cmd-top"><h4>Verify Which Pythons Are Installed</h4><span class="badge badge-coral">Debug</span></div>
+          <p>Lists all Python installations managed by Windows Python Install Manager.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>py list</pre></div>
+        </div>
+      </div>
+
+      <div class="empty-state hidden" id="cmdEmpty">No commands match your search. Try clearing the search box or switching to <strong>All Jobs</strong>.</div>
+    </section>
+
+    <!-- FULL SCENE CATALOG -->
+    <section id="catalog">
+      <div class="sec-head">
+        <div class="sec-icon">🎬</div>
+        <div>
+          <h2>Complete Scene &amp; Video Catalog (All 44 Scenes)</h2>
+          <p>Every renderable video in this project, with one-click <strong>Copy Draft</strong> &amp; <strong>Copy 4K</strong> buttons.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>Audio Badge Legend:</strong>
+        <span class="badge badge-green">Ready Now</span> runs immediately with no external files (auto-generates music/TTS or silent).
+        <span class="badge badge-gold">Needs WAVs</span> expects pre-recorded Bengali voiceover <code>.wav</code> files in the shown <code>media/audio/...</code> folder (otherwise Python raises <code>FileNotFoundError</code>).
+      </div>
+
+      <div class="filter-bar" id="catFilters">
+        <button class="pill active" data-cat-filter="all" type="button">All (44)</button>
+        <button class="pill" data-cat-filter="basics" type="button">Basics (2)</button>
+        <button class="pill" data-cat-filter="branding" type="button">Branding (8)</button>
+        <button class="pill" data-cat-filter="dsa" type="button">DSA (18)</button>
+        <button class="pill" data-cat-filter="excel" type="button">Excel Parts 1–8 (8)</button>
+        <button class="pill" data-cat-filter="digital_electronics" type="button">Digital Electronics (8)</button>
+        <button class="pill" data-cat-filter="ready" type="button">✅ Ready Now (12)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Script &amp; Scene Class</th>
+              <th>What It Teaches</th>
+              <th>Audio / SRT</th>
+              <th>Quick Copy Commands</th>
+            </tr>
+          </thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="catEmpty" style="margin-top:12px;">No scenes match your filter or search.</div>
+    </section>
+
+    <!-- CLI FLAGS CHEAT SHEET -->
+    <section id="flags">
+      <div class="sec-head">
+        <div class="sec-icon">🎛️</div>
+        <div>
+          <h2>Manim Flags Cheat Sheet</h2>
+          <p>Understand what every short flag does so you can build your own commands confidently.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flag</th>
+              <th>Full Meaning</th>
+              <th>Resolution / Effect</th>
+              <th>When Beginners Should Use It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>-ql</code></td><td>Quality Low</td><td>854×480 @ 15fps</td><td>Fastest test while writing or editing animations.</td></tr>
+            <tr><td><code>-qm</code></td><td>Quality Medium</td><td>1280×720 @ 30fps</td><td>Readable draft to verify formulas, code &amp; timings.</td></tr>
+            <tr><td><code>-qh</code></td><td>Quality High</td><td>1920×1080 @ 60fps</td><td>Full HD — smooth and sharp, much faster than 4K.</td></tr>
+            <tr><td><code>-qk</code></td><td>Quality 4K</td><td>3840×2160 @ 60fps</td><td>Already the default via <code>manim.cfg</code>! Final YouTube upload.</td></tr>
+            <tr><td><code>-p</code></td><td>Preview</td><td>Auto-opens video player</td><td>Convenient after rendering so you don't hunt for the MP4.</td></tr>
+            <tr><td><code>-s</code></td><td>Save last frame</td><td>Single PNG image</td><td>Thumbnails or instant screenshot of final layout.</td></tr>
+            <tr><td><code>-t</code></td><td>Transparent</td><td>Alpha channel background</td><td>Overlays (logo animations) placed on top of other videos.</td></tr>
+            <tr><td><code>-o Name</code></td><td>Output filename</td><td>Saves as <code>Name.mp4</code></td><td>Giving videos friendly, clean names.</td></tr>
+            <tr><td><code>-n 2,5</code></td><td>Animation range</td><td>Renders only steps 2–5</td><td>Debugging one section without waiting for the whole video.</td></tr>
+            <tr><td><code>--disable_caching</code></td><td>Ignore old cache</td><td>Forces clean fresh render</td><td>Recommended in this repo so edits/audio always reflect accurately.</td></tr>
+            <tr><td><code>--format=gif</code></td><td>Output format</td><td><code>mp4</code>, <code>gif</code>, <code>mov</code>, <code>webm</code>, <code>png</code></td><td>Exporting animations as GIFs or transparent WebM overlays.</td></tr>
+            <tr><td><code>--list_scenes</code></td><td>List classes</td><td>Prints scene names</td><td>When you forgot the exact class name inside a script.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AUDIO & SRT GUIDE -->
+    <section id="audio">
+      <div class="sec-head">
+        <div class="sec-icon">🎙️</div>
+        <div>
+          <h2>Audio, Voiceover &amp; SRT Subtitles Guide</h2>
+          <p>Why audio files are missing after Git clone — and the three ways this project uses audio.</p>
+        </div>
+      </div>
+
+      <p class="lead">
+        Because <code>.wav</code> and <code>.mp3</code> files are large, <code>.gitignore</code> intentionally excludes them.
+        Your video scripts follow <strong>three audio patterns</strong>:
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>1️⃣ Auto-Generated Music</h4>
+          <p><strong>All <code>branding/</code> scenes</strong> call functions inside <code>branding/intro_music.py</code> (or <code>generate_outro_music</code>) to synthesize clean piano &amp; ambient WAVs automatically right inside <code>media/audio/</code>.</p>
+        </div>
+        <div class="card">
+          <h4>2️⃣ Built-in Windows TTS</h4>
+          <p><code>dsa/bst_delete.py</code> checks for AI Awaaz clips first; if missing, it automatically runs <code>common/bst_voiceover.py</code> using <em>Microsoft David Desktop</em> to generate English narration.</p>
+        </div>
+        <div class="card">
+          <h4>3️⃣ External Bengali Voiceovers</h4>
+          <p>The 32 Bengali tutorials (<code>dsa/</code>, <code>excel/</code>, <code>digital_electronics/</code>) expect pre-recorded <code>.wav</code> clips in <code>media/audio/&lt;script_name&gt;/</code>. Copy that folder from your other PC to render them!</p>
+        </div>
+      </div>
+
+      <div class="callout callout-tip" style="margin-top:16px;">
+        <strong>How Subtitles (<code>.srt</code>) Work:</strong> All 32 Bengali lessons are already paired with UTF-8 <code>.srt</code> subtitle files saved directly beside their Python scripts (e.g. <code>dsa/avl_tree_bengali.srt</code>). Whenever you re-render a lesson, Manim automatically updates the <code>.srt</code> and copies it next to the rendered <code>.mp4</code> — ready to upload to YouTube Studio as Bengali CC!
+      </div>
+
+      <h3>Excel Curriculum Notes</h3>
+      <p class="lead">
+        The <code>excel/</code> series (Parts 1–8) follows the <strong>Coder &amp; AccoTax</strong> curriculum at <code>codernaccotax.co.in/excel</code>.
+        Each video uses Bengali narration with crisp English function names (<code>VLOOKUP</code>, <code>XLOOKUP</code>, <code>SUMIFS</code>),
+        shows a live <code>fx</code> formula bar, highlights worksheet cell ranges, and embeds a scannable QR card from <code>assets/qr_excel_part*.png</code>.
+      </p>
+    </section>
+
+    <!-- COMMON & ASSETS -->
+    <section id="common">
+      <div class="sec-head">
+        <div class="sec-icon">🧰</div>
+        <div>
+          <h2>Shared Helpers (<code>common/</code>) &amp; Assets (<code>assets/</code>)</h2>
+          <p>Reusable building blocks so you never copy-paste UI code between videos.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4><code>common/project_paths.py</code></h4>
+          <p>Adds the project root, <code>common/</code>, <code>dsa/</code>, and <code>branding/</code> to Python's <code>sys.path</code> so scripts inside subfolders can cleanly import shared helpers.</p>
+        </div>
+        <div class="card">
+          <h4><code>common/digital_logic_common.py</code></h4>
+          <p>IEEE logic gate symbols (AND, OR, NAND, NOT), wire-diagram helpers, pin badges, <code>load_audio_clips()</code>, cue-timing resolver, and <code>export_srt_copies()</code> used across Digital Electronics, DSA, and Excel.</p>
+        </div>
+        <div class="card">
+          <h4><code>common/excel_common.py</code></h4>
+          <p>Interactive Excel worksheet grid generator (columns A/B/C, rows 1/2/3), live Name Box + <code>fx</code> Formula Bar, animated cell updates, and range highlighting.</p>
+        </div>
+        <div class="card">
+          <h4><code>common/bst_voiceover.py</code></h4>
+          <p>Synthesizes timed English narration WAVs via Windows <code>System.Speech</code>, measures exact WAV durations with <code>wave</code>, and loads pre-recorded AI Awaaz clips if present.</p>
+        </div>
+        <div class="card">
+          <h4><code>common/organize_videos.py</code></h4>
+          <p>Scans <code>media/videos/*/2160p60/*.mp4</code> and creates NTFS hardlinks (zero extra disk usage, fallback to copy) inside <code>./videos/&lt;category&gt;/</code> along with matching <code>.srt</code> files.</p>
+        </div>
+        <div class="card">
+          <h4><code>assets/</code> Images</h4>
+          <p>Contains <code>coder_accotax_logo.png</code>, <code>sukanta_hui.png</code>, <code>santa.png</code>, plus 12 study-notes QR codes (<code>qr_excel_part1–8</code>, <code>qr_graph</code>, <code>qr_infix_postfix</code>, <code>qr_infix_prefix</code>, <code>qr_insertion_sort</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIRST VIDEO TUTORIAL -->
+    <section id="first-video">
+      <div class="sec-head">
+        <div class="sec-icon">✨</div>
+        <div>
+          <h2>Make Your Own First Video (5-Minute Walkthrough)</h2>
+          <p>Copy this tiny template into <code>basics/hello_manim.py</code> and watch your custom animation come alive!</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Create <code>basics/hello_manim.py</code></h4>
+            <p>Notice the 6 bootstrap lines at the top (keeps imports consistent with the rest of this project) and a class inheriting from <code>Scene</code> with a <code>construct(self)</code> method.</p>
+            <div class="code-block"><div class="code-header"><span>python — basics/hello_manim.py</span><button class="copy-btn" type="button">Copy</button></div><pre>import sys
+from pathlib import Path
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from common.project_paths import setup_project_paths
+ROOT_DIR = setup_project_paths()
+
+from manim import *
+
+
+class HelloWorld(Scene):
+    def construct(self):
+        title = Text("Coder &amp; AccoTax", font="Nirmala UI", font_size=48, color=BLUE)
+        subtitle = Text("বাংলা + English Animation!", font="Nirmala UI", font_size=30, color=TEAL)
+        subtitle.next_to(title, DOWN, buff=0.4)
+
+        self.play(Write(title))
+        self.play(FadeIn(subtitle, shift=UP * 0.3))
+        self.wait(1.5)
+        self.play(FadeOut(title, subtitle))</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Render a fast draft preview &amp; auto-open it</h4>
+            <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -ql -p basics/hello_manim.py HelloWorld</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Happy with it? Render final 4K &amp; organize!</h4>
+            <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching basics/hello_manim.py HelloWorld; .\.venv\Scripts\python.exe common/organize_videos.py</pre>
+            </div>
+            <p>Your 4K video will be waiting at <code>videos/basics/HelloWorld.mp4</code>!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TROUBLESHOOTING FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-icon">🛠️</div>
+        <div>
+          <h2>Troubleshooting FAQ</h2>
+          <p>Click any question to expand the quick fix.</p>
+        </div>
+      </div>
+
+      <details class="faq" open>
+        <summary>Why do I get <code>FileNotFoundError: Missing voiceover clip: media\audio\...</code>?</summary>
+        <div class="faq-body">
+          Voiceover <code>.wav</code> files are excluded by <code>.gitignore</code>, so Git does not download them. Copy the matching folder from your other computer's <code>media/audio/</code> directory into <code>E:\python based softwares\python_video\media\audio\</code>. Tip: switch the Scene Catalog filter to <strong>✅ Ready Now (12)</strong> to test videos that don't require external audio.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Pip fails with <code>Failed building wheel for glcontext — Microsoft Visual C++ 14.0 required</code></summary>
+        <div class="faq-body">
+          That happens when you accidentally create <code>.venv</code> with <strong>Python 3.15</strong>. Delete <code>.venv</code> and recreate it using <strong>Python 3.14</strong>:
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Remove-Item -Recurse -Force .venv; py -3.14 -m venv .venv; .\.venv\Scripts\pip.exe install -r requirements.txt</pre></div>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>PowerShell says <code>running scripts is disabled on this system</code> when activating <code>.venv</code></summary>
+        <div class="faq-body">
+          You don't even need to activate <code>.venv</code> if you call <code>.\.venv\Scripts\manim.exe</code> directly! Or allow local scripts for your user account once:
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</pre></div>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Why is rendering taking so long?</summary>
+        <div class="faq-body">
+          <code>manim.cfg</code> defaults to <strong>4K (3840×2160 @ 60fps)</strong> — that's 4× more pixels than 1080p! Always add <code>-ql</code> (480p15) or <code>-qm</code> (720p30) while previewing/editing, and only run without a flag when you're ready for the final YouTube render.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Bengali text looks like empty boxes or broken characters</summary>
+        <div class="faq-body">
+          The scripts use Windows' built-in <code>Nirmala UI</code> font. Confirm it's visible to Manim with the font check command under <strong>Diagnostics</strong>. On a fresh Windows machine, install the Bengali language pack in <em>Windows Settings → Time &amp; Language → Language &amp; region</em>.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Does <code>common/organize_videos.py</code> double my disk space?</summary>
+        <div class="faq-body">
+          No! On NTFS (standard Windows drives), it uses <code>os.link()</code> to create <strong>hardlinks</strong> — the same file data appears in both <code>media/videos/...</code> and <code>videos/...</code> using zero extra bytes. Deleting one link keeps the file safe in the other.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Do I need to install FFmpeg or LaTeX (MiKTeX)?</summary>
+        <div class="faq-body">
+          <strong>No!</strong> None of the scripts use <code>Tex()</code> or <code>MathTex()</code> (they all use <code>Text()</code> with Pango), and Manim v0.22.1 handles video/audio encoding directly through the bundled <code>av</code> (PyAV) wheel.
+        </div>
+      </details>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary">
+      <div class="sec-head">
+        <div class="sec-icon">📖</div>
+        <div>
+          <h2>Glossary for Beginners</h2>
+          <p>Plain-English definitions of terms you'll see in this project.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h4>Manim</h4><p>A Python library (originally created by 3Blue1Brown) that turns math/code instructions into crisp animated videos.</p></div>
+        <div class="card"><h4>Scene</h4><p>A Python class representing one complete video. Everything that animates happens inside its <code>construct(self)</code> method.</p></div>
+        <div class="card"><h4>Mobject</h4><p>"Mathematical Object" — anything drawn on screen (circle, arrow, text, Excel cell, logic gate, image).</p></div>
+        <div class="card"><h4>.venv</h4><p>Virtual environment folder holding this project's exact Python 3.14 interpreter and packages without affecting the rest of your PC.</p></div>
+        <div class="card"><h4>manim.cfg</h4><p>Tiny config file at the project root that sets default quality to <code>fourk_quality</code> (3840×2160 @ 60fps).</p></div>
+        <div class="card"><h4>SRT (.srt)</h4><p>Standard subtitle file with timestamps (e.g. <code>00:00:01,200 --&gt; 00:00:04,500</code>) that you upload directly to YouTube.</p></div>
+        <div class="card"><h4>FPS</h4><p>Frames Per Second. Drafts use 15 fps for speed; final 4K videos use silky-smooth 60 fps.</p></div>
+        <div class="card"><h4>Hardlink</h4><p>A second folder entry pointing to the exact same file bytes on disk — instant organization with 0 extra MB used.</p></div>
+        <div class="card"><h4>PyAV (<code>av</code>)</h4><p>Python bindings for FFmpeg libraries bundled in a single pip wheel, so you don't need a separate FFmpeg install.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Coder &amp; AccoTax — 4K Manim Educational Video Studio</strong><br />
+      Generated from repository structure • Manim Community v0.22.1 • Python 3.14.11 • Works 100% offline
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+<script>
+(() => {
+  // === Full Scene Catalog (verified directly from repo AST scan) ===
+  const SCENES = [
+    // Basics (2) - Ready Now
+    { cat: "basics", file: "basics/main.py", cls: "MyVideo", desc: "Starter test animation: Circle → Square → Rotate → 'Manim Ready!'", audio: "none", srt: false },
+    { cat: "basics", file: "basics/arrow_move.py", cls: "MoveArrow", desc: "Starter experiment animating an Arrow moving around the screen", audio: "none", srt: false },
+
+    // Branding (8) - Auto-generated music / Ready Now
+    { cat: "branding", file: "branding/youtube_intro.py", cls: "YouTubeIntro", desc: "Standard Coder & AccoTax YouTube intro animation", audio: "auto", srt: false },
+    { cat: "branding", file: "branding/youtube_intro_full.py", cls: "YouTubeIntroFull", desc: "Full intro: side-by-side logo + dotted portrait (auto music)", audio: "auto", srt: false },
+    { cat: "branding", file: "branding/youtube_end.py", cls: "YouTubeEnd", desc: "20s YouTube End Screen / Outro with auto-generated music", audio: "auto", srt: false },
+    { cat: "branding", file: "branding/logo_animation.py", cls: "LogoAnimation", desc: "Animated concentric logo circles construction", audio: "none", srt: false },
+    { cat: "branding", file: "branding/logo_assemble.py", cls: "LogoAssemble", desc: "Assembling shaded blue logo components", audio: "none", srt: false },
+    { cat: "branding", file: "branding/logo_showcase.py", cls: "LogoShowcase", desc: "15s logo showcase sequence with auto-generated music", audio: "auto", srt: false },
+    { cat: "branding", file: "branding/dot_portrait.py", cls: "DotPortrait", desc: "Animated dot-matrix portrait with auto-generated music", audio: "auto", srt: false },
+    { cat: "branding", file: "branding/happy_xmas.py", cls: "HappyXmas", desc: "Festive Christmas greeting animation with auto-generated music", audio: "auto", srt: false },
+
+    // DSA (18)
+    { cat: "dsa", file: "dsa/binary_tree.py", cls: "BinaryTreeScene", desc: "Visual binary tree animation (silent / quick test)", audio: "none", srt: false },
+    { cat: "dsa", file: "dsa/bst_delete.py", cls: "BSTDeleteTwoChildren", desc: "English BST deletion (two children) — auto Windows TTS fallback", audio: "tts", srt: false },
+    { cat: "dsa", file: "dsa/bst_delete_bengali.py", cls: "BSTDeleteTwoChildrenBengali", desc: "Bengali BST deletion (all 3 cases) synced with voiceover", audio: "media/audio/bst_voiceover_bengali", srt: true },
+    { cat: "dsa", file: "dsa/bst_delete_algorithm_bengali.py", cls: "BSTDeleteAlgorithmBengali", desc: "Bengali step-by-step BST node deletion algorithm trace", audio: "media/audio/bst_algorithm_bengali", srt: true },
+    { cat: "dsa", file: "dsa/bst_delete_c_bengali.py", cls: "BSTDeleteCBengali", desc: "Bengali C language BST deletion with free() memory cleanup", audio: "media/audio/bst_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/avl_tree_bengali.py", cls: "AVLTreeBengali", desc: "AVL Tree: Balance Factor, LL/RR/LR/RL rotations & complexity", audio: "media/audio/avl_tree_bengali", srt: true },
+    { cat: "dsa", file: "dsa/tree_traversals_c_bengali.py", cls: "TreeTraversalsCBengali", desc: "Binary Tree Traversals: Preorder, Inorder, Postorder, Level Order", audio: "media/audio/tree_traversals_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/singly_linked_list_c_bengali.py", cls: "SinglyLinkedListCBengali", desc: "Singly Linked List in C: memory, insert, delete & 3-pointer reverse", audio: "media/audio/singly_linked_list_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/stack_c_bengali.py", cls: "StackCBengali", desc: "Stack in C: push, pop, peek, Overflow & Underflow", audio: "media/audio/stack_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/queue_c_bengali.py", cls: "QueueCBengali", desc: "Linear Queue (FIFO) in C: enqueue, dequeue & edge cases", audio: "media/audio/queue_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/circular_queue_c_bengali.py", cls: "CircularQueueCBengali", desc: "Circular Queue in C: wrap-around math & all edge cases", audio: "media/audio/circular_queue_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/graph_c_bengali.py", cls: "GraphCBengali", desc: "Graph in C: Matrix vs List, BFS & DFS traversals + QR notes", audio: "media/audio/graph_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/infix_postfix_c_bengali.py", cls: "InfixPostfixCBengali", desc: "Infix to Postfix & Evaluation with push/pop rules + QR", audio: "media/audio/infix_postfix_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/infix_prefix_bengali.py", cls: "InfixPrefixBengali", desc: "Infix to Prefix (4-step Mirror Method) & evaluation + QR", audio: "media/audio/infix_prefix_bengali", srt: true },
+    { cat: "dsa", file: "dsa/binary_search_c_bengali.py", cls: "BinarySearchCBengali", desc: "Binary Search in C: Found, Not Found & O(log n)", audio: "media/audio/binary_search_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/insertion_sort_c_bengali.py", cls: "InsertionSortCBengali", desc: "Insertion Sort in C: Shift vs Swap, Adaptive O(n) & Online + QR", audio: "media/audio/insertion_sort_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/merge_sort_c_bengali.py", cls: "MergeSortCBengali", desc: "Merge Sort in C: Divide & Conquer + Stability", audio: "media/audio/merge_sort_c_bengali", srt: true },
+    { cat: "dsa", file: "dsa/quick_sort_c_bengali.py", cls: "QuickSortCBengali", desc: "Quick Sort in C: Lomuto Partition, Pivot & In-place", audio: "media/audio/quick_sort_c_bengali", srt: true },
+
+    // Excel (8) - Parts 1 to 8
+    { cat: "excel", file: "excel/excel_basic_functions_bengali.py", cls: "ExcelBasicFunctionsBengali", desc: "Part 1: Formula anatomy, BODMAS, SUM, AVG, COUNT, MIN/MAX, ROUND & $", audio: "media/audio/excel_basic_functions_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_logical_conditional_bengali.py", cls: "ExcelLogicalConditionalBengali", desc: "Part 2: IF, AND/OR, IFS, IFERROR, SUMIF/SUMIFS & COUNTIF/COUNTIFS", audio: "media/audio/excel_logical_conditional_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_lookup_functions_bengali.py", cls: "ExcelLookupFunctionsBengali", desc: "Part 3: VLOOKUP (0 vs 1), HLOOKUP, INDEX+MATCH & XLOOKUP", audio: "media/audio/excel_lookup_functions_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_text_date_time_bengali.py", cls: "ExcelTextDateTimeBengali", desc: "Part 4: TRIM, LEFT/RIGHT/MID, TEXTJOIN, DATEDIF, EOMONTH, NETWORKDAYS", audio: "media/audio/excel_text_date_time_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_business_dynamic_arrays_bengali.py", cls: "ExcelBusinessDynamicArraysBengali", desc: "Part 5: SUMPRODUCT, SUBTOTAL, AGGREGATE, UNIQUE, FILTER, SORT, SEQUENCE", audio: "media/audio/excel_business_dynamic_arrays_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_financial_functions_bengali.py", cls: "ExcelFinancialFunctionsBengali", desc: "Part 6: PMT, IPMT, PPMT, FV, PV, NPER, RATE, NPV, IRR, SLN, DDB", audio: "media/audio/excel_financial_functions_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_array_reshaping_textsplit_bengali.py", cls: "ExcelArrayReshapingTextSplitBengali", desc: "Part 7: VSTACK, HSTACK, TOCOL, TOROW, WRAPROWS, TAKE, DROP, TEXTSPLIT", audio: "media/audio/excel_array_reshaping_textsplit_bengali", srt: true },
+    { cat: "excel", file: "excel/excel_lambda_regex_bengali.py", cls: "ExcelLambdaRegexBengali", desc: "Part 8: LET, LAMBDA, MAP, BYROW, SCAN, REDUCE & Regex functions", audio: "media/audio/excel_lambda_regex_bengali", srt: true },
+
+    // Digital Electronics (8)
+    { cat: "digital_electronics", file: "digital_electronics/sr_latch_nand_bengali.py", cls: "SRLatchNandBengali", desc: "Active-Low NAND SR Latch with 2-NAND gate wire diagram", audio: "media/audio/sr_latch_nand_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/sr_flipflop_clock_nand_bengali.py", cls: "SRFlipFlopClockNandBengali", desc: "Clocked SR Flip-Flop (adding clock control to NAND SR Latch)", audio: "media/audio/sr_flipflop_clock_nand_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/flip_flop_bengali.py", cls: "FlipFlopBengali", desc: "Flip-Flops explained with animated gate-level wire diagrams", audio: "media/audio/flip_flop_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/clock_triggering_bengali.py", cls: "ClockTriggeringBengali", desc: "Level vs Edge Triggering & edge detector wire diagram", audio: "media/audio/clock_triggering_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/jk_flipflop_race_around_bengali.py", cls: "JKFlipFlopRaceAroundBengali", desc: "JK Flip-Flop & the Race-Around Condition explained visually", audio: "media/audio/jk_flipflop_race_around_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/master_slave_jk_bengali.py", cls: "MasterSlaveJKBengali", desc: "Master-Slave JK Flip-Flop wire diagram solving Race-Around", audio: "media/audio/master_slave_jk_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/encoder_bengali.py", cls: "EncoderBengali", desc: "8-to-3 Binary Encoder OR-gate matrix wire diagram", audio: "media/audio/encoder_bengali", srt: true },
+    { cat: "digital_electronics", file: "digital_electronics/priority_encoder_bengali.py", cls: "PriorityEncoderBengali", desc: "4-to-2 Priority Encoder: why needed & gate wire diagram", audio: "media/audio/priority_encoder_bengali", srt: true }
+  ];
+
+  const CAT_LABELS = {
+    basics: { label: "Basics", cls: "badge-cyan" },
+    branding: { label: "Branding", cls: "badge-purple" },
+    dsa: { label: "DSA", cls: "badge-teal" },
+    excel: { label: "Excel", cls: "badge-green" },
+    digital_electronics: { label: "Digital", cls: "badge-gold" }
+  };
+
+  // === Clipboard helper + Toast ===
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  async function copyText(text, btn, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = "✓ Copied";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1400);
+    }
+    showToast(label || "Copied to clipboard!");
+  }
+
+  // Hook up static code block copy buttons
+  document.querySelectorAll(".code-block .copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const pre = btn.closest(".code-block").querySelector("pre");
+      copyText(pre.innerText.trim(), btn, "Command copied!");
+    });
+  });
+
+  // === Render Catalog Table ===
+  const catalogBody = document.getElementById("catalogBody");
+  function buildCatalog() {
+    catalogBody.innerHTML = "";
+    SCENES.forEach(s => {
+      const meta = CAT_LABELS[s.cat];
+      const isReady = s.audio === "none" || s.audio === "auto" || s.audio === "tts";
+      let audioHtml = "";
+      if (s.audio === "none") audioHtml = `<span class="badge badge-green">Ready Now</span> <span style="font-size:11.5px;color:var(--text-dim)">Silent</span>`;
+      else if (s.audio === "auto") audioHtml = `<span class="badge badge-green">Ready Now</span> <span style="font-size:11.5px;color:var(--text-dim)">Auto Music</span>`;
+      else if (s.audio === "tts") audioHtml = `<span class="badge badge-green">Ready Now</span> <span style="font-size:11.5px;color:var(--text-dim)">Auto Win TTS</span>`;
+      else audioHtml = `<span class="badge badge-gold">Needs WAVs</span><div style="font-family:var(--mono);font-size:10.5px;color:var(--text-dim);margin-top:3px;">${s.audio}/</div>`;
+      if (s.srt) audioHtml += `<div style="margin-top:3px;"><span class="badge badge-cyan" style="font-size:10px;padding:2px 7px;">+ SRT</span></div>`;
+
+      const draftCmd = `.\\.venv\\Scripts\\manim.exe --disable_caching -ql -p ${s.file} ${s.cls}`;
+      const fullCmd = `.\\.venv\\Scripts\\manim.exe --disable_caching ${s.file} ${s.cls}`;
+
+      const tr = document.createElement("tr");
+      tr.dataset.cat = s.cat;
+      tr.dataset.ready = isReady ? "1" : "0";
+      tr.dataset.search = `${s.cat} ${s.file} ${s.cls} ${s.desc} ${s.audio}`.toLowerCase();
+      tr.innerHTML = `
+        <td><span class="badge ${meta.cls}">${meta.label}</span></td>
+        <td>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--text);font-weight:700;">${s.cls}</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:2px;">${s.file}</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12.6px;min-width:210px;">${s.desc}</td>
+        <td>${audioHtml}</td>
+        <td style="white-space:nowrap;">
+          <button class="mini-copy" type="button" data-cmd="${draftCmd.replace(/"/g, "&quot;")}" data-lbl="Draft (-ql) copied!">Copy Draft</button>
+          <button class="mini-copy" type="button" data-cmd="${fullCmd.replace(/"/g, "&quot;")}" data-lbl="4K Render copied!">Copy 4K</button>
+        </td>
+      `;
+      catalogBody.appendChild(tr);
+    });
+
+    catalogBody.querySelectorAll(".mini-copy").forEach(btn => {
+      btn.addEventListener("click", () => copyText(btn.dataset.cmd, btn, btn.dataset.lbl));
+    });
+  }
+  buildCatalog();
+
+  // === Filters + Global Search ===
+  let activeCmdFilter = "all";
+  let activeCatFilter = "all";
+  const searchInput = document.getElementById("globalSearch");
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+
+    // Commands
+    let cmdVisible = 0;
+    document.querySelectorAll("#cmdGrid .cmd-card").forEach(card => {
+      const catOk = activeCmdFilter === "all" || card.dataset.cat === activeCmdFilter;
+      const qOk = !q || card.innerText.toLowerCase().includes(q);
+      const show = catOk && qOk;
+      card.classList.toggle("hidden", !show);
+      if (show) cmdVisible++;
+    });
+    document.getElementById("cmdEmpty").classList.toggle("hidden", cmdVisible > 0);
+
+    // Catalog
+    let catVisible = 0;
+    document.querySelectorAll("#catalogBody tr").forEach(tr => {
+      const catOk =
+        activeCatFilter === "all" ||
+        (activeCatFilter === "ready" ? tr.dataset.ready === "1" : tr.dataset.cat === activeCatFilter);
+      const qOk = !q || tr.dataset.search.includes(q);
+      const show = catOk && qOk;
+      tr.classList.toggle("hidden", !show);
+      if (show) catVisible++;
+    });
+    document.getElementById("catEmpty").classList.toggle("hidden", catVisible > 0);
+  }
+
+  document.querySelectorAll("#cmdFilters .pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll("#cmdFilters .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeCmdFilter = pill.dataset.cmdFilter;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll("#catFilters .pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll("#catFilters .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeCatFilter = pill.dataset.catFilter;
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+
+  // === Theme Toggle (Dark / Light) ===
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("ca-docs-theme", theme); } catch {}
+    if (theme === "light") {
+      themeIcon.textContent = "🌙";
+      themeLabel.textContent = "Switch to Dark Mode";
+    } else {
+      themeIcon.textContent = "☀️";
+      themeLabel.textContent = "Switch to Light Mode";
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem("ca-docs-theme");
+    if (saved === "light" || saved === "dark") setTheme(saved);
+  } catch {}
+
+  themeBtn.addEventListener("click", () => {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  // === Mobile Menu Toggle ===
+  const sidebar = document.getElementById("sidebar");
+  document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+  sidebar.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => sidebar.classList.remove("open"));
+  });
+
+  // === Active Nav Highlight on Scroll ===
+  const navLinks = [...document.querySelectorAll(".nav-links a")];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = "#" + entry.target.id;
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(s => observer.observe(s));
+})();
+</script>
+</body>
+</html>
