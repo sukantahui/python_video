@@ -1,0 +1,63 @@
+1
+00:00:01,800 --> 00:00:05,500
+Coder & AccoTax-এর JavaScript মাস্টারক্লাসে স্বাগতম!
+
+2
+00:00:05,500 --> 00:00:13,830
+আজ শিখব var, let ও const-এর আসল পার্থক্য ও Scoping Rules।
+
+3
+00:00:13,830 --> 00:00:24,470
+var হলো function-scoped; কিন্তু let ও const হলো block-scoped ({})।
+
+4
+00:00:24,470 --> 00:00:33,792
+let-এ মান বদলানো যায়, const-এ reassign করলে TypeError আসে!
+
+5
+00:00:34,250 --> 00:00:41,100
+এবার V8 Engine-এর ভেতরে দেখি Hoisting আর Temporal Dead Zone (TDZ)!
+
+6
+00:00:41,100 --> 00:00:47,930
+Creation Phase-এ engine সব declaration খুঁজে মেমরিতে জায়গা তৈরি করে।
+
+7
+00:00:47,930 --> 00:00:56,850
+var legacyTax hoist হয়ে undefined পায়, তাই error আসে না।
+
+8
+00:00:56,850 --> 00:01:08,570
+let taxRate hoist হলেও uninitialized (TDZ) — access করলেই ReferenceError!
+
+9
+00:01:09,033 --> 00:01:14,133
+ক্লাসরুম ল্যাবের বিখ্যাত ট্র্যাপ: loop-এর ভেতর setTimeout!
+
+10
+00:01:14,133 --> 00:01:26,703
+var i দিয়ে লুপ চালালে মেমরিতে একটিই shared i — আউটপুট: 5, 5, 5, 5, 5!
+
+11
+00:01:26,703 --> 00:01:37,689
+let i ব্যবহার করলে প্রতিটি iteration-এ আলাদা binding -> আউটপুট: 0, 1, 2, 3, 4!
+
+12
+00:01:38,150 --> 00:01:48,950
+Global browser script-এ var লিখলে তা window object-এ যুক্ত হয়ে যায়!
+
+13
+00:01:48,950 --> 00:01:53,450
+কিন্তু top-level let ও const কখনো window-কে pollute করে না।
+
+14
+00:01:53,450 --> 00:02:02,558
+ES Module (type='module')-এ আলাদা scope ও strict mode থাকে!
+
+15
+00:02:03,017 --> 00:02:14,697
+সেরা নিয়ম: default হিসেবে const, বদলাতে হলে let, var এড়িয়ে চলুন!
+
+16
+00:02:14,697 --> 00:02:25,601
+পুরো রোডম্যাপ ও নোটস: QR স্ক্যান বা codernaccotax.co.in/javascript/roadmap

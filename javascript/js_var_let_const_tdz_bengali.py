@@ -36,31 +36,30 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_intro": [
-        "Coder & AccoTax-এর JavaScript মাস্টারক্লাসে স্বাগতম!",
-        "আজ শিখব var, let ও const-এর আসল পার্থক্য ও Scoping Rules।",
-        "var হলো function-scoped; কিন্তু let ও const হলো block-scoped ({})।",
-        "let-এ মান বদলানো যায়, const-এ reassign করলে TypeError আসে!",
+        ("Coder & AccoTax-এর JavaScript মাস্টারক্লাসে স্বাগতম!", 0.00, 3.70),
+        ("আজ শিখব var, let ও const-এর আসল পার্থক্য ও Scoping Rules।", 3.70, 12.03),
+        ("var হলো function-scoped; কিন্তু let ও const হলো block-scoped ({})।", 12.03, 22.67),
+        ("let-এ মান বদলানো যায়, const-এ reassign করলে TypeError আসে!", 22.67, 31.992),
     ],
     "seg_02_hoisting_tdz": [
-        "V8 Engine কোড চালানোর আগেই Creation Phase-এ মেমরি তৈরি করে।",
-        "var legacyTax hoist হয়ে undefined পায়, তাই error আসে না।",
-        "let taxRate hoist হয় কিন্তু uninitialized থাকে — এটাই TDZ!",
-        "TDZ-এর ভেতর access করলেই ReferenceError ছুড়ে দেয়।",
+        ("এবার V8 Engine-এর ভেতরে দেখি Hoisting আর Temporal Dead Zone (TDZ)!", 0.00, 6.85),
+        ("Creation Phase-এ engine সব declaration খুঁজে মেমরিতে জায়গা তৈরি করে।", 6.85, 13.68),
+        ("var legacyTax hoist হয়ে undefined পায়, তাই error আসে না।", 13.68, 22.60),
+        ("let taxRate hoist হলেও uninitialized (TDZ) — access করলেই ReferenceError!", 22.60, 34.320),
     ],
     "seg_03_loop_trap": [
-        "ক্লাসরুম ল্যাবের বিখ্যাত ট্র্যাপ: loop-এর ভেতর setTimeout!",
-        "var i দিয়ে লুপ চালালে একটিই shared i — আউটপুট: 5, 5, 5, 5, 5!",
-        "let i ব্যবহার করলে প্রতিটি iteration-এ আলাদা মেমরি তৈরি হয়।",
-        "তাই let-এ সঠিক আউটপুট পাওয়া যায়: 0, 1, 2, 3, 4!",
+        ("ক্লাসরুম ল্যাবের বিখ্যাত ট্র্যাপ: loop-এর ভেতর setTimeout!", 0.00, 5.10),
+        ("var i দিয়ে লুপ চালালে মেমরিতে একটিই shared i — আউটপুট: 5, 5, 5, 5, 5!", 5.10, 17.67),
+        ("let i ব্যবহার করলে প্রতিটি iteration-এ আলাদা binding -> আউটপুট: 0, 1, 2, 3, 4!", 17.67, 28.656),
     ],
     "seg_04_window_module": [
-        "Global script-এ var লিখলে তা window object-এ যুক্ত হয়ে যায়।",
-        "কিন্তু top-level let ও const কখনো window-কে pollute করে না।",
-        "ES Module (type='module')-এ আলাদা scope ও strict mode থাকে!",
+        ("Global browser script-এ var লিখলে তা window object-এ যুক্ত হয়ে যায়!", 0.00, 10.80),
+        ("কিন্তু top-level let ও const কখনো window-কে pollute করে না।", 10.80, 15.30),
+        ("ES Module (type='module')-এ আলাদা scope ও strict mode থাকে!", 15.30, 24.408),
     ],
     "seg_05_summary_qr": [
-        "সেরা নিয়ম: default হিসেবে const, বদলাতে হলে let, var এড়িয়ে চলুন!",
-        "পুরো রোডম্যাপ ও নোটস: codernaccotax.co.in/javascript/roadmap",
+        ("সেরা নিয়ম: default হিসেবে const, বদলাতে হলে let, var এড়িয়ে চলুন!", 0.00, 11.68),
+        ("পুরো রোডম্যাপ ও নোটস: QR স্ক্যান বা codernaccotax.co.in/javascript/roadmap", 11.68, 22.584),
     ],
 }
 
@@ -332,40 +331,62 @@ class JSVarLetConstTDZBengali(Scene):
         ui["set_mode_vars"]("Module Isolation", "#C792EA", "No global window pollution")
         ui["wait_until"](end_t)
 
-        # ── SEG 5: Golden Rule Summary + Optional QR ──────────────────────
+        # ── SEG 5: Golden Rule Summary + Roadmap QR Card ──────────────────
         _, end_t = ui["start_voice"]("seg_05_summary_qr")
         ui["set_status"]("Golden Rule & Next Steps on Roadmap", "#C3E88D")
         self.play(FadeOut(mod_grp), run_time=0.4)
 
-        rule_card = make_info_card(
-            np.array([RIGHT_X, 0.90, 0.0]),
-            5.96,
-            1.88,
-            "Golden Rule for Modern JavaScript",
-            [
-                "1. Default to   const  (safer, immutable ref)",
-                "2. Switch to    let    when value must change",
-                "3. Avoid        var    (hoist & loop bugs)",
-            ],
-            "#C3E88D",
-            title_size=14.5,
-            body_size=11.4,
-        )
+        notes_card = RoundedRectangle(
+            width=6.28, height=2.66, corner_radius=0.12, fill_color="#0F182D", fill_opacity=0.96, stroke_color="#C3E88D", stroke_width=1.8
+        ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
+
+        qr_bg = RoundedRectangle(
+            width=1.92, height=1.92, corner_radius=0.10, fill_color="#FFFFFF", fill_opacity=1.0, stroke_color="#7CE0F7", stroke_width=2.0
+        ).move_to(np.array([RIGHT_X - 1.92, 0.80, 0.0])).set_z_index(11)
+        qr_path = root_dir / "assets" / "qr_js_var_let_const_notes.png"
+        qr_mobs = VGroup()
+        if qr_path.exists():
+            qr_img = ImageMobject(str(qr_path)).set_z_index(12)
+            qr_img.height = 1.74
+            qr_img.move_to(qr_bg.get_center())
+            qr_cap = Text("SCAN FOR JS ROADMAP", font="Consolas", font_size=7.3, color="#FFD166", weight=BOLD).move_to(
+                np.array([RIGHT_X - 1.92, -0.24, 0.0])
+            ).set_z_index(11)
+            qr_mobs = VGroup(qr_bg, qr_cap)
+
+        notes_hdr = Text("Golden Rule: Modern JS", font="Consolas", font_size=13.0, color="#C3E88D", weight=BOLD).move_to(
+            np.array([RIGHT_X + 1.05, 1.48, 0.0])
+        ).set_z_index(11)
+        notes_pts = Text(
+            "1. Default to const (safer ref)\n"
+            "2. Use let if value changes\n"
+            "3. Avoid var (hoist & loop bugs)\n"
+            "4. Prefer ES Modules (type=module)",
+            font="Consolas",
+            font_size=8.2,
+            color="#DCE6F7",
+            line_spacing=1.32,
+        ).move_to(np.array([RIGHT_X + 1.05, 0.68, 0.0])).set_z_index(11)
+
+        url_pill = RoundedRectangle(
+            width=5.96, height=0.38, corner_radius=0.07, fill_color="#0A1224", fill_opacity=0.98, stroke_color="#7CE0F7", stroke_width=1.3
+        ).move_to(np.array([RIGHT_X, -0.55, 0.0])).set_z_index(11)
         url_lbl = Text(
             "codernaccotax.co.in/javascript/roadmap",
             font="Consolas",
-            font_size=13.5,
+            font_size=10.5,
             color="#7CE0F7",
             weight=BOLD,
-        ).next_to(rule_card, DOWN, buff=0.22)
+        ).move_to(url_pill.get_center()).set_z_index(12)
 
-        qr_path = root_dir / "assets" / "qr_js_var_let_const_notes.png"
-        self.play(FadeIn(rule_card, scale=0.96), FadeIn(url_lbl), run_time=0.6)
+        ui["set_mode_vars"]("Golden Rule: const -> let -> avoid var", "#C3E88D", "Study notes: codernaccotax.co.in/javascript/roadmap")
+        anims = [FadeIn(notes_card), FadeIn(notes_hdr), FadeIn(notes_pts), FadeIn(url_pill), FadeIn(url_lbl)]
         if qr_path.exists():
-            qr_img = ImageMobject(str(qr_path)).set_height(1.15).next_to(url_lbl, DOWN, buff=0.14)
-            self.play(FadeIn(qr_img), run_time=0.4)
-
+            anims.extend([FadeIn(qr_mobs), FadeIn(qr_img)])
+        self.play(*anims, run_time=0.65)
         ui["set_trace"]("Ready! Next: Data Types & Type Coercion (Segment 1)", "#C3E88D")
+        if qr_path.exists():
+            self.play(Circumscribe(qr_bg, color="#FFD166"), Circumscribe(url_pill, color="#7CE0F7"), run_time=0.9)
         ui["wait_until"](end_t)
         self.wait(0.5)
 
