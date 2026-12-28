@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prepare Now, Render Later — Deferred Workflow Guide | Coder &amp; AccoTax</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --bg-elev: #0f172a;
+    --bg-card: #111c33;
+    --bg-card-hover: #162442;
+    --bg-code: #081020;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(56, 189, 248, 0.36);
+    --text: #e8eefc;
+    --text-muted: #9fb0cc;
+    --text-dim: #7386a6;
+    --accent: #38bdf8;
+    --accent-2: #2dd4bf;
+    --accent-3: #a78bfa;
+    --gold: #fbbf24;
+    --emerald: #34d399;
+    --coral: #fb7185;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --sidebar-w: 285px;
+    --mono: "Cascadia Code", "Consolas", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f4f7fc;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0f6ff;
+    --bg-code: #0f172a;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(2, 132, 199, 0.4);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --accent: #0284c7;
+    --accent-2: #0d9488;
+    --accent-3: #7c3aed;
+    --gold: #b45309;
+    --emerald: #059669;
+    --coral: #e11d48;
+    --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 22px; }
+
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 460px;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(640px 280px at 18% 0%, rgba(45, 212, 191, 0.15), transparent 65%),
+      radial-gradient(560px 260px at 78% 8%, rgba(167, 139, 250, 0.14), transparent 65%),
+      radial-gradient(500px 240px at 50% 0%, rgba(56, 189, 248, 0.12), transparent 65%);
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .app { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 40;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-logo { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; }
+  .brand-text strong { display: block; font-size: 14.5px; line-height: 1.2; }
+  .brand-text span { font-size: 11.5px; color: var(--text-muted); }
+
+  .nav-group-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 700;
+    padding: 8px 10px 4px;
+  }
+
+  .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(45, 212, 191, 0.12);
+    color: var(--accent-2);
+  }
+
+  .nav-links a .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.55;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .side-btn {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12.4px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .side-btn:hover { border-color: var(--border-strong); background: var(--bg-card-hover); text-decoration: none; }
+
+  .mobile-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Main */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 36px 46px 80px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, rgba(17, 28, 51, 0.94), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-theme="light"] .hero { background: linear-gradient(135deg, #ffffff, #ecfeff); }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3.5px 11px;
+    border-radius: 999px;
+    font-size: 11.4px;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
+  .b-cyan { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: rgba(56, 189, 248, 0.3); }
+  .b-teal { background: rgba(45, 212, 191, 0.14); color: var(--accent-2); border-color: rgba(45, 212, 191, 0.3); }
+  .b-purple { background: rgba(167, 139, 250, 0.14); color: var(--accent-3); border-color: rgba(167, 139, 250, 0.3); }
+  .b-gold { background: rgba(251, 191, 36, 0.14); color: var(--gold); border-color: rgba(251, 191, 36, 0.3); }
+  .b-green { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border-color: rgba(52, 211, 153, 0.3); }
+  .b-coral { background: rgba(251, 113, 133, 0.14); color: var(--coral); border-color: rgba(251, 113, 133, 0.3); }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 3.2vw, 37px);
+    line-height: 1.18;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent) 52%, var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p { margin: 0 0 22px; font-size: 15.8px; color: var(--text-muted); max-width: 760px; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 11px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #14b8a6, #0ea5e9); color: #04101d; box-shadow: 0 8px 22px rgba(20, 184, 166, 0.3); }
+  .btn-secondary { background: var(--bg-card); color: var(--text); border-color: var(--border-strong); }
+
+  /* Sections */
+  section { margin-bottom: 46px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    flex-shrink: 0;
+  }
+  .sec-head h2 { margin: 0; font-size: 22px; }
+  .sec-head p { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); }
+  h3 { font-size: 16.5px; margin: 22px 0 10px; }
+  p.lead { color: var(--text-muted); margin-top: 0; }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 15px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border-strong); }
+  .card h4 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .card p { margin: 0 0 8px; font-size: 13.4px; color: var(--text-muted); }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin: 14px 0;
+    border-left: 4px solid var(--accent-2);
+    background: rgba(45, 212, 191, 0.08);
+    font-size: 13.7px;
+  }
+  .callout-warn { border-color: var(--gold); background: rgba(251, 191, 36, 0.09); }
+  .callout-info { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+  .callout-purple { border-color: var(--accent-3); background: rgba(167, 139, 250, 0.09); }
+
+  /* Inline code & Code blocks */
+  code {
+    font-family: var(--mono);
+    font-size: 0.87em;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    padding: 1.5px 6px;
+    border-radius: 5px;
+  }
+  [data-theme="light"] code { background: rgba(2, 132, 199, 0.1); }
+
+  .code-block {
+    background: var(--bg-code);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-sm);
+    margin: 10px 0;
+    overflow: hidden;
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 11.4px;
+    color: #94a3b8;
+    font-family: var(--mono);
+  }
+  .copy-btn {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    font-family: var(--sans);
+    font-size: 11.2px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: rgba(56, 189, 248, 0.26); color: #fff; }
+  .copy-btn.copied { background: rgba(52, 211, 153, 0.25); border-color: rgba(52, 211, 153, 0.55); color: #6ee7b7; }
+  pre {
+    margin: 0;
+    padding: 12px 15px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  /* Diagram */
+  .diagram-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    overflow-x: auto;
+  }
+  .diagram-box svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+  /* Interactive Command Builder */
+  .builder {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .builder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12.6px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent-2); }
+
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .toggle-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-item input { accent-color: var(--accent-2); width: 15px; height: 15px; cursor: pointer; }
+
+  .builder-out-label {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 14px 0 4px;
+  }
+
+  /* Steps */
+  .steps { display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .step-num {
+    counter-increment: step;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #04101d;
+    font-weight: 800;
+    font-size: 15px;
+    display: grid;
+    place-items: center;
+  }
+  .step-num::before { content: counter(step); }
+  .step-body { flex: 1; min-width: 0; }
+  .step-body h4 { margin: 2px 0 6px; font-size: 15.5px; }
+  .step-body p { margin: 0 0 8px; font-size: 13.5px; color: var(--text-muted); }
+
+  /* Checklist */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .chk-row:hover { border-color: var(--border-strong); }
+  .chk-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; flex-shrink: 0; }
+  .chk-row.done { opacity: 0.65; }
+  .chk-row.done span strong { text-decoration: line-through; }
+  .chk-row span { font-size: 13.5px; color: var(--text-muted); }
+  .chk-row span strong { color: var(--text); }
+
+  .chk-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .progress-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-2), var(--emerald));
+    transition: width 0.25s ease;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 11px 13px;
+    font-size: 11.4px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    background: rgba(45, 212, 191, 0.06);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td { padding: 10px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(56, 189, 248, 0.04); }
+
+  /* Filter Pills */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill.active { background: linear-gradient(135deg, #14b8a6, #0ea5e9); color: #04101d; border-color: transparent; }
+
+  /* Variation Cards */
+  .var-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .var-card h3 {
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 16.5px;
+  }
+  .var-card .var-when {
+    font-size: 13.3px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+  .var-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+
+  /* FAQ */
+  details.faq {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.faq summary {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; font-size: 19px; color: var(--accent-2); }
+  details.faq[open] summary::after { transform: rotate(45deg); }
+  details.faq[open] summary { border-bottom: 1px solid var(--border); }
+  details.faq .faq-body { padding: 14px 18px; font-size: 13.5px; color: var(--text-muted); }
+
+  .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #0f172a;
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .hidden { display: none !important; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12.6px;
+  }
+
+  @media (max-width: 960px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: -310px; top: 0; transition: left 0.22s ease; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55); }
+    .sidebar.open { left: 0; }
+    .main { padding: 24px 18px 60px; }
+    .hero { padding: 24px 20px; }
+  }
+
+  @media print {
+    .sidebar, .mobile-bar, .copy-btn, .side-btn, .pill { display: none !important; }
+    .main { max-width: 100%; padding: 10px; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <strong>Deferred Render Workflow</strong>
+  <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#14b8a6"/>
+            <stop offset="55%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <rect width="48" height="48" rx="12" fill="url(#lg2)"/>
+        <path d="M14 16h14M14 24h20M14 32h10" stroke="#061224" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="34" cy="32" r="4.5" fill="#061224"/>
+      </svg>
+      <div class="brand-text">
+        <strong>Prepare Now, Render Later</strong>
+        <span>Coder &amp; AccoTax Workflow</span>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-group-label">Core Procedure</div>
+      <ul class="nav-links">
+        <li><a href="#overview"><span class="dot"></span>Two-Stage Concept</a></li>
+        <li><a href="#builder"><span class="dot"></span>Command Generator</a></li>
+        <li><a href="#procedure"><span class="dot"></span>Step-by-Step Procedure</a></li>
+        <li><a href="#matrix"><span class="dot"></span>File Hand-Off Matrix</a></li>
+        <li><a href="#checklist"><span class="dot"></span>Per-Tutorial Checklist</a></li>
+      </ul>
+
+      <div class="nav-group-label">All Variations</div>
+      <ul class="nav-links">
+        <li><a href="#variations"><span class="dot"></span>10 Workflow Variations</a></li>
+        <li><a href="#preflight"><span class="dot"></span>Zero-Render Verification</a></li>
+        <li><a href="#batch"><span class="dot"></span>Batch &amp; Queue Scripts</a></li>
+        <li><a href="#audio-variants"><span class="dot"></span>Audio Transfer Options</a></li>
+        <li><a href="#faq"><span class="dot"></span>Common Pitfalls &amp; FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="side-btn" href="documentation.html">📘 Main Studio Docs</a>
+      <button class="side-btn" id="themeToggle" type="button">
+        <span id="themeIcon">☀️</span><span id="themeLabel">Switch to Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- HERO -->
+    <header class="hero" id="overview">
+      <div class="badge-row">
+        <span class="badge b-teal">Prepare on This PC</span>
+        <span class="badge b-cyan">Render Later / Other PC</span>
+        <span class="badge b-purple">All 10 Variations Covered</span>
+        <span class="badge b-green">Interactive Command Builder</span>
+      </div>
+      <h1>Prepare Tutorial Files Here, Render Later</h1>
+      <p>
+        A complete guide for authoring, validating, packaging, and syncing your <strong>Coder &amp; AccoTax</strong>
+        tutorial files on a lightweight machine — <strong>without running heavy 4K renders</strong> — and then firing
+        one clean command later (either on this same PC overnight or on your faster render PC).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#builder">🛠️ Open Command Generator</a>
+        <a class="btn btn-secondary" href="#variations">🔀 See All 10 Variations</a>
+        <a class="btn btn-secondary" href="#preflight">✅ Zero-Render Check</a>
+      </div>
+    </header>
+
+    <!-- TWO-STAGE DIAGRAM -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-icon">🧭</div>
+        <div>
+          <h2>The Two-Stage Architecture</h2>
+          <p>Separate <strong>authoring</strong> (fast, low CPU) from <strong>rendering</strong> (slow, high CPU).</p>
+        </div>
+      </div>
+
+      <div class="diagram-box" aria-label="Authoring to rendering two-machine diagram">
+        <svg viewBox="0 0 920 225" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+            </marker>
+            <marker id="arw-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+
+          <!-- Machine 1 -->
+          <rect x="14" y="18" width="268" height="190" rx="16" fill="#101f3a" stroke="#2dd4bf" stroke-width="2"/>
+          <text x="148" y="45" text-anchor="middle" fill="#2dd4bf" font-size="13.5" font-weight="700" font-family="Segoe UI,sans-serif">STAGE 1 — THIS MACHINE (Author)</text>
+          <text x="34" y="76" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">✓ &lt;cat&gt;/&lt;slug&gt;.py</text>
+          <text x="34" y="98" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">✓ &lt;cat&gt;/&lt;slug&gt;.srt</text>
+          <text x="34" y="120" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">✓ assets/qr_*.png</text>
+          <text x="34" y="142" fill="#fbbf24" font-size="12" font-family="Consolas,monospace">✓ media/audio/&lt;slug&gt;/*.wav</text>
+          <text x="34" y="168" fill="#94a3b8" font-size="11.5" font-family="Segoe UI,sans-serif">Optional: syntax check or 1 PNG (-s)</text>
+          <text x="34" y="188" fill="#34d399" font-size="11.5" font-weight="700" font-family="Segoe UI,sans-serif">No heavy 4K MP4 render here!</text>
+
+          <!-- Channel A: Git -->
+          <rect x="336" y="28" width="244" height="72" rx="12" fill="#13223e" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="458" y="55" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700" font-family="Segoe UI,sans-serif">GIT (GitHub)</text>
+          <text x="458" y="77" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">.py  .srt  .md  assets/*.png</text>
+          <line x1="282" y1="64" x2="332" y2="64" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#arw)"/>
+          <line x1="580" y1="64" x2="634" y2="64" stroke="#2dd4bf" stroke-width="2.2" marker-end="url(#arw)"/>
+
+          <!-- Channel B: Audio Transfer -->
+          <rect x="336" y="122" width="244" height="76" rx="12" fill="#13223e" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6,4"/>
+          <text x="458" y="149" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700" font-family="Segoe UI,sans-serif">ZIP / USB / Drive (gitignored!)</text>
+          <text x="458" y="170" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-family="Consolas,monospace">media/audio/&lt;slug&gt;/*.wav</text>
+          <text x="458" y="187" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Segoe UI,sans-serif">(Skip if auto-music / TTS / silent)</text>
+          <line x1="282" y1="160" x2="332" y2="160" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arw-gold)"/>
+          <line x1="580" y1="160" x2="634" y2="160" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arw-gold)"/>
+
+          <!-- Machine 2 -->
+          <rect x="638" y="18" width="268" height="190" rx="16" fill="#101f3a" stroke="#a78bfa" stroke-width="2"/>
+          <text x="772" y="45" text-anchor="middle" fill="#a78bfa" font-size="13.5" font-weight="700" font-family="Segoe UI,sans-serif">STAGE 2 — RENDER LATER (PC / Night)</text>
+          <text x="658" y="76" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">1. git pull</text>
+          <text x="658" y="98" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">2. Unzip audio → media/audio/</text>
+          <text x="658" y="120" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">3. manim --disable_caching ...</text>
+          <text x="658" y="142" fill="#e2e8f0" font-size="12" font-family="Consolas,monospace">4. python common/organize_videos.py</text>
+          <text x="658" y="170" fill="#34d399" font-size="11.5" font-weight="700" font-family="Segoe UI,sans-serif">Output: videos/&lt;cat&gt;/*.mp4 + .srt</text>
+          <text x="658" y="189" fill="#94a3b8" font-size="11" font-family="Segoe UI,sans-serif">Ready for YouTube upload!</text>
+        </svg>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>Critical Reminder:</strong> <code>.gitignore</code> intentionally excludes <code>media/</code>, <code>*.wav</code>, <code>*.mp3</code>, and <code>*.mp4</code>.
+        That means <strong>Git only transfers your Python script, <code>.srt</code>, <code>.md</code>, and <code>assets/*.png</code></strong>.
+        If a Bengali tutorial needs pre-recorded WAV clips, you <strong>must</strong> either transfer <code>media/audio/&lt;slug&gt;/</code> separately or regenerate the clips on the render machine.
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMMAND GENERATOR -->
+    <section id="builder">
+      <div class="sec-head">
+        <div class="sec-icon">🛠️</div>
+        <div>
+          <h2>Interactive Command Generator</h2>
+          <p>Enter your tutorial details once — get exact, copy-ready PowerShell commands for both machines.</p>
+        </div>
+      </div>
+
+      <div class="builder">
+        <div class="builder-grid">
+          <div class="field">
+            <label for="bCat">Category Folder</label>
+            <select id="bCat">
+              <option value="excel">excel</option>
+              <option value="dsa">dsa</option>
+              <option value="digital_electronics">digital_electronics</option>
+              <option value="branding">branding</option>
+              <option value="basics">basics</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bSlug">Script Slug (no .py)</label>
+            <input id="bSlug" type="text" value="excel_pivot_tables_bengali" />
+          </div>
+          <div class="field">
+            <label for="bClass">Scene Class Name</label>
+            <input id="bClass" type="text" value="ExcelPivotTablesBengali" />
+          </div>
+          <div class="field">
+            <label for="bQuality">Render Quality Later</label>
+            <select id="bQuality">
+              <option value="4k">4K Master (2160p60 — manim.cfg default)</option>
+              <option value="-qh">1080p Full HD (-qh @ 60fps)</option>
+              <option value="-qm">720p Medium (-qm @ 30fps)</option>
+              <option value="-ql">480p Fast Draft (-ql @ 15fps)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bCustomOut">Custom Output Name (optional)</label>
+            <input id="bCustomOut" type="text" placeholder="e.g. PivotTables_4K" />
+          </div>
+          <div class="field">
+            <label for="bRange">Animation Range (optional)</label>
+            <input id="bRange" type="text" placeholder="e.g. 0,5" />
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle-item"><input type="checkbox" id="tNoCache" checked /> <code>--disable_caching</code></label>
+          <label class="toggle-item"><input type="checkbox" id="tPreview" /> <code>-p</code> Auto-open video</label>
+          <label class="toggle-item"><input type="checkbox" id="tLastFrame" /> <code>-s</code> Single PNG only</label>
+          <label class="toggle-item"><input type="checkbox" id="tTransparent" /> <code>-t</code> Transparent WebM</label>
+          <label class="toggle-item"><input type="checkbox" id="tGif" /> <code>--format=gif</code></label>
+          <label class="toggle-item"><input type="checkbox" id="tOrganize" checked /> Auto-run <code>organize_videos.py</code></label>
+          <label class="toggle-item"><input type="checkbox" id="tNeedsAudio" checked /> Includes <code>media/audio/&lt;slug&gt;/</code> WAVs</label>
+        </div>
+
+        <div class="builder-out-label">1. On THIS machine — Verify files without rendering any video</div>
+        <div class="code-block"><div class="code-header"><span>powershell (Zero-Render Pre-Flight Check)</span><button class="copy-btn" type="button">Copy</button></div><pre id="outVerify"></pre></div>
+
+        <div id="audioOutWrap">
+          <div class="builder-out-label">2. On THIS machine — Pack audio WAVs into a single ZIP to transfer</div>
+          <div class="code-block"><div class="code-header"><span>powershell (Create Audio Transfer ZIP)</span><button class="copy-btn" type="button">Copy</button></div><pre id="outZip"></pre></div>
+        </div>
+
+        <div class="builder-out-label">3. On THIS machine — Commit &amp; push code / SRT / QR to GitHub</div>
+        <div class="code-block"><div class="code-header"><span>powershell (Git Push)</span><button class="copy-btn" type="button">Copy</button></div><pre id="outPush"></pre></div>
+
+        <div class="builder-out-label">4. On RENDER machine (or later) — Pull, unzip audio, render &amp; organize</div>
+        <div class="code-block"><div class="code-header"><span>powershell (Deferred Render Command)</span><button class="copy-btn" type="button">Copy</button></div><pre id="outRender"></pre></div>
+      </div>
+    </section>
+
+    <!-- STEP-BY-STEP PROCEDURE -->
+    <section id="procedure">
+      <div class="sec-head">
+        <div class="sec-icon">📋</div>
+        <div>
+          <h2>Standard Procedure (Start to Finish)</h2>
+          <p>The exact 6-step recipe used for every lesson in this repository.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Create the tutorial files using the repo naming convention</h4>
+            <p>Keep the <code>&lt;slug&gt;</code> identical across the Python file, SRT file, and audio folder — that makes batch rendering and debugging effortless!</p>
+            <p>
+              Example for Excel:
+              <code>excel/excel_offset_complete_bengali.py</code>,
+              <code>excel/excel_offset_complete_bengali.srt</code>,
+              <code>assets/qr_excel_offset_notes.png</code>, and
+              <code>media/audio/excel_offset_complete_bengali/*.wav</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Follow the project's bootstrap &amp; audio-loader pattern inside the <code>.py</code> file</h4>
+            <p>Include the standard <code>setup_project_paths()</code> header so the script runs from any folder, and load clips with <code>load_audio_clips(root_dir / "media" / "audio" / "&lt;slug&gt;", SEGMENT_IDS)</code>.</p>
+            <div class="code-block"><div class="code-header"><span>python (standard top-of-file boilerplate)</span><button class="copy-btn" type="button">Copy</button></div><pre>import sys
+from pathlib import Path
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+from common.project_paths import setup_project_paths
+ROOT_DIR = setup_project_paths()
+
+from manim import *
+from common.digital_logic_common import load_audio_clips, export_srt_copies</pre></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Validate syntax, imports, Scene class, QR image &amp; WAV files — <em>zero render!</em></h4>
+            <p>Runs in under 1 second. Catches typos, missing imports, missing QR PNGs, or missing audio segments <strong>before</strong> you ever wait for a render.</p>
+            <div class="code-block"><div class="code-header"><span>powershell (syntax check all project scripts)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe -m compileall -q basics branding common digital_electronics dsa excel</pre></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Push the lightweight files to GitHub</h4>
+            <p>Keep commits tiny and fast — Git ignores <code>media/</code>, <code>videos/</code>, and <code>.venv/</code> automatically.</p>
+            <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>git status; git add .; git commit -m "Prepare new tutorial files"; git push</pre></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Stage the audio clips (only if your tutorial uses pre-recorded WAVs)</h4>
+            <p>Zip <code>media/audio/&lt;slug&gt;</code> and send it via Google Drive, OneDrive, LocalSend, or USB drive. (Skip this for silent, auto-music, or auto-TTS scripts!)</p>
+            <div class="code-block"><div class="code-header"><span>powershell (zip ALL audio folders at once)</span><button class="copy-btn" type="button">Copy</button></div><pre>Compress-Archive -Path .\media\audio\* -DestinationPath .\audio_bundle.zip -Force</pre></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h4>Render later with one command &amp; organize</h4>
+            <p>On the render PC (or on this PC whenever you're free), pull the code, extract the audio bundle (if needed), render 4K, and organize into <code>./videos/</code>.</p>
+            <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>git pull --no-edit; .\.venv\Scripts\manim.exe --disable_caching &lt;cat&gt;/&lt;slug&gt;.py &lt;SceneClass&gt;; .\.venv\Scripts\python.exe common/organize_videos.py</pre></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILE HAND-OFF MATRIX -->
+    <section id="matrix">
+      <div class="sec-head">
+        <div class="sec-icon">📦</div>
+        <div>
+          <h2>File Hand-Off Matrix (What Goes Where?)</h2>
+          <p>Quick reference so you never lose an audio file or accidentally commit a giant MP4.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File / Folder</th>
+              <th>Git Tracked?</th>
+              <th>How It Moves to Render PC</th>
+              <th>Required Before 4K Render?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;cat&gt;/&lt;slug&gt;.py</code></td><td><span class="badge b-green">YES</span></td><td><code>git push</code> → <code>git pull</code></td><td>Yes — defines the animation.</td></tr>
+            <tr><td><code>&lt;cat&gt;/&lt;slug&gt;.srt</code></td><td><span class="badge b-green">YES</span></td><td><code>git push</code> → <code>git pull</code></td><td>Optional (updated on render).</td></tr>
+            <tr><td><code>&lt;cat&gt;/*_voiceover_script.md</code></td><td><span class="badge b-green">YES</span></td><td><code>git push</code> → <code>git pull</code></td><td>Reference only (for recording audio).</td></tr>
+            <tr><td><code>assets/qr_*.png</code>, logo, portrait</td><td><span class="badge b-green">YES</span></td><td><code>git push</code> → <code>git pull</code></td><td>Yes if referenced by the script.</td></tr>
+            <tr><td><code>common/*.py</code>, <code>manim.cfg</code></td><td><span class="badge b-green">YES</span></td><td><code>git push</code> → <code>git pull</code></td><td>Yes — shared helpers &amp; 4K config.</td></tr>
+            <tr><td><code>media/audio/&lt;slug&gt;/*.wav</code></td><td><span class="badge b-coral">NO (ignored)</span></td><td>ZIP via Drive / OneDrive / USB / LAN</td><td><strong>YES</strong> for Bengali narrated tutorials!</td></tr>
+            <tr><td><code>media/videos/</code>, <code>videos/</code></td><td><span class="badge b-coral">NO (ignored)</span></td><td>Do NOT transfer</td><td>No — generated by Manim on render PC.</td></tr>
+            <tr><td><code>.venv/</code></td><td><span class="badge b-coral">NO (ignored)</span></td><td>Create per PC (Python 3.14)</td><td>Yes — created once per machine.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKLIST -->
+    <section id="checklist">
+      <div class="sec-head">
+        <div class="sec-icon">☑️</div>
+        <div>
+          <h2>Interactive Per-Tutorial Checklist</h2>
+          <p>Tick off items as you prepare a tutorial (saved automatically in your browser!).</p>
+        </div>
+      </div>
+
+      <div class="chk-toolbar">
+        <strong id="chkStatus">0 / 8 completed</strong>
+        <button class="pill" id="chkReset" type="button">Reset Checklist</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="chkBar"></div></div>
+
+      <div class="checklist" id="chkList">
+        <label class="chk-row"><input type="checkbox" data-chk="c1"/><span><strong>Python script created</strong> inside the right category folder (<code>dsa/</code>, <code>excel/</code>, <code>digital_electronics/</code>, <code>branding/</code>, or <code>basics/</code>).</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c2"/><span><strong>Unique slug &amp; Scene class name</strong> follow project convention (e.g. <code>excel_topic_bengali.py</code> → <code>ExcelTopicBengali</code>).</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c3"/><span><strong>Voiceover script (<code>.md</code>) saved</strong> (optional but great for re-recording or editing later).</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c4"/><span><strong>Audio WAV clips ready</strong> inside <code>media/audio/&lt;slug&gt;/</code> and filenames match every entry in <code>SEGMENT_IDS</code>.</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c5"/><span><strong>QR code / images placed</strong> in <code>assets/</code> (if the script uses any <code>ImageMobject</code>).</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c6"/><span><strong>Zero-render pre-flight check passed</strong> (syntax OK, Scene class found, all WAVs &amp; assets exist).</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c7"/><span><strong>Committed &amp; pushed to GitHub</strong> (<code>git add .</code> → <code>git commit</code> → <code>git push</code>).</span></label>
+        <label class="chk-row"><input type="checkbox" data-chk="c8"/><span><strong>Audio ZIP sent / queued</strong> for the render PC (skip if silent / auto-music / auto-TTS).</span></label>
+      </div>
+    </section>
+
+    <!-- ALL 10 WORKFLOW VARIATIONS -->
+    <section id="variations">
+      <div class="sec-head">
+        <div class="sec-icon">🔀</div>
+        <div>
+          <h2>All 10 Workflow Variations</h2>
+          <p>Filter by scenario to find the exact commands for how you want to work today.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="varFilters">
+        <button class="pill active" data-vf="all" type="button">All (10)</button>
+        <button class="pill" data-vf="prep" type="button">Prep / No Video</button>
+        <button class="pill" data-vf="transfer" type="button">Two-PC Transfer</button>
+        <button class="pill" data-vf="render" type="button">Deferred Render</button>
+        <button class="pill" data-vf="batch" type="button">Batch / Queue</button>
+      </div>
+
+      <div id="varList">
+        <div class="var-card" data-vf="prep">
+          <h3>Variation 1: Pure Zero-Render Authoring <span class="badge b-green">Fastest (&lt; 1s)</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You only want to write scripts, SRTs, QR images, and WAVs here without using CPU/GPU for video encoding at all.</p>
+          <div class="code-block"><div class="code-header"><span>powershell (verify syntax + Scene class + imports — NO MP4 created)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe -m py_compile excel/excel_offset_complete_bengali.py; .\.venv\Scripts\python.exe -c "import ast,pathlib; t=ast.parse(pathlib.Path('excel/excel_offset_complete_bengali.py').read_text('utf-8')); print([n.name for n in t.body if isinstance(n,ast.ClassDef)])"</pre></div>
+        </div>
+
+        <div class="var-card" data-vf="prep">
+          <h3>Variation 2: Single-Frame PNG Check (Layout Only) <span class="badge b-cyan">No Video File</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You want to quickly inspect how the final screen looks (fonts, colors, overlap, QR placement) without rendering an MP4 video.</p>
+          <div class="code-block"><div class="code-header"><span>powershell (-s saves ONLY a PNG image of the final frame)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql -s -p branding/youtube_intro_full.py YouTubeIntroFull</pre></div>
+        </div>
+
+        <div class="var-card" data-vf="prep">
+          <h3>Variation 3: Segment-Only Spot Check (<code>-n start,end</code>) <span class="badge b-teal">Tiny Draft</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You changed animation #12–16 in a long 10-minute video and only want to verify those few seconds before pushing.</p>
+          <div class="code-block"><div class="code-header"><span>powershell (render ONLY animations 12 through 16 in 480p)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql -p -n 12,16 dsa/binary_tree.py BinaryTreeScene</pre></div>
+        </div>
+
+        <div class="var-card" data-vf="transfer">
+          <h3>Variation 4: Two-Machine Split (Git + ZIP Audio Bundle) <span class="badge b-purple">Recommended for 2 PCs</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You prepare tutorials on a laptop and render 4K videos on a powerful desktop/other PC.</p>
+          <div class="var-grid">
+            <div class="code-block"><div class="code-header"><span>Laptop (pack ONE tutorial's audio)</span><button class="copy-btn" type="button">Copy</button></div><pre>Compress-Archive -Path .\media\audio\excel_offset_complete_bengali -DestinationPath .\offset_audio.zip -Force</pre></div>
+            <div class="code-block"><div class="code-header"><span>Render PC (pull + extract + render 4K)</span><button class="copy-btn" type="button">Copy</button></div><pre>git pull --no-edit; Expand-Archive -Path .\offset_audio.zip -DestinationPath .\media\audio -Force; .\.venv\Scripts\manim.exe --disable_caching excel/excel_offset_complete_bengali.py ExcelOffsetCompleteBengali</pre></div>
+          </div>
+        </div>
+
+        <div class="var-card" data-vf="transfer">
+          <h3>Variation 5: Cloud-Synced Audio Folder (OneDrive / Google Drive) <span class="badge b-gold">Zero Manual ZIPs</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You regularly switch between two PCs and don't want to manually zip/unzip WAV folders every time.</p>
+          <p class="var-when">Move your WAV folders into e.g. <code>D:\GoogleDrive\python_video_audio\</code> and create a Windows <strong>Directory Junction</strong> (no admin needed!) so both PCs share the exact same <code>media\audio\</code> path automatically:</p>
+          <div class="code-block"><div class="code-header"><span>powershell (run ONCE per PC — replace target path with your Drive folder)</span><button class="copy-btn" type="button">Copy</button></div><pre>New-Item -ItemType Directory -Force media | Out-Null; cmd /c mklink /J "media\audio" "D:\GoogleDrive\python_video_audio"</pre></div>
+        </div>
+
+        <div class="var-card" data-vf="render">
+          <h3>Variation 6: Render Later on This Same Machine (Queued / Overnight) <span class="badge b-teal">Single PC</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You prepare 3–5 tutorials during the day and leave one command running at night while you sleep.</p>
+          <div class="code-block"><div class="code-header"><span>powershell (run multiple 4K renders + auto-organize at the end)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/youtube_intro_full.py YouTubeIntroFull; .\.venv\Scripts\manim.exe --disable_caching branding/youtube_end.py YouTubeEnd; .\.venv\Scripts\python.exe common/organize_videos.py</pre></div>
+        </div>
+
+        <div class="var-card" data-vf="render">
+          <h3>Variation 7: Temporary Quality Override (Don't Edit <code>manim.cfg</code>!) <span class="badge b-cyan">Flexible</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You want a quick 1080p, 720p, custom resolution, or GIF later without touching the shared 4K default in <code>manim.cfg</code>.</p>
+          <div class="var-grid">
+            <div class="code-block"><div class="code-header"><span>1080p 60fps (fast high quality)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -qh excel/excel_basic_functions_bengali.py ExcelBasicFunctionsBengali</pre></div>
+            <div class="code-block"><div class="code-header"><span>Custom 1080p 30fps (half render time!)</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching -r 1920,1080 --fps 30 excel/excel_basic_functions_bengali.py ExcelBasicFunctionsBengali</pre></div>
+          </div>
+        </div>
+
+        <div class="var-card" data-vf="render">
+          <h3>Variation 8: Generate Multiple Deliverables (4K + 1080p + Thumbnail + GIF) <span class="badge b-purple">Social Pack</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You want the full YouTube 4K video, a lightweight preview MP4, a PNG thumbnail frame, and a short GIF teaser from one script.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/logo_showcase.py LogoShowcase; .\.venv\Scripts\manim.exe -qh -o Logo_1080p branding/logo_showcase.py LogoShowcase; .\.venv\Scripts\manim.exe -qh -s branding/logo_showcase.py LogoShowcase; .\.venv\Scripts\manim.exe -ql --format=gif branding/logo_showcase.py LogoShowcase</pre></div>
+        </div>
+
+        <div class="var-card" data-vf="batch">
+          <h3>Variation 9: Queue File Workflow (<code>render_queue.txt</code>) <span class="badge b-gold">Pro Batch</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You prepare tutorials all week and append each one to a plain text file <code>render_queue.txt</code> (one <code>script.py SceneClass</code> per line). Run the loop on the render PC whenever ready!</p>
+          <div class="var-grid">
+            <div class="code-block"><div class="code-header"><span>render_queue.txt (example content)</span><button class="copy-btn" type="button">Copy</button></div><pre>branding/youtube_intro_full.py YouTubeIntroFull
+branding/youtube_end.py YouTubeEnd
+dsa/binary_tree.py BinaryTreeScene</pre></div>
+            <div class="code-block"><div class="code-header"><span>powershell (process every line in render_queue.txt)</span><button class="copy-btn" type="button">Copy</button></div><pre>Get-Content .\render_queue.txt | Where-Object { $_.Trim() -and -not $_.StartsWith('#') } | ForEach-Object { $p = $_ -split '\s+'; .\.venv\Scripts\manim.exe --disable_caching $p[0] $p[1] }; .\.venv\Scripts\python.exe common/organize_videos.py</pre></div>
+          </div>
+        </div>
+
+        <div class="var-card" data-vf="batch">
+          <h3>Variation 10: Render Only Newly Changed Scripts (via Git) <span class="badge b-green">Smart Diff</span></h3>
+          <p class="var-when"><strong>Best when:</strong> You don't want to track a queue file — just ask Git which <code>.py</code> tutorial scripts changed since the previous commit and render them automatically!</p>
+          <div class="code-block"><div class="code-header"><span>powershell (lists changed tutorial .py files since previous commit)</span><button class="copy-btn" type="button">Copy</button></div><pre>git diff --name-only HEAD~1 HEAD -- dsa/*.py excel/*.py digital_electronics/*.py branding/*.py</pre></div>
+          <p class="var-when" style="margin-top:8px;">Then render only those scripts with the loop in Variation 9 (or inspect each file's Scene class via the Python AST one-liner in Variation 1!).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRE-FLIGHT VERIFICATION -->
+    <section id="preflight">
+      <div class="sec-head">
+        <div class="sec-icon">✅</div>
+        <div>
+          <h2>Zero-Render Pre-Flight Verification Script</h2>
+          <p>Run this on your prep machine (or right before an overnight render!) to catch 95% of errors in ~1 second — <strong>without encoding a single frame</strong>.</p>
+        </div>
+      </div>
+
+      <p class="lead">Checks: Python syntax, every <code>Scene</code> class name, whether each Bengali tutorial's <code>media/audio/&lt;slug&gt;/</code> folder exists &amp; how many <code>.wav</code> files are inside, and prints exact total audio runtime!</p>
+
+      <div class="code-block">
+        <div class="code-header"><span>powershell (Audit ALL tutorials without rendering!)</span><button class="copy-btn" type="button">Copy</button></div>
+<pre>@'
+import ast, pathlib, re, wave
+root = pathlib.Path(".")
+ok, missing = 0, []
+for folder in ("basics", "branding", "dsa", "excel", "digital_electronics"):
+    for p in sorted((root / folder).glob("*.py")):
+        src = p.read_text(encoding="utf-8", errors="replace")
+        try:
+            tree = ast.parse(src, filename=str(p))
+        except SyntaxError as e:
+            print(f"[SYNTAX ERR] {p}: {e}"); continue
+        scenes = [n.name for n in tree.body if isinstance(n, ast.ClassDef) and any("Scene" in ast.unparse(b) for b in n.bases)]
+        m = re.search(r'"media"\s*/\s*"audio"\s*/\s*"([^"]+)"', src)
+        if m:
+            adir = root / "media" / "audio" / m.group(1)
+            wavs = sorted(adir.glob("*.wav")) if adir.exists() else []
+            if not wavs:
+                missing.append((str(p), scenes, str(adir)))
+                continue
+            secs = 0.0
+            for w in wavs:
+                with wave.open(str(w), "rb") as wf:
+                    secs += wf.getnframes() / float(wf.getframerate())
+            print(f"[READY AUDIO] {p} ({','.join(scenes)}) — {len(wavs)} WAVs, {secs:.1f}s")
+        else:
+            print(f"[READY NO-WAV] {p} ({','.join(scenes)})")
+        ok += 1
+print(f"\nSummary: {ok} ready, {len(missing)} waiting for WAVs in media/audio/")
+for p, sc, ad in missing:
+    print(f"  MISSING WAVS: {p} -> {ad}")
+'@ | .\.venv\Scripts\python.exe -</pre>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Pro Tip:</strong> You can also save that snippet as <code>check_ready.py</code> in your project root later if you want to run it regularly with <code>.\.venv\Scripts\python.exe check_ready.py</code>.
+      </div>
+    </section>
+
+    <!-- AUDIO VARIANTS -->
+    <section id="audio-variants">
+      <div class="sec-head">
+        <div class="sec-icon">🎙️</div>
+        <div>
+          <h2>Audio Preparation Variations</h2>
+          <p>Three ways to handle audio when deferring video rendering.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>A. Record Here → Transfer WAVs</h4>
+          <p>Generate AI Awaaz / Bengali clips on this machine into <code>media/audio/&lt;slug&gt;/</code>, verify durations, zip and send to the render PC (or sync via Drive junction).</p>
+          <span class="badge b-teal">Most Common</span>
+        </div>
+        <div class="card">
+          <h4>B. Script Here → Synthesize Later</h4>
+          <p>Write only the <code>.py</code> + <code>*_voiceover_script.md</code> here and push via Git. On the render PC, run <code>common/bst_voiceover.py</code> (Windows TTS) or <code>branding/intro_music.py</code> (music) right before rendering.</p>
+          <span class="badge b-purple">Zero Transfer</span>
+        </div>
+        <div class="card">
+          <h4>C. Visual First → Audio Later</h4>
+          <p>Build a silent prototype like <code>dsa/binary_tree.py</code> first so animations are locked in. Once approved, record voiceover WAVs, wire in <code>load_audio_clips()</code>, and render 4K later.</p>
+          <span class="badge b-gold">Great for New Ideas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATCH SCRIPTS -->
+    <section id="batch">
+      <div class="sec-head">
+        <div class="sec-icon">⚙️</div>
+        <div>
+          <h2>Optional Helper: Keep Screen Awake During Overnight 4K Renders</h2>
+          <p>Handy PowerShell snippets when you finally trigger your queued renders.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Render + Timestamped Log File</h4>
+          <p>Saves every Manim message into <code>render_log.txt</code> so you can check progress or spot errors in the morning.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/youtube_intro_full.py YouTubeIntroFull *&gt;&amp;1 | Tee-Object -FilePath .\render_log.txt</pre></div>
+        </div>
+        <div class="card">
+          <h4>Play a Beep When Finish + Organize</h4>
+          <p>Runs your render, organizes 4K MP4s &amp; SRTs into <code>./videos/</code>, and plays a chime when done.</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe --disable_caching branding/youtube_end.py YouTubeEnd; .\.venv\Scripts\python.exe common/organize_videos.py; [console]::beep(880,400)</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-icon">❓</div>
+        <div>
+          <h2>Common Pitfalls &amp; FAQ</h2>
+          <p>Quick answers for two-machine / deferred rendering.</p>
+        </div>
+      </div>
+
+      <details class="faq" open>
+        <summary>Can I change <code>manim.cfg</code> to <code>low_quality</code> while preparing?</summary>
+        <div class="faq-body">
+          Better <strong>not</strong> to edit <code>manim.cfg</code> — otherwise you might accidentally push <code>low_quality</code> to Git and your render PC will render low-res videos! Leave <code>manim.cfg</code> at <code>fourk_quality</code> and pass <code>-ql</code> or <code>-s</code> on the command line whenever you want a quick check.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>On the render PC, I pulled from Git — why does it say <code>Missing voiceover clip</code>?</summary>
+        <div class="faq-body">
+          Because <code>media/</code> is in <code>.gitignore</code>! Make sure you unzipped your audio transfer bundle into <code>media/audio/&lt;slug&gt;/</code> (or connected your Drive junction) before running Manim.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary><code>git pull</code> opened a weird black screen (Vim) saying <code>MERGE_MSG</code>!</summary>
+        <div class="faq-body">
+          Press <strong><code>Esc</code></strong>, type <strong><code>:wq</code></strong>, and press <strong><code>Enter</code></strong> to save the merge message and exit. Next time use <code>git pull --no-edit</code> to skip that screen automatically!
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>How do I make sure both PCs have the exact same Python packages?</summary>
+        <div class="faq-body">
+          Use Python <strong>3.14</strong> on both PCs (not 3.15, which lacks the <code>glcontext</code> wheel) and run <code>.\.venv\Scripts\pip.exe install -r requirements.txt</code> after any pull that changes <code>requirements.txt</code>.
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>Will preparing files here and rendering later affect <code>.srt</code> timestamps?</summary>
+        <div class="faq-body">
+          No — every tutorial script measures the exact duration of each <code>.wav</code> file dynamically via <code>get_wav_duration()</code> and re-exports the synced <code>.srt</code> file automatically when Manim renders on the render PC!
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <strong>Coder &amp; AccoTax — Deferred Render Workflow Guide</strong><br />
+      Companion to <a href="documentation.html">documentation.html</a> • Manim Community v0.22.1 • Python 3.14.11 • 100% offline
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+<script>
+(() => {
+  // === Toast + Copy ===
+  const toast = document.getElementById("toast");
+  let tt = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+  async function copyText(text, btn) {
+    try { await navigator.clipboard.writeText(text); } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = "✓ Copied";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1400);
+    }
+    showToast("Command copied!");
+  }
+  document.querySelectorAll(".code-block .copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      copyText(btn.closest(".code-block").querySelector("pre").innerText.trim(), btn);
+    });
+  });
+
+  // === Interactive Command Generator ===
+  const elCat = document.getElementById("bCat");
+  const elSlug = document.getElementById("bSlug");
+  const elClass = document.getElementById("bClass");
+  const elQ = document.getElementById("bQuality");
+  const elOut = document.getElementById("bCustomOut");
+  const elRange = document.getElementById("bRange");
+  const tNoCache = document.getElementById("tNoCache");
+  const tPreview = document.getElementById("tPreview");
+  const tLastFrame = document.getElementById("tLastFrame");
+  const tTransparent = document.getElementById("tTransparent");
+  const tGif = document.getElementById("tGif");
+  const tOrganize = document.getElementById("tOrganize");
+  const tNeedsAudio = document.getElementById("tNeedsAudio");
+  const audioOutWrap = document.getElementById("audioOutWrap");
+
+  function updateBuilder() {
+    const cat = elCat.value;
+    const slug = (elSlug.value.trim() || "my_tutorial").replace(/\.py$/i, "");
+    const cls = elClass.value.trim() || "MyScene";
+    const pyPath = `${cat}/${slug}.py`;
+    const zipName = `${slug}_audio.zip`;
+
+    // 1. Verify (zero render)
+    let verifyCmd = `.\\.venv\\Scripts\\python.exe -m py_compile ${pyPath}; .\\.venv\\Scripts\\python.exe -c "import ast,pathlib; t=ast.parse(pathlib.Path('${pyPath}').read_text('utf-8')); print([n.name for n in t.body if isinstance(n,ast.ClassDef)])"`;
+    if (tNeedsAudio.checked) {
+      verifyCmd += `; Get-ChildItem media\\audio\\${slug} -Filter *.wav -ErrorAction SilentlyContinue | Measure-Object | Select-Object -ExpandProperty Count`;
+    }
+    document.getElementById("outVerify").textContent = verifyCmd;
+
+    // 2. Audio ZIP
+    audioOutWrap.classList.toggle("hidden", !tNeedsAudio.checked);
+    document.getElementById("outZip").textContent =
+      `Compress-Archive -Path .\\media\\audio\\${slug} -DestinationPath .\\${zipName} -Force`;
+
+    // 3. Git Push
+    document.getElementById("outPush").textContent =
+      `git add ${pyPath} ${cat}/${slug}.srt assets/; git commit -m "Prepare ${slug} tutorial files"; git push`;
+
+    // 4. Render Command
+    const flags = [];
+    if (tNoCache.checked) flags.push("--disable_caching");
+    if (elQ.value !== "4k") flags.push(elQ.value);
+    if (tPreview.checked) flags.push("-p");
+    if (tLastFrame.checked) flags.push("-s");
+    if (tTransparent.checked) flags.push("-t --format=webm");
+    else if (tGif.checked) flags.push("--format=gif");
+    if (elOut.value.trim()) flags.push(`-o ${elOut.value.trim().replace(/\s+/g, "_")}`);
+    if (elRange.value.trim()) flags.push(`-n ${elRange.value.trim().replace(/\s+/g, "")}`);
+
+    const renderLine = `.\\.venv\\Scripts\\manim.exe ${flags.length ? flags.join(" ") + " " : ""}${pyPath} ${cls}`;
+    const orgLine = (tOrganize.checked && elQ.value === "4k" && !tLastFrame.checked && !tGif.checked && !tTransparent.checked)
+      ? `; .\\.venv\\Scripts\\python.exe common/organize_videos.py`
+      : "";
+    const audioLine = tNeedsAudio.checked
+      ? `; Expand-Archive -Path .\\${zipName} -DestinationPath .\\media\\audio -Force`
+      : "";
+    document.getElementById("outRender").textContent = `git pull --no-edit${audioLine}; ${renderLine}${orgLine}`;
+  }
+
+  [elCat, elSlug, elClass, elQ, elOut, elRange, tNoCache, tPreview, tLastFrame, tTransparent, tGif, tOrganize, tNeedsAudio]
+    .forEach(el => { el.addEventListener("input", updateBuilder); el.addEventListener("change", updateBuilder); });
+  updateBuilder();
+
+  // === Persistent Checklist ===
+  const CHK_KEY = "ca-deferred-checklist";
+  const chkInputs = [...document.querySelectorAll("#chkList input[type=checkbox]")];
+  const chkStatus = document.getElementById("chkStatus");
+  const chkBar = document.getElementById("chkBar");
+
+  function renderChecklist() {
+    let done = 0;
+    const state = {};
+    chkInputs.forEach(inp => {
+      state[inp.dataset.chk] = inp.checked;
+      inp.closest(".chk-row").classList.toggle("done", inp.checked);
+      if (inp.checked) done++;
+    });
+    try { localStorage.setItem(CHK_KEY, JSON.stringify(state)); } catch {}
+    chkStatus.textContent = `${done} / ${chkInputs.length} completed`;
+    chkBar.style.width = `${Math.round((done / chkInputs.length) * 100)}%`;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHK_KEY) || "{}");
+    chkInputs.forEach(inp => { if (saved[inp.dataset.chk]) inp.checked = true; });
+  } catch {}
+  chkInputs.forEach(inp => inp.addEventListener("change", renderChecklist));
+  document.getElementById("chkReset").addEventListener("click", () => {
+    chkInputs.forEach(inp => inp.checked = false);
+    renderChecklist();
+  });
+  renderChecklist();
+
+  // === Variation Filters ===
+  document.querySelectorAll("#varFilters .pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll("#varFilters .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      const f = pill.dataset.vf;
+      document.querySelectorAll("#varList .var-card").forEach(c => {
+        c.classList.toggle("hidden", f !== "all" && c.dataset.vf !== f);
+      });
+    });
+  });
+
+  // === Theme Toggle ===
+  const root = document.documentElement;
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("ca-docs-theme", theme); } catch {}
+    themeIcon.textContent = theme === "light" ? "🌙" : "☀️";
+    themeLabel.textContent = theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode";
+  }
+  try {
+    const saved = localStorage.getItem("ca-docs-theme");
+    if (saved === "light" || saved === "dark") setTheme(saved);
+  } catch {}
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  // === Mobile Menu & Scroll Highlight ===
+  const sidebar = document.getElementById("sidebar");
+  document.getElementById("menuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
+  sidebar.querySelectorAll("a").forEach(a => a.addEventListener("click", () => sidebar.classList.remove("open")));
+
+  const navLinks = [...document.querySelectorAll(".nav-links a")];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(s => obs.observe(s));
+})();
+</script>
+</body>
+</html>

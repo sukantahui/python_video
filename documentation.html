@@ -1266,9 +1266,9 @@ py -3.14 -m venv .venv</pre>
         </div>
 
         <div class="cmd-card" data-cat="preview">
-          <div class="cmd-top"><h4>List All Scenes Inside a File</h4><span class="badge badge-teal">Preview</span></div>
-          <p>Don't remember the exact Scene class name? Check with <code>--list_scenes</code> (or pick interactively).</p>
-          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\manim.exe -ql dsa/bst_delete.py --list_scenes</pre></div>
+          <div class="cmd-top"><h4>List Scene Classes Inside a File (Zero-Render)</h4><span class="badge badge-teal">Preview</span></div>
+          <p>Don't remember the exact Scene class name? List all classes instantly with Python (Manim v0.22.1 removed <code>--list_scenes</code>).</p>
+          <div class="code-block"><div class="code-header"><span>powershell</span><button class="copy-btn" type="button">Copy</button></div><pre>.\.venv\Scripts\python.exe -c "import ast,pathlib; t=ast.parse(pathlib.Path('dsa/bst_delete.py').read_text('utf-8')); print([n.name for n in t.body if isinstance(n,ast.ClassDef)])"</pre></div>
         </div>
 
         <div class="cmd-card" data-cat="preview">
@@ -1511,7 +1511,7 @@ py -3.14 -m venv .venv</pre>
             <tr><td><code>-n 2,5</code></td><td>Animation range</td><td>Renders only steps 2–5</td><td>Debugging one section without waiting for the whole video.</td></tr>
             <tr><td><code>--disable_caching</code></td><td>Ignore old cache</td><td>Forces clean fresh render</td><td>Recommended in this repo so edits/audio always reflect accurately.</td></tr>
             <tr><td><code>--format=gif</code></td><td>Output format</td><td><code>mp4</code>, <code>gif</code>, <code>mov</code>, <code>webm</code>, <code>png</code></td><td>Exporting animations as GIFs or transparent WebM overlays.</td></tr>
-            <tr><td><code>--list_scenes</code></td><td>List classes</td><td>Prints scene names</td><td>When you forgot the exact class name inside a script.</td></tr>
+            <tr><td><code>-a, --write_all</code></td><td>All scenes</td><td>Renders every Scene class</td><td>When a single Python file contains multiple scenes.</td></tr>
           </tbody>
         </table>
       </div>
