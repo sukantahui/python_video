@@ -34,26 +34,26 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_c_strings_trie": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Strings, Trie, KMP LPS ও Rabin-Karp।", 0.00, 14.62),
-        ("Trie Node: 26 child pointers (a..z) + isEnd! 'CAT' ও 'CAR' share করে C->A!", 14.62, 24.05),
-        ("Prefix & Word Search চলে word length O(L) সময়ে — Dictionary N যতই বড় হোক!", 24.05, 33.078),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Strings, Trie, KMP LPS ও Rabin-Karp।", 0.000, 14.225),
+        ("Trie Node: 26 child pointers (a..z) + isEnd! 'CAT' ও 'CAR' share করে C->A!", 14.225, 23.400),
+        ("Prefix & Word Search চলে word length O(L) সময়ে — Dictionary N যতই বড় হোক!", 23.400, 32.184),
     ],
     "seg_02_naive_vs_kmp": [
-        ("Naive Match: Mismatch হলেই text pointer backtrack => Worst Time O(N * M)!", 0.00, 17.50),
-        ("KMP Algorithm: Text pointer i কখনো backtrack করে না -> Linear O(N + M)!", 17.50, 31.598),
+        ("Naive Match: Mismatch হলেই text pointer backtrack => Worst Time O(N * M)!", 0.000, 17.027),
+        ("KMP Algorithm: Text pointer i কখনো backtrack করে না -> Linear O(N + M)!", 17.027, 30.744),
     ],
     "seg_03_kmp_lps": [
-        ("LPS (Longest Proper Prefix = Suffix) for 'ABABCABAB': [0,0,1,2,0,1,2,3,4]!", 0.00, 18.60),
-        ("Mismatch at j=4 ('C') => jump j = lps[3] = 2 (no reset to 0)!", 18.60, 26.78),
-        ("'ABABCABAB' matched in Text at index 10 in O(N + M) Linear Time!", 26.78, 34.681),
+        ("LPS (Longest Proper Prefix = Suffix) for 'ABABCABAB': [0,0,1,2,0,1,2,3,4]!", 0.000, 18.097),
+        ("Mismatch at j=4 ('C') => jump j = lps[3] = 2 (no reset to 0)!", 18.097, 26.056),
+        ("'ABABCABAB' matched in Text at index 10 in O(N + M) Linear Time!", 26.056, 33.744),
     ],
     "seg_04_rabin_karp": [
-        ("Rabin-Karp Rolling Hash (base=256, mod=101): Slide window in O(1) Hash Update!", 0.00, 19.03),
-        ("Hash match হলেই exact compare => Average O(N + M) for Multi-Pattern Search!", 19.03, 33.448),
+        ("Rabin-Karp Rolling Hash (base=256, mod=101): Slide window in O(1) Hash Update!", 0.000, 18.516),
+        ("Hash match হলেই exact compare => Average O(N + M) for Multi-Pattern Search!", 18.516, 32.544),
     ],
     "seg_05_summary_qr": [
-        ("Summary: Autocomplete=Trie O(L) | KMP LPS=O(N+M) | Rolling Hash=Rabin-Karp!", 0.00, 14.43),
-        ("পূর্ণাঙ্গ কোড ও KMP/Trie Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.43, 23.113),
+        ("Summary: Autocomplete=Trie O(L) | KMP LPS=O(N+M) | Rolling Hash=Rabin-Karp!", 0.000, 14.040),
+        ("পূর্ণাঙ্গ কোড ও KMP/Trie Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.040, 22.488),
     ],
 }
 
@@ -180,7 +180,7 @@ class DSAStringsTrieBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 14.62)
+        ui["wait_until"](t0 + 14.225)
         r_box = make_range_box(cells, ("A", 3), ("E", 3), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Trie", "C->A shared by 'CAT' & 'CAR' -> O(L) Search!",
@@ -256,7 +256,7 @@ class DSAStringsTrieBengali(Scene):
             extra_anims=[Transform(r_box, b5)],
         )
 
-        ui["wait_until"](t0 + 14.43)
+        ui["wait_until"](t0 + 14.040)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)

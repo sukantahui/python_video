@@ -1,47 +1,47 @@
 1
-00:00:00,000 --> 00:00:14,620
+00:00:00,000 --> 00:00:14,225
 Coder & AccoTax-এ স্বাগতম! আজ শিখব Strings, Trie, KMP LPS ও Rabin-Karp।
 
 2
-00:00:14,620 --> 00:00:24,050
+00:00:14,225 --> 00:00:23,400
 Trie Node: 26 child pointers (a..z) + isEnd! 'CAT' ও 'CAR' share করে C->A!
 
 3
-00:00:24,050 --> 00:00:33,078
+00:00:23,400 --> 00:00:32,184
 Prefix & Word Search চলে word length O(L) সময়ে — Dictionary N যতই বড় হোক!
 
 4
-00:00:33,533 --> 00:00:51,033
+00:00:32,650 --> 00:00:49,677
 Naive Match: Mismatch হলেই text pointer backtrack => Worst Time O(N * M)!
 
 5
-00:00:51,033 --> 00:01:05,131
+00:00:49,677 --> 00:01:03,394
 KMP Algorithm: Text pointer i কখনো backtrack করে না -> Linear O(N + M)!
 
 6
-00:01:05,583 --> 00:01:24,183
+00:01:03,850 --> 00:01:21,947
 LPS (Longest Proper Prefix = Suffix) for 'ABABCABAB': [0,0,1,2,0,1,2,3,4]!
 
 7
-00:01:24,183 --> 00:01:32,363
+00:01:21,947 --> 00:01:29,906
 Mismatch at j=4 ('C') => jump j = lps[3] = 2 (no reset to 0)!
 
 8
-00:01:32,363 --> 00:01:40,264
+00:01:29,906 --> 00:01:37,594
 'ABABCABAB' matched in Text at index 10 in O(N + M) Linear Time!
 
 9
-00:01:40,717 --> 00:01:59,747
+00:01:38,050 --> 00:01:56,566
 Rabin-Karp Rolling Hash (base=256, mod=101): Slide window in O(1) Hash Update!
 
 10
-00:01:59,747 --> 00:02:14,165
+00:01:56,566 --> 00:02:10,594
 Hash match হলেই exact compare => Average O(N + M) for Multi-Pattern Search!
 
 11
-00:02:14,617 --> 00:02:29,047
+00:02:11,050 --> 00:02:25,090
 Summary: Autocomplete=Trie O(L) | KMP LPS=O(N+M) | Rolling Hash=Rabin-Karp!
 
 12
-00:02:29,047 --> 00:02:37,730
+00:02:25,090 --> 00:02:33,538
 পূর্ণাঙ্গ কোড ও KMP/Trie Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!
