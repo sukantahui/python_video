@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:07,050
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Binary Heap, Priority Queue ও Heap Sort.
+
+2
+00:00:07,050 --> 00:00:15,380
+Complete Binary Tree সরাসরি 1D array-তে রাখুন — কোন pointer ছাড়াই!
+
+3
+00:00:15,380 --> 00:00:34,584
+Left child = 2*i+1, Right child = 2*i+2, Parent = (i-1)/2 (idx 1 -> 3, 4)!
+
+4
+00:00:35,050 --> 00:00:43,300
+Max-Heap: Parent >= its 2 children! Root (index 0)-এ থাকে Maximum.
+
+5
+00:00:43,300 --> 00:01:06,850
+Push -> শেষে বসিয়ে Heapify-Up O(log n) | Pop -> Last leaf root-এ এনে Heapify-Down!
+
+6
+00:01:07,317 --> 00:01:17,517
+Floyd's Bottom-Up Build-Heap পুরো array-কে O(n) linear time-এ Heap বানায়!
+
+7
+00:01:17,517 --> 00:01:39,141
+[10,20,15,40,50,100,25]: idx 2->0 heapify করে [100,50,25,40,20,15,10]!
+
+8
+00:01:39,600 --> 00:01:54,830
+Heap Sort: Root (100)-কে শেষ index 6-এ swap করে বাকি 6 elements heapify-down!
+
+9
+00:01:54,830 --> 00:02:10,560
+Time = O(n log n), In-place Auxiliary Space = O(1) — Merge Sort-এর চেয়ে সাশ্রয়ী!
+
+10
+00:02:11,017 --> 00:02:18,947
+Priority Queue: Hospital triage & CPU scheduling-এ highest priority আগে pop!
+
+11
+00:02:18,947 --> 00:02:29,297
+Top-K Largest elements-এ size K Min-Heap রাখুন -> O(n log K)!
+
+12
+00:02:29,297 --> 00:02:37,801
+সম্পূর্ণ C code ও dry run পেতে QR code scan বা codernaccotax.co.in visit করুন!
