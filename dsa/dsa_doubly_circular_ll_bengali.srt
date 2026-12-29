@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:07,300
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Doubly, Circular Linked List ও Slow-Fast Pointer.
+
+2
+00:00:07,300 --> 00:00:27,096
+Doubly Linked List-এ থাকে 2 pointers: prev ও next — দুই দিকেই traverse + O(1) delete!
+
+3
+00:00:27,550 --> 00:00:43,170
+O(1) Delete node X: X->prev->next = X->next; X->next->prev = X->prev; free(X)!
+
+4
+00:00:43,170 --> 00:00:52,582
+Dangling pointer ছাড়াই নিরাপদ! Browser Back-Forward & LRU Cache-এ ব্যবহৃত হয়।
+
+5
+00:00:53,033 --> 00:01:02,033
+Circular Linked List: শেষ node-এর next NULL না হয়ে head-কে point করে!
+
+6
+00:01:02,033 --> 00:01:19,457
+Tail pointer রাখলে tail->next = head! Begin/End insert O(1) & OS Round-Robin!
+
+7
+00:01:19,917 --> 00:01:38,317
+3-Pointer Reversal: prev, curr, next দিয়ে curr->next = prev -> O(N) Time, O(1) Space!
+
+8
+00:01:38,317 --> 00:01:55,197
+Floyd's Tortoise & Hare: slow +1, fast +2 -> দেখা হলেই Cycle, NULL হলে Middle!
+
+9
+00:01:55,650 --> 00:02:12,600
+Summary: Doubly O(1) Delete | Circular Tail O(1) Insert | Floyd O(N) Time O(1) Space!
+
+10
+00:02:12,600 --> 00:02:21,282
+সম্পূর্ণ C code ও pointer diagram পেতে QR code scan বা codernaccotax.co.in দেখুন!
