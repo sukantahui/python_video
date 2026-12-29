@@ -34,25 +34,25 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_what_is_log": [
-        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 4: CS-এ Logarithm ও O(log N)!", 0.00, 13.20),
-        ("log2(N) = N-কে 2 দিয়ে ভাগ করলে কতোবারে 1 আসে: 16->8->4->2->1 মাত্র 4 steps!", 13.20, 25.00),
-        ("N = 1,024 -> 10 steps | N = 1,000,000 (1 Million) -> মাত্র 20 steps!", 25.00, 31.795),
+        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 4: CS-এ Logarithm ও O(log N)!", 0.000, 12.843),
+        ("log2(N) = N-কে 2 দিয়ে ভাগ করলে কতোবারে 1 আসে: 16->8->4->2->1 মাত্র 4 steps!", 12.843, 24.324),
+        ("N = 1,024 -> 10 steps | N = 1,000,000 (1 Million) -> মাত্র 20 steps!", 24.324, 30.936),
     ],
     "seg_02_halving_doubling": [
-        ("Loop-এ i *= 2 বা i /= 2: k steps পরে 2^k = N => k = log2(N) steps!", 0.00, 13.05),
-        ("Base 2, Base 3 বা Base 10 — সব constant factor আলাদা, তাই Big-O = O(log N)!", 13.05, 32.511),
+        ("Loop-এ i *= 2 বা i /= 2: k steps পরে 2^k = N => k = log2(N) steps!", 0.000, 12.697),
+        ("Base 2, Base 3 বা Base 10 — সব constant factor আলাদা, তাই Big-O = O(log N)!", 12.697, 31.632),
     ],
     "seg_03_trees_and_binary_search": [
-        ("Binary Search space অর্ধেক হয় -> O(log N) | Balanced BST/Heap Height = O(log N)!", 0.00, 12.38),
-        ("Merge Sort & Quick Sort: log N levels x N work/level = Total O(N log N)!", 12.38, 26.862),
+        ("Binary Search space অর্ধেক হয় -> O(log N) | Balanced BST/Heap Height = O(log N)!", 0.000, 12.045),
+        ("Merge Sort & Quick Sort: log N levels x N work/level = Total O(N log N)!", 12.045, 26.136),
     ],
     "seg_04_log_log_n_vs_root": [
-        ("i = i * i (2->4->16->256->65,536 মাত্র 4 steps!) ও Prime Sieve => O(log log N)!", 0.00, 17.80),
-        ("O(N) outer loop-এর ভেতরে j *= 2 inner loop => গুণ হয়ে O(N log N)!", 17.80, 33.325),
+        ("i = i * i (2->4->16->256->65,536 মাত্র 4 steps!) ও Prime Sieve => O(log log N)!", 0.000, 17.319),
+        ("O(N) outer loop-এর ভেতরে j *= 2 inner loop => গুণ হয়ে O(N log N)!", 17.319, 32.424),
     ],
     "seg_05_summary_qr": [
-        ("Log Rules: Halving=O(log N), 1M->20 | Inside N->O(N log N) | Sq->log log N!", 0.00, 13.80),
-        ("Interactive Log Depth Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 13.80, 23.162),
+        ("Log Rules: Halving=O(log N), 1M->20 | Inside N->O(N log N) | Sq->log log N!", 0.000, 13.427),
+        ("Interactive Log Depth Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 13.427, 22.536),
     ],
 }
 
@@ -179,7 +179,7 @@ class TC04LogarithmsCSBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 13.20)
+        ui["wait_until"](t0 + 12.843)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "Halve", "16->8->4->2->1 (4) | 1,024 (10) | 1M (20!)",
@@ -252,7 +252,7 @@ class TC04LogarithmsCSBengali(Scene):
             "Halving/Doubling is O(log N) — massive speedup at 1M!",
         )
 
-        ui["wait_until"](t0 + 13.80)
+        ui["wait_until"](t0 + 13.427)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
