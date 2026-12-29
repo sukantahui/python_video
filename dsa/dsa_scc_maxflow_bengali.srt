@@ -1,39 +1,39 @@
 1
-00:00:00,000 --> 00:00:24,700
+00:00:00,000 --> 00:00:24,032
 Coder & AccoTax-এ স্বাগতম! Final Chapter: SCC (Kosaraju/Tarjan) ও Max Flow!
 
 2
-00:00:24,700 --> 00:00:41,489
+00:00:24,032 --> 00:00:40,368
 Kosaraju 2-DFS: Finish Stack on G -> DFS on G^T => {0,1,2}, {3}, {4} (3 SCCs)!
 
 3
-00:00:41,950 --> 00:00:57,570
+00:00:40,833 --> 00:00:56,031
 Tarjan's Single-DFS SCC: Track disc[u] & low[u] (no transpose graph needed)!
 
 4
-00:00:57,570 --> 00:01:10,021
+00:00:56,031 --> 00:01:08,145
 When low[u] == disc[u], pop stack up to u => Complete SCC | Time O(V + E)!
 
 5
-00:01:10,483 --> 00:01:25,683
+00:01:08,600 --> 00:01:23,389
 Max Flow (Edmonds-Karp): BFS finds augmenting path S->T in Residual Graph!
 
 6
-00:01:25,683 --> 00:01:41,563
+00:01:23,389 --> 00:01:38,840
 Send bottleneck f: forward -= f, reverse += f (allows cancel/reroute) O(VE^2)!
 
 7
-00:01:42,017 --> 00:02:06,497
+00:01:39,300 --> 00:02:03,118
 Trace: S->A(10), S->B(5), A->B(15), A->T(5), B->T(10) | S-A-T=5, S-B-T=5!
 
 8
-00:02:06,497 --> 00:02:19,288
+00:02:03,118 --> 00:02:15,564
 S-A-B-T=+5 => Total Max Flow = 5+5+5 = 15 == Min S-T Cut (10 + 5 = 15)!
 
 9
-00:02:19,750 --> 00:02:33,280
+00:02:16,017 --> 00:02:29,181
 অভিনন্দন! 18-chapter DSA Course সম্পন্ন! Kosaraju/Tarjan O(V+E), MaxFlow=MinCut!
 
 10
-00:02:33,280 --> 00:02:43,183
+00:02:29,181 --> 00:02:38,817
 সব 18 Chapters-এর Code & Notes পেতে QR Scan বা codernaccotax.co.in দেখুন!

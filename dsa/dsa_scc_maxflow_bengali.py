@@ -34,24 +34,24 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_scc_kosaraju": [
-        ("Coder & AccoTax-এ স্বাগতম! Final Chapter: SCC (Kosaraju/Tarjan) ও Max Flow!", 0.00, 24.70),
-        ("Kosaraju 2-DFS: Finish Stack on G -> DFS on G^T => {0,1,2}, {3}, {4} (3 SCCs)!", 24.70, 41.489),
+        ("Coder & AccoTax-এ স্বাগতম! Final Chapter: SCC (Kosaraju/Tarjan) ও Max Flow!", 0.000, 24.032),
+        ("Kosaraju 2-DFS: Finish Stack on G -> DFS on G^T => {0,1,2}, {3}, {4} (3 SCCs)!", 24.032, 40.368),
     ],
     "seg_02_tarjan_scc": [
-        ("Tarjan's Single-DFS SCC: Track disc[u] & low[u] (no transpose graph needed)!", 0.00, 15.62),
-        ("When low[u] == disc[u], pop stack up to u => Complete SCC | Time O(V + E)!", 15.62, 28.071),
+        ("Tarjan's Single-DFS SCC: Track disc[u] & low[u] (no transpose graph needed)!", 0.000, 15.198),
+        ("When low[u] == disc[u], pop stack up to u => Complete SCC | Time O(V + E)!", 15.198, 27.312),
     ],
     "seg_03_maxflow_ford": [
-        ("Max Flow (Edmonds-Karp): BFS finds augmenting path S->T in Residual Graph!", 0.00, 15.20),
-        ("Send bottleneck f: forward -= f, reverse += f (allows cancel/reroute) O(VE^2)!", 15.20, 31.080),
+        ("Max Flow (Edmonds-Karp): BFS finds augmenting path S->T in Residual Graph!", 0.000, 14.789),
+        ("Send bottleneck f: forward -= f, reverse += f (allows cancel/reroute) O(VE^2)!", 14.789, 30.240),
     ],
     "seg_04_mincut_example": [
-        ("Trace: S->A(10), S->B(5), A->B(15), A->T(5), B->T(10) | S-A-T=5, S-B-T=5!", 0.00, 24.48),
-        ("S-A-B-T=+5 => Total Max Flow = 5+5+5 = 15 == Min S-T Cut (10 + 5 = 15)!", 24.48, 37.271),
+        ("Trace: S->A(10), S->B(5), A->B(15), A->T(5), B->T(10) | S-A-T=5, S-B-T=5!", 0.000, 23.818),
+        ("S-A-B-T=+5 => Total Max Flow = 5+5+5 = 15 == Min S-T Cut (10 + 5 = 15)!", 23.818, 36.264),
     ],
     "seg_05_summary_qr": [
-        ("অভিনন্দন! 18-chapter DSA Course সম্পন্ন! Kosaraju/Tarjan O(V+E), MaxFlow=MinCut!", 0.00, 13.53),
-        ("সব 18 Chapters-এর Code & Notes পেতে QR Scan বা codernaccotax.co.in দেখুন!", 13.53, 23.433),
+        ("অভিনন্দন! 18-chapter DSA Course সম্পন্ন! Kosaraju/Tarjan O(V+E), MaxFlow=MinCut!", 0.000, 13.164),
+        ("সব 18 Chapters-এর Code & Notes পেতে QR Scan বা codernaccotax.co.in দেখুন!", 13.164, 22.800),
     ],
 }
 
@@ -178,7 +178,7 @@ class DSASccMaxflowBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 24.70)
+        ui["wait_until"](t0 + 24.032)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Kosa", "SCCs Found: {0, 1, 2}, {3}, {4} => 3 SCCs!",
@@ -251,7 +251,7 @@ class DSASccMaxflowBengali(Scene):
             "Congratulations! All 18 DSA Chapters Complete — Happy Coding!",
         )
 
-        ui["wait_until"](t0 + 13.53)
+        ui["wait_until"](t0 + 13.164)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
