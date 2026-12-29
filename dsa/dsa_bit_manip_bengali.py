@@ -34,28 +34,28 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_bitwise_twos": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Bit Manipulation — O(1) CPU Tricks।", 0.00, 21.33),
-        ("Bitwise (&, |, ^, ~, <<, >>) & Two's Complement (-N = ~N+1): <<1 = *2, >>1 = /2!", 21.33, 33.23),
-        ("XOR Magic (a^a=0, a^0=a): [4,1,2,1,2] => Unique = 4 | Time O(n), Space O(1)!", 33.23, 44.449),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Bit Manipulation — O(1) CPU Tricks।", 0.000, 20.754),
+        ("Bitwise (&, |, ^, ~, <<, >>) & Two's Complement (-N = ~N+1): <<1 = *2, >>1 = /2!", 20.754, 32.332),
+        ("XOR Magic (a^a=0, a^0=a): [4,1,2,1,2] => Unique = 4 | Time O(n), Space O(1)!", 32.332, 43.248),
     ],
     "seg_02_bit_checks": [
-        ("K-th Bit O(1) Formulas (mask = 1<<k): Check (n>>k)&1, Set n|mask!", 0.00, 16.35),
-        ("Clear n & ~mask | Toggle n ^ mask (Bit manipulation at hardware speed)!", 16.35, 24.03),
-        ("Example n=10 (1010): Set bit 0 => 11 (1011) | Clear bit 3 => 3 (0011)!", 24.03, 33.892),
+        ("K-th Bit O(1) Formulas (mask = 1<<k): Check (n>>k)&1, Set n|mask!", 0.000, 15.908),
+        ("Clear n & ~mask | Toggle n ^ mask (Bit manipulation at hardware speed)!", 15.908, 23.381),
+        ("Example n=10 (1010): Set bit 0 => 11 (1011) | Clear bit 3 => 3 (0011)!", 23.381, 32.976),
     ],
     "seg_03_kernighan_pow2": [
-        ("Kernighan Trick: n&(n-1) clears lowest set bit | Pow2: n>0 && !(n&(n-1))!", 0.00, 17.23),
-        ("n=12 (1100): 12&11=8 (1000) -> 8&7=0 => Popcount=2 in 2 steps (not 32)!", 17.23, 34.05),
-        ("Lowest Set Bit for Fenwick BIT: n & (-n) isolates rightmost 1 bit!", 34.05, 38.998),
+        ("Kernighan Trick: n&(n-1) clears lowest set bit | Pow2: n>0 && !(n&(n-1))!", 0.000, 16.764),
+        ("n=12 (1100): 12&11=8 (1000) -> 8&7=0 => Popcount=2 in 2 steps (not 32)!", 16.764, 33.130),
+        ("Lowest Set Bit for Fenwick BIT: n & (-n) isolates rightmost 1 bit!", 33.130, 37.944),
     ],
     "seg_04_bitmask_subsets": [
-        ("Bitmask Subsets: 0 to (2^n - 1) integers encode every subset uniquely!", 0.00, 17.07),
-        ("{A, B, C} -> 8 Masks (0..7): Mask 5 (101) picks bits 0 & 2 => {A, C}!", 17.07, 25.35),
-        ("Iterative loop 0..(1<<n)-1 => All subsets in O(n * 2^n) without recursion!", 25.35, 33.917),
+        ("Bitmask Subsets: 0 to (2^n - 1) integers encode every subset uniquely!", 0.000, 16.609),
+        ("{A, B, C} -> 8 Masks (0..7): Mask 5 (101) picks bits 0 & 2 => {A, C}!", 16.609, 24.665),
+        ("Iterative loop 0..(1<<n)-1 => All subsets in O(n * 2^n) without recursion!", 24.665, 33.000),
     ],
     "seg_05_summary_qr": [
-        ("Summary: XOR Unique | (1<<k) Ops | Kernighan n&(n-1) | Bitmask 0..(1<<n)-1!", 0.00, 15.00),
-        ("পূর্ণাঙ্গ C কোড ও Bitwise Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 15.00, 24.371),
+        ("Summary: XOR Unique | (1<<k) Ops | Kernighan n&(n-1) | Bitmask 0..(1<<n)-1!", 0.000, 14.595),
+        ("পূর্ণাঙ্গ C কোড ও Bitwise Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.595, 23.712),
     ],
 }
 
@@ -182,7 +182,7 @@ class DSABitManipBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 21.33)
+        ui["wait_until"](t0 + 20.754)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#FFD166")
         sync_step(
             2, "#FFD166", "XOR", "[4, 1, 2, 1, 2] => Pairs cancel -> Unique = 4!",
@@ -258,7 +258,7 @@ class DSABitManipBengali(Scene):
             extra_anims=[Transform(r_box, b5)],
         )
 
-        ui["wait_until"](t0 + 15.00)
+        ui["wait_until"](t0 + 14.595)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
