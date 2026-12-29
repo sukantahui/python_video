@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:10,080
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Bubble, Selection ও Linear Sorts.
+
+2
+00:00:10,080 --> 00:00:24,864
+Bubble Sort: swapped flag দিলে sorted array Best O(N), Stable!
+
+3
+00:00:25,317 --> 00:00:38,197
+Selection Sort: মাত্র N-1 swaps (EEPROM-এ সেরা!), Unstable O(N²)!
+
+4
+00:00:38,197 --> 00:00:50,925
+Comparison sorts কখনো Omega(N log N)-এর নিচে নামতে পারে না!
+
+5
+00:00:51,383 --> 00:01:03,913
+Counting Sort [4, 2, 2, 8, 3, 3, 1]: Frequency + Prefix Count + Backward Fill!
+
+6
+00:01:03,913 --> 00:01:19,655
+Backward loop Duplicate order বাঁচিয়ে Stable থাকে -> Time O(N + K)!
+
+7
+00:01:20,117 --> 00:01:34,867
+Radix Sort (LSD): ones -> tens -> hundreds digit ধরে Stable Counting Sort!
+
+8
+00:01:34,867 --> 00:01:51,893
+[170, 45, 75, 90, 802, 24, 2, 66] মাত্র 3 pass-এ sort -> O(d*(N + B))!
+
+9
+00:01:52,350 --> 00:02:03,430
+Bucket Sort ([0, 1) floats): Insertion Sort দিয়ে Average O(N)!
+
+10
+00:02:03,430 --> 00:02:12,366
+সম্পূর্ণ C code ও radix trace পেতে QR code scan বা codernaccotax.co.in দেখুন!
