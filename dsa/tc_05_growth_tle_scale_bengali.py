@@ -34,24 +34,24 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_hierarchy": [
-        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 5: Growth Classes & Constraints!", 0.00, 13.58),
-        ("Order: O(1) < loglogN < logN < √N < N < N log N < N^2 < 2^N < O(N!)!", 13.58, 31.549),
+        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 5: Growth Classes & Constraints!", 0.000, 13.213),
+        ("Order: O(1) < loglogN < logN < √N < N < N log N < N^2 < 2^N < O(N!)!", 13.213, 30.696),
     ],
     "seg_02_10e8_rule": [
-        ("1 Second CPU Limit ≈ 10^8 (10 Crore) Simple Operations!", 0.00, 12.43),
-        ("Total Ops <= 10^8 হলে PASS (AC) | ছাড়িয়ে গেলেই Time Limit Exceeded (TLE)!", 12.43, 27.183),
+        ("1 Second CPU Limit ≈ 10^8 (10 Crore) Simple Operations!", 0.000, 12.094),
+        ("Total Ops <= 10^8 হলে PASS (AC) | ছাড়িয়ে গেলেই Time Limit Exceeded (TLE)!", 12.094, 26.448),
     ],
     "seg_03_constraints_n": [
-        ("N <= 10 -> O(N!) (3.6M) | N <= 20 -> O(2^N) (1M Bitmask / Backtrack)!", 0.00, 22.53),
-        ("N <= 500 -> O(N^3) (1.25x10^8) | N <= 5,000 -> O(N^2) (2.5x10^7 Safe)!", 22.53, 30.266),
+        ("N <= 10 -> O(N!) (3.6M) | N <= 20 -> O(2^N) (1M Bitmask / Backtrack)!", 0.000, 21.921),
+        ("N <= 500 -> O(N^3) (1.25x10^8) | N <= 5,000 -> O(N^2) (2.5x10^7 Safe)!", 21.921, 29.448),
     ],
     "seg_04_large_n": [
-        ("N = 10^5: O(N^2) = 10^10 (100s TLE!) -> বাধ্যতামূলক O(N) বা O(N log N)!", 0.00, 14.90),
-        ("N = 10^9: O(N)-ও TLE! কেবল O(√N) (~31,622), O(log N) বা O(1) Formula!", 14.90, 29.896),
+        ("N = 10^5: O(N^2) = 10^10 (100s TLE!) -> বাধ্যতামূলক O(N) বা O(N log N)!", 0.000, 14.497),
+        ("N = 10^9: O(N)-ও TLE! কেবল O(√N) (~31,622), O(log N) বা O(1) Formula!", 14.497, 29.088),
     ],
     "seg_05_summary_qr": [
-        ("N=1000 Scale: O(1)=1, log=10, √N=32, N=1k, NlogN=10k, N^2=1M!", 0.00, 14.50),
-        ("Growth Chart ও Constraint Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.50, 21.805),
+        ("N=1000 Scale: O(1)=1, log=10, √N=32, N=1k, NlogN=10k, N^2=1M!", 0.000, 14.108),
+        ("Growth Chart ও Constraint Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.108, 21.216),
     ],
 }
 
@@ -178,7 +178,7 @@ class TC05GrowthTLEScaleBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 13.58)
+        ui["wait_until"](t0 + 13.213)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#C792EA")
         sync_step(
             1, "#C792EA", "Order", "O(1) < loglogN < logN < sqrtN < N < NlogN < N^2 < N!",
@@ -245,7 +245,7 @@ class TC05GrowthTLEScaleBengali(Scene):
             "Always match your Big-O against max input N before coding!",
         )
 
-        ui["wait_until"](t0 + 14.50)
+        ui["wait_until"](t0 + 14.108)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
