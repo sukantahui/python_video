@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:05,620
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Pivot Tables ও Pivot Charts.
+
+2
+00:00:05,620 --> 00:00:17,100
+Flat Table (Ctrl+T) রাখুন — মাঝে ফাঁকা row বা merged cell রাখবেন না!
+
+3
+00:00:17,100 --> 00:00:34,488
+Rows=Region, Columns=Quarter, Values=Sales -> East 6000, West 4000 (Total 10,000)!
+
+4
+00:00:34,950 --> 00:00:42,730
+Value Field Settings: Sum, Count, Average ও Data Model-এ Distinct Count!
+
+5
+00:00:42,730 --> 00:00:54,070
+Show Values As -> % of Grand Total: East = 60%, West = 40%!
+
+6
+00:00:54,070 --> 00:00:59,670
+Difference From ও Running Total দিয়ে QoQ প্রবৃদ্ধি সহজেই বের হয়!
+
+7
+00:01:00,133 --> 00:01:15,113
+Grouping: Date-এ Right Click -> Group করে Years, Quarters, Months বানান!
+
+8
+00:01:15,113 --> 00:01:32,029
+Calculated Field: Profit = Sales - Cost -> East 1300, Total 2200 (22% Margin)!
+
+9
+00:01:32,483 --> 00:01:48,763
+Insert Slicer (Category=Laptop) -> ১ ক্লিকে East 4500, West 2500, Total 7000!
+
+10
+00:01:48,763 --> 00:02:03,059
+Report Connections-এ Multi-Pivot কন্ট্রোল ও Timeline-এ Q1=6000 ফিল্টার!
+
+11
+00:02:03,517 --> 00:02:14,717
+Alt + F1 চাপলেই ডায়নামিক Pivot Chart — Slicer ক্লিকেই সাথে সাথে আপডেট!
+
+12
+00:02:14,717 --> 00:02:29,017
+Tabular Form লেআউট নিন; Source বদলালে Alt + F5 চেপে Pivot Cache Refresh করুন!
+
+13
+00:02:29,017 --> 00:02:36,325
+সম্পূর্ণ নোটস ও প্র্যাকটিস শিট পেতে QR স্ক্যান বা codernaccotax.co.in দেখুন!
