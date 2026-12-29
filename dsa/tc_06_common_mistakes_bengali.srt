@@ -1,43 +1,43 @@
 1
-00:00:00,000 --> 00:00:11,680
+00:00:00,000 --> 00:00:11,364
 Coder & AccoTax-এ স্বাগতম! Complexity Part 6: Top 6 Common Mistakes & Traps!
 
 2
-00:00:11,680 --> 00:00:23,200
+00:00:11,364 --> 00:00:22,573
 Mistake #1: for(i < strlen(s)) প্রতিবার string scan করে => O(N^2)!
 
 3
-00:00:23,200 --> 00:00:29,822
+00:00:22,573 --> 00:00:29,016
 Vector/Array copy করে না পাঠিয়ে সবসময় Pass by Reference করুন!
 
 4
-00:00:30,283 --> 00:00:43,583
+00:00:29,467 --> 00:00:42,408
 Mistake #2: Distinct M ও N array -> Sequential Loop = O(M + N)!
 
 5
-00:00:43,583 --> 00:00:54,876
+00:00:42,408 --> 00:00:53,395
 Matrix R rows x C cols হলে Nested Loop = O(R * C), M ও N মেশাবেন না!
 
 6
-00:00:55,333 --> 00:01:09,163
+00:00:53,850 --> 00:01:07,306
 Mistake #3: Loop-এ while দেখেই O(N^2) ভাবা — Two Pointers / Sliding Window!
 
 7
-00:01:09,163 --> 00:01:22,195
+00:01:07,306 --> 00:01:19,986
 left pointer পুরো প্রোগ্রামে কখনো কমে না -> N + N = 2N => আসল Complexity O(N)!
 
 8
-00:01:22,650 --> 00:01:38,950
+00:01:20,450 --> 00:01:36,309
 Mistake #4-5: Python/Java loop-এ s += ch immutable copy => O(N^2)!
 
 9
-00:01:38,950 --> 00:01:51,707
+00:01:36,309 --> 00:01:48,722
 Mistake #6: Early break-এ Best Case Ω(1) হয়, Worst Case তবুও O(N)!
 
 10
-00:01:52,167 --> 00:02:05,697
+00:01:49,183 --> 00:02:02,347
 6 Traps: strlen/copy | M+N & R*C | Monotone While | s += ch | Early Break!
 
 11
-00:02:05,697 --> 00:02:14,515
+00:02:02,347 --> 00:02:10,927
 সব Trap Examples প্র্যাকটিস করতে QR Scan বা codernaccotax.co.in দেখুন!

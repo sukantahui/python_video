@@ -34,25 +34,25 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_hidden_library": [
-        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 6: Top 6 Common Mistakes & Traps!", 0.00, 11.68),
-        ("Mistake #1: for(i < strlen(s)) প্রতিবার string scan করে => O(N^2)!", 11.68, 23.20),
-        ("Vector/Array copy করে না পাঠিয়ে সবসময় Pass by Reference করুন!", 23.20, 29.822),
+        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 6: Top 6 Common Mistakes & Traps!", 0.000, 11.364),
+        ("Mistake #1: for(i < strlen(s)) প্রতিবার string scan করে => O(N^2)!", 11.364, 22.573),
+        ("Vector/Array copy করে না পাঠিয়ে সবসময় Pass by Reference করুন!", 22.573, 29.016),
     ],
     "seg_02_merge_mn": [
-        ("Mistake #2: Distinct M ও N array -> Sequential Loop = O(M + N)!", 0.00, 13.30),
-        ("Matrix R rows x C cols হলে Nested Loop = O(R * C), M ও N মেশাবেন না!", 13.30, 24.593),
+        ("Mistake #2: Distinct M ও N array -> Sequential Loop = O(M + N)!", 0.000, 12.941),
+        ("Matrix R rows x C cols হলে Nested Loop = O(R * C), M ও N মেশাবেন না!", 12.941, 23.928),
     ],
     "seg_03_while_two_ptr": [
-        ("Mistake #3: Loop-এ while দেখেই O(N^2) ভাবা — Two Pointers / Sliding Window!", 0.00, 13.83),
-        ("left pointer পুরো প্রোগ্রামে কখনো কমে না -> N + N = 2N => আসল Complexity O(N)!", 13.83, 26.862),
+        ("Mistake #3: Loop-এ while দেখেই O(N^2) ভাবা — Two Pointers / Sliding Window!", 0.000, 13.456),
+        ("left pointer পুরো প্রোগ্রামে কখনো কমে না -> N + N = 2N => আসল Complexity O(N)!", 13.456, 26.136),
     ],
     "seg_04_early_break_string": [
-        ("Mistake #4-5: Python/Java loop-এ s += ch immutable copy => O(N^2)!", 0.00, 16.30),
-        ("Mistake #6: Early break-এ Best Case Ω(1) হয়, Worst Case তবুও O(N)!", 16.30, 29.057),
+        ("Mistake #4-5: Python/Java loop-এ s += ch immutable copy => O(N^2)!", 0.000, 15.859),
+        ("Mistake #6: Early break-এ Best Case Ω(1) হয়, Worst Case তবুও O(N)!", 15.859, 28.272),
     ],
     "seg_05_summary_qr": [
-        ("6 Traps: strlen/copy | M+N & R*C | Monotone While | s += ch | Early Break!", 0.00, 13.53),
-        ("সব Trap Examples প্র্যাকটিস করতে QR Scan বা codernaccotax.co.in দেখুন!", 13.53, 22.348),
+        ("6 Traps: strlen/copy | M+N & R*C | Monotone While | s += ch | Early Break!", 0.000, 13.164),
+        ("সব Trap Examples প্র্যাকটিস করতে QR Scan বা codernaccotax.co.in দেখুন!", 13.164, 21.744),
     ],
 }
 
@@ -179,7 +179,7 @@ class TC06CommonMistakesBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 11.68)
+        ui["wait_until"](t0 + 11.364)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#FF6B6B")
         sync_step(
             2, "#C3E88D", "Fix1", "Cache strlen(s) -> O(N) | Pass &vec by Ref!",
@@ -248,7 +248,7 @@ class TC06CommonMistakesBengali(Scene):
             "Check library costs, input vars, and resets before Big-O!",
         )
 
-        ui["wait_until"](t0 + 13.53)
+        ui["wait_until"](t0 + 13.164)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
