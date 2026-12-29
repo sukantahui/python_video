@@ -34,28 +34,28 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_recursion_base": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Recursion ও Backtracking — Call Stack থেকে N-Queens।", 0.00, 8.55),
-        ("Recursion: Base Case (n <= 1) না থাকলে Stack Overflow! fact(4)->fact(3)->fact(2)->fact(1).", 8.55, 22.48),
-        ("Unwind: 2 x 1 = 2 -> 3 x 2 = 6 -> 4 x 6 = 24 | Auxiliary Space = O(n)!", 22.48, 33.892),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Recursion ও Backtracking — Call Stack থেকে N-Queens।", 0.000, 8.319),
+        ("Recursion: Base Case (n <= 1) না থাকলে Stack Overflow! fact(4)->fact(3)->fact(2)->fact(1).", 8.319, 21.872),
+        ("Unwind: 2 x 1 = 2 -> 3 x 2 = 6 -> 4 x 6 = 24 | Auxiliary Space = O(n)!", 21.872, 32.976),
     ],
     "seg_02_backtrack_subsets": [
-        ("Backtracking 3-Step Rule: Choose -> Explore -> Unchoose | [1,2,3]-এর 2^3 = 8 Subsets!", 0.00, 12.28),
-        ("Include a[k] -> Recurse(k+1) -> pop_back() (Unchoose) -> Exclude Branch Explore!", 12.28, 23.10),
-        ("[1,2,3] থেকে [] পর্যন্ত 8 Subsets তৈরি | Time = O(n*2^n), Stack Depth = O(n)!", 23.10, 35.249),
+        ("Backtracking 3-Step Rule: Choose -> Explore -> Unchoose | [1,2,3]-এর 2^3 = 8 Subsets!", 0.000, 11.948),
+        ("Include a[k] -> Recurse(k+1) -> pop_back() (Unchoose) -> Exclude Branch Explore!", 11.948, 22.476),
+        ("[1,2,3] থেকে [] পর্যন্ত 8 Subsets তৈরি | Time = O(n*2^n), Stack Depth = O(n)!", 22.476, 34.296),
     ],
     "seg_03_permutations": [
-        ("Permutations-এ Order গুরুত্বপূর্ণ: [1,2,3] -> 3! = 6 Permutations (Depth 0:3, 1:2, 2:1)!", 0.00, 10.68),
-        ("Boolean used[i]=1 (Choose) -> Recurse -> pop() & used[i]=0 (Unchoose Reset)!", 10.68, 22.43),
-        ("সব 6 Permutations তৈরি হয় | Time Complexity = O(n * n!)!", 22.43, 28.342),
+        ("Permutations-এ Order গুরুত্বপূর্ণ: [1,2,3] -> 3! = 6 Permutations (Depth 0:3, 1:2, 2:1)!", 0.000, 10.391),
+        ("Boolean used[i]=1 (Choose) -> Recurse -> pop() & used[i]=0 (Unchoose Reset)!", 10.391, 21.824),
+        ("সব 6 Permutations তৈরি হয় | Time Complexity = O(n * n!)!", 21.824, 27.576),
     ],
     "seg_04_nqueens_pruning": [
-        ("N-Queens (4x4): Row 0 Col 0 -> Row 1 Col 2 নিলে Row 2 সব Attacked -> Prune & Backtrack!", 0.00, 14.80),
-        ("Next Choice: Row 0 Col 1 -> R1 C3 -> R2 C0 -> R3 C2 = Valid Solution [1, 3, 0, 2]!", 14.80, 25.28),
-        ("O(1) Safety Check: col[c], diag1[r-c+N-1] ও anti-diag2[r+c] Arrays!", 25.28, 32.831),
+        ("N-Queens (4x4): Row 0 Col 0 -> Row 1 Col 2 নিলে Row 2 সব Attacked -> Prune & Backtrack!", 0.000, 14.400),
+        ("Next Choice: Row 0 Col 1 -> R1 C3 -> R2 C0 -> R3 C2 = Valid Solution [1, 3, 0, 2]!", 14.400, 24.597),
+        ("O(1) Safety Check: col[c], diag1[r-c+N-1] ও anti-diag2[r+c] Arrays!", 24.597, 31.944),
     ],
     "seg_05_summary_qr": [
-        ("Summary: Base Case -> Choose/Explore/Unchoose -> Prune! Subsets O(2^n), Perm O(n!)!", 0.00, 16.90),
-        ("পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!", 16.90, 25.308),
+        ("Summary: Base Case -> Choose/Explore/Unchoose -> Prune! Subsets O(2^n), Perm O(n!)!", 0.000, 16.443),
+        ("পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!", 16.443, 24.624),
     ],
 }
 
@@ -182,7 +182,7 @@ class DSABacktrackingBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 8.55)
+        ui["wait_until"](t0 + 8.319)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#FFD166")
         sync_step(
             1, "#FFD166", "Base", "fact(4)->fact(3)->fact(2)->fact(1) == 1",
@@ -194,7 +194,7 @@ class DSABacktrackingBengali(Scene):
             extra_anims=[Create(r_box)],
         )
 
-        ui["wait_until"](t0 + 22.48)
+        ui["wait_until"](t0 + 21.872)
         b2 = make_range_box(cells, ("A", 3), ("E", 3), color="#4ECDC4")
         sync_step(
             2, "#4ECDC4", "Unwind", "2*1=2 -> 3*2=6 -> 4*6=24 (Final Result = 24)",
@@ -222,7 +222,7 @@ class DSABacktrackingBengali(Scene):
             extra_anims=[Transform(r_box, b3)],
         )
 
-        ui["wait_until"](t0 + 23.10)
+        ui["wait_until"](t0 + 22.476)
         sync_step(
             6, "#C3E88D", "8 Sets", "[1,2,3], [1,2], [1,3], [1], [2,3], [2], [3], []",
             "Time Complexity O(n * 2^n) | Recursion Depth O(n)",
@@ -264,7 +264,7 @@ class DSABacktrackingBengali(Scene):
             extra_anims=[Transform(r_box, b5)],
         )
 
-        ui["wait_until"](t0 + 14.80)
+        ui["wait_until"](t0 + 14.400)
         b6 = make_range_box(cells, ("A", 8), ("E", 8), color="#C3E88D")
         sync_step(
             12, "#C3E88D", "Solved", "R0 C1 -> R1 C3 -> R2 C0 -> R3 C2 => [1, 3, 0, 2]",
@@ -292,7 +292,7 @@ class DSABacktrackingBengali(Scene):
             extra_anims=[Transform(r_box, b7)],
         )
 
-        ui["wait_until"](t0 + 16.90)
+        ui["wait_until"](t0 + 16.443)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
