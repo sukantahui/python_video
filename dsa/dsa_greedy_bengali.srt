@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:08,280
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Greedy Algorithms — Activity, Knapsack ও Huffman।
+
+2
+00:00:08,280 --> 00:00:18,050
+Greedy Strategy: প্রতিটি step-এ Best Local Choice নেওয়া হয় (No Backtracking)!
+
+3
+00:00:18,050 --> 00:00:27,331
+2 Properties: Greedy Choice + Optimal Substructure | Sort/Min-Heap = O(n log n)!
+
+4
+00:00:27,783 --> 00:00:40,083
+Activity Selection (Finish-sorted): A1[1,3], A2[2,5], A3[4,7], A4[6,9]।
+
+5
+00:00:40,083 --> 00:00:49,263
+Earliest Finish Rule: A1[1,3] Choose (finish=3) -> A2[2,5] Overlaps (2<3, Skip)!
+
+6
+00:00:49,263 --> 00:01:09,371
+A3[4,7] Choose (4>=3, finish=7) -> A4[6,9] Skip | Max = 2 Activities | O(n log n)!
+
+7
+00:01:09,833 --> 00:01:26,453
+Fractional Knapsack (W=50): (60,10)->r=6, (100,20)->r=5, (120,30)->r=4 (Sort Desc)!
+
+8
+00:01:26,453 --> 00:01:45,083
+Take 10kg(+60, rem=40) -> 20kg(+100, rem=20) -> 20/30 of Item3(+80) = Profit 240!
+
+9
+00:01:45,083 --> 00:01:53,172
+0/1 Knapsack-এ item ভাঙা যায় না, তাই সেখানে Dynamic Programming লাগে!
+
+10
+00:01:53,633 --> 00:02:09,613
+Huffman Prefix Coding: Freqs A:5, B:9, C:12, D:13, E:16, F:45 (Min-Heap Merge)!
+
+11
+00:02:09,613 --> 00:02:28,313
+Merge 5+9=14, 12+13=25, 14+16=30, 25+30=55, F:45+55=100 (Prefix-Free Tree)!
+
+12
+00:02:28,313 --> 00:02:39,291
+Frequent F = 1 bit (0), Rare A/B = 4 bits | Time Complexity = O(n log n)!
+
+13
+00:02:39,750 --> 00:02:59,000
+Summary: Earliest Finish, Max Ratio, Min-Heap Merge = O(n log n) | Fail হলে DP!
+
+14
+00:02:59,000 --> 00:03:07,401
+পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!
