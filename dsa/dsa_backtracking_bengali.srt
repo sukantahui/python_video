@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:08,550
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Recursion ও Backtracking — Call Stack থেকে N-Queens।
+
+2
+00:00:08,550 --> 00:00:22,480
+Recursion: Base Case (n <= 1) না থাকলে Stack Overflow! fact(4)->fact(3)->fact(2)->fact(1).
+
+3
+00:00:22,480 --> 00:00:33,892
+Unwind: 2 x 1 = 2 -> 3 x 2 = 6 -> 4 x 6 = 24 | Auxiliary Space = O(n)!
+
+4
+00:00:34,350 --> 00:00:46,630
+Backtracking 3-Step Rule: Choose -> Explore -> Unchoose | [1,2,3]-এর 2^3 = 8 Subsets!
+
+5
+00:00:46,630 --> 00:00:57,450
+Include a[k] -> Recurse(k+1) -> pop_back() (Unchoose) -> Exclude Branch Explore!
+
+6
+00:00:57,450 --> 00:01:09,599
+[1,2,3] থেকে [] পর্যন্ত 8 Subsets তৈরি | Time = O(n*2^n), Stack Depth = O(n)!
+
+7
+00:01:10,050 --> 00:01:20,730
+Permutations-এ Order গুরুত্বপূর্ণ: [1,2,3] -> 3! = 6 Permutations (Depth 0:3, 1:2, 2:1)!
+
+8
+00:01:20,730 --> 00:01:32,480
+Boolean used[i]=1 (Choose) -> Recurse -> pop() & used[i]=0 (Unchoose Reset)!
+
+9
+00:01:32,480 --> 00:01:38,392
+সব 6 Permutations তৈরি হয় | Time Complexity = O(n * n!)!
+
+10
+00:01:38,850 --> 00:01:53,650
+N-Queens (4x4): Row 0 Col 0 -> Row 1 Col 2 নিলে Row 2 সব Attacked -> Prune & Backtrack!
+
+11
+00:01:53,650 --> 00:02:04,130
+Next Choice: Row 0 Col 1 -> R1 C3 -> R2 C0 -> R3 C2 = Valid Solution [1, 3, 0, 2]!
+
+12
+00:02:04,130 --> 00:02:11,681
+O(1) Safety Check: col[c], diag1[r-c+N-1] ও anti-diag2[r+c] Arrays!
+
+13
+00:02:12,133 --> 00:02:29,033
+Summary: Base Case -> Choose/Explore/Unchoose -> Prune! Subsets O(2^n), Perm O(n!)!
+
+14
+00:02:29,033 --> 00:02:37,441
+পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!
