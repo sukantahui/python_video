@@ -34,27 +34,27 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_topo_sort": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Advanced Graphs — Topo Sort, MST ও Shortest Paths।", 0.00, 11.28),
-        ("Kahn's Topological Sort (DAG Only): Indegree=[0,1,1,2] -> Queue [0] -> Relax 1, 2!", 11.28, 25.73),
-        ("Topological Order: 0 -> 1 -> 2 -> 3 | Time Complexity = O(V + E)!", 25.73, 39.541),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Advanced Graphs — Topo Sort, MST ও Shortest Paths।", 0.000, 10.975),
+        ("Kahn's Topological Sort (DAG Only): Indegree=[0,1,1,2] -> Queue [0] -> Relax 1, 2!", 10.975, 25.035),
+        ("Topological Order: 0 -> 1 -> 2 -> 3 | Time Complexity = O(V + E)!", 25.035, 38.472),
     ],
     "seg_02_kruskal_prim": [
-        ("Minimum Spanning Tree (MST): V vertices-কে V-1 edges দিয়ে Min Cost-এ connect করা!", 0.00, 10.30),
-        ("Kruskal O(E log E): Sort edges + DSU Cycle Check | Prim O(E log V): Min-Heap!", 10.30, 25.35),
-        ("4 vertices MST: edges (0-2:1), (1-2:2), (2-3:3) => Total Min Cost = 6!", 25.35, 35.693),
+        ("Minimum Spanning Tree (MST): V vertices-কে V-1 edges দিয়ে Min Cost-এ connect করা!", 0.000, 10.022),
+        ("Kruskal O(E log E): Sort edges + DSU Cycle Check | Prim O(E log V): Min-Heap!", 10.022, 24.665),
+        ("4 vertices MST: edges (0-2:1), (1-2:2), (2-3:3) => Total Min Cost = 6!", 24.665, 34.728),
     ],
     "seg_03_dijkstra": [
-        ("Dijkstra's Algorithm (Weights >= 0): Source 0 -> dist = [0, INF, INF, INF]!", 0.00, 11.58),
-        ("Pop (0,0)->dist=[0,4,1,INF] | Pop (1,2)->Relax 2->1 (1+2=3 < 4!) & 2->3 (=4)!", 11.58, 29.98),
-        ("Final Shortest Distances: [0, 3, 1, 4] | Time Complexity = O((V+E) log V)!", 29.98, 37.789),
+        ("Dijkstra's Algorithm (Weights >= 0): Source 0 -> dist = [0, INF, INF, INF]!", 0.000, 11.267),
+        ("Pop (0,0)->dist=[0,4,1,INF] | Pop (1,2)->Relax 2->1 (1+2=3 < 4!) & 2->3 (=4)!", 11.267, 29.170),
+        ("Final Shortest Distances: [0, 3, 1, 4] | Time Complexity = O((V+E) log V)!", 29.170, 36.768),
     ],
     "seg_04_bellman_floyd": [
-        ("Negative Edge Weight? Bellman-Ford: Relax E edges V-1 times; V-th pass = Neg Cycle!", 0.00, 13.93),
-        ("All-Pairs Shortest Path: Floyd-Warshall dp[i][j] = min(dp[i][j], dp[i][k]+dp[k][j]) O(V^3)!", 13.93, 33.621),
+        ("Negative Edge Weight? Bellman-Ford: Relax E edges V-1 times; V-th pass = Neg Cycle!", 0.000, 13.554),
+        ("All-Pairs Shortest Path: Floyd-Warshall dp[i][j] = min(dp[i][j], dp[i][k]+dp[k][j]) O(V^3)!", 13.554, 32.712),
     ],
     "seg_05_summary_qr": [
-        ("Summary: Topo(DAG), Kruskal/Prim(MST), Dijkstra(>=0), Bellman(<0), Floyd(All-Pairs)!", 0.00, 14.75),
-        ("পূর্ণাঙ্গ C কোড ও Graph Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.75, 23.902),
+        ("Summary: Topo(DAG), Kruskal/Prim(MST), Dijkstra(>=0), Bellman(<0), Floyd(All-Pairs)!", 0.000, 14.351),
+        ("পূর্ণাঙ্গ C কোড ও Graph Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.351, 23.256),
     ],
 }
 
@@ -181,7 +181,7 @@ class DSAGraphsAdvBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 11.28)
+        ui["wait_until"](t0 + 10.975)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#FFD166")
         sync_step(
             2, "#FFD166", "Topo", "0->1, 0->2, 1->3, 2->3 => Order [0, 1, 2, 3]",
@@ -241,7 +241,7 @@ class DSAGraphsAdvBengali(Scene):
             extra_anims=[Transform(r_box, b4)],
         )
 
-        ui["wait_until"](t0 + 13.93)
+        ui["wait_until"](t0 + 13.554)
         b5 = make_range_box(cells, ("A", 9), ("E", 9), color="#4ECDC4")
         sync_step(
             13, "#4ECDC4", "Floyd", "dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j])",
@@ -266,7 +266,7 @@ class DSAGraphsAdvBengali(Scene):
             "Choose Graph algorithm by weights, cycles & single/all pairs!",
         )
 
-        ui["wait_until"](t0 + 14.75)
+        ui["wait_until"](t0 + 14.351)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
