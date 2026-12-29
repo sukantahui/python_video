@@ -34,24 +34,24 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_why_asymptotic": [
-        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 2: Big-O, Omega ও Theta Bounds!", 0.00, 15.00),
-        ("Exact count 4N^2 + 7N + 2 machine-dependent -> N -> inf-এ Asymptotic Bounds!", 15.00, 31.475),
+        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 2: Big-O, Omega ও Theta Bounds!", 0.000, 14.595),
+        ("Exact count 4N^2 + 7N + 2 machine-dependent -> N -> inf-এ Asymptotic Bounds!", 14.595, 30.624),
     ],
     "seg_02_big_o_omega_theta": [
-        ("Big-O (O) = Upper Bound (Ceiling): f(n) <= c * g(n) — কখনোই এর বেশি নয়!", 0.00, 10.60),
-        ("Big-Omega (Ω) = Lower Bound (Floor) | Big-Theta (Θ) = Tight Bound (2N+5 = Θ(N))!", 10.60, 27.602),
+        ("Big-O (O) = Upper Bound (Ceiling): f(n) <= c * g(n) — কখনোই এর বেশি নয়!", 0.000, 10.314),
+        ("Big-Omega (Ω) = Lower Bound (Floor) | Big-Theta (Θ) = Tight Bound (2N+5 = Θ(N))!", 10.314, 26.856),
     ],
     "seg_03_best_avg_worst": [
-        ("Linear Search [10,25,30,45,99]: Target 10 @ idx 0 => Best Case Ω(1)!", 0.00, 17.20),
-        ("Middle target => N/2 steps Average Θ(N) | Missing/End => Worst Case O(N)!", 17.20, 37.345),
+        ("Linear Search [10,25,30,45,99]: Target 10 @ idx 0 => Best Case Ω(1)!", 0.000, 16.735),
+        ("Middle target => N/2 steps Average Θ(N) | Missing/End => Worst Case O(N)!", 16.735, 36.336),
     ],
     "seg_04_little_o_omega": [
-        ("Little-o (Strictly <): N = O(N) true, N = O(N^2) true — কিন্তু N = o(N) FALSE!", 0.00, 14.08),
-        ("N = o(N^2) TRUE (Strictly smaller) | N^2 = ω(N) TRUE (Strictly larger)!", 14.08, 27.281),
+        ("Little-o (Strictly <): N = O(N) true, N = O(N^2) true — কিন্তু N = o(N) FALSE!", 0.000, 13.699),
+        ("N = o(N^2) TRUE (Strictly smaller) | N^2 = ω(N) TRUE (Strictly larger)!", 13.699, 26.544),
     ],
     "seg_05_summary_qr": [
-        ("Bounds Cheat Sheet: O(<=), Ω(>=), Θ(==), o(<), ω(>) | Interview = Worst O!", 0.00, 11.78),
-        ("Asymptotic Proofs ও MCQs পেতে QR Scan বা codernaccotax.co.in দেখুন!", 11.78, 20.695),
+        ("Bounds Cheat Sheet: O(<=), Ω(>=), Θ(==), o(<), ω(>) | Interview = Worst O!", 0.000, 11.462),
+        ("Asymptotic Proofs ও MCQs পেতে QR Scan বা codernaccotax.co.in দেখুন!", 11.462, 20.136),
     ],
 }
 
@@ -178,7 +178,7 @@ class TC02NotationsCasesBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 15.00)
+        ui["wait_until"](t0 + 14.595)
         r_box = make_range_box(cells, ("A", 2), ("E", 4), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "Asymp", "4n^2 + 7n + 2 -> Drop constants -> Theta(n^2)",
@@ -218,7 +218,7 @@ class TC02NotationsCasesBengali(Scene):
             extra_anims=[Transform(r_box, b2)],
         )
 
-        ui["wait_until"](t0 + 24.68)
+        ui["wait_until"](t0 + 24.013)
         sync_step(
             9, "#FF6B6B", "Worst", "Target Missing / @ End => N steps = Worst Big-O(N)",
             "Interviews ALWAYS ask Worst-Case Big-O guarantee!",
@@ -256,7 +256,7 @@ class TC02NotationsCasesBengali(Scene):
             "Remember: Cases = Inputs, Notations = Bounds!",
         )
 
-        ui["wait_until"](t0 + 11.78)
+        ui["wait_until"](t0 + 11.462)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)

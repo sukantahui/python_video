@@ -1,39 +1,39 @@
 1
-00:00:00,000 --> 00:00:15,000
+00:00:00,000 --> 00:00:14,595
 Coder & AccoTax-এ স্বাগতম! Complexity Part 2: Big-O, Omega ও Theta Bounds!
 
 2
-00:00:15,000 --> 00:00:31,475
+00:00:14,595 --> 00:00:30,624
 Exact count 4N^2 + 7N + 2 machine-dependent -> N -> inf-এ Asymptotic Bounds!
 
 3
-00:00:31,933 --> 00:00:42,533
+00:00:31,083 --> 00:00:41,397
 Big-O (O) = Upper Bound (Ceiling): f(n) <= c * g(n) — কখনোই এর বেশি নয়!
 
 4
-00:00:42,533 --> 00:00:59,535
+00:00:41,397 --> 00:00:57,939
 Big-Omega (Ω) = Lower Bound (Floor) | Big-Theta (Θ) = Tight Bound (2N+5 = Θ(N))!
 
 5
-00:01:00,000 --> 00:01:17,200
+00:00:58,400 --> 00:01:15,135
 Linear Search [10,25,30,45,99]: Target 10 @ idx 0 => Best Case Ω(1)!
 
 6
-00:01:17,200 --> 00:01:37,345
+00:01:15,135 --> 00:01:34,736
 Middle target => N/2 steps Average Θ(N) | Missing/End => Worst Case O(N)!
 
 7
-00:01:37,800 --> 00:01:51,880
+00:01:35,200 --> 00:01:48,899
 Little-o (Strictly <): N = O(N) true, N = O(N^2) true — কিন্তু N = o(N) FALSE!
 
 8
-00:01:51,880 --> 00:02:05,081
+00:01:48,899 --> 00:02:01,744
 N = o(N^2) TRUE (Strictly smaller) | N^2 = ω(N) TRUE (Strictly larger)!
 
 9
-00:02:05,533 --> 00:02:17,313
+00:02:02,200 --> 00:02:13,662
 Bounds Cheat Sheet: O(<=), Ω(>=), Θ(==), o(<), ω(>) | Interview = Worst O!
 
 10
-00:02:17,313 --> 00:02:26,228
+00:02:13,662 --> 00:02:22,336
 Asymptotic Proofs ও MCQs পেতে QR Scan বা codernaccotax.co.in দেখুন!
