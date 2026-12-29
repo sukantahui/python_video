@@ -34,28 +34,28 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_greedy_choice": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Greedy Algorithms — Activity, Knapsack ও Huffman।", 0.00, 8.28),
-        ("Greedy Strategy: প্রতিটি step-এ Best Local Choice নেওয়া হয় (No Backtracking)!", 8.28, 18.05),
-        ("2 Properties: Greedy Choice + Optimal Substructure | Sort/Min-Heap = O(n log n)!", 18.05, 27.331),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Greedy Algorithms — Activity, Knapsack ও Huffman।", 0.000, 8.056),
+        ("Greedy Strategy: প্রতিটি step-এ Best Local Choice নেওয়া হয় (No Backtracking)!", 8.056, 17.562),
+        ("2 Properties: Greedy Choice + Optimal Substructure | Sort/Min-Heap = O(n log n)!", 17.562, 26.592),
     ],
     "seg_02_activity_selection": [
-        ("Activity Selection (Finish-sorted): A1[1,3], A2[2,5], A3[4,7], A4[6,9]।", 0.00, 12.30),
-        ("Earliest Finish Rule: A1[1,3] Choose (finish=3) -> A2[2,5] Overlaps (2<3, Skip)!", 12.30, 21.48),
-        ("A3[4,7] Choose (4>=3, finish=7) -> A4[6,9] Skip | Max = 2 Activities | O(n log n)!", 21.48, 41.588),
+        ("Activity Selection (Finish-sorted): A1[1,3], A2[2,5], A3[4,7], A4[6,9]।", 0.000, 11.968),
+        ("Earliest Finish Rule: A1[1,3] Choose (finish=3) -> A2[2,5] Overlaps (2<3, Skip)!", 11.968, 20.899),
+        ("A3[4,7] Choose (4>=3, finish=7) -> A4[6,9] Skip | Max = 2 Activities | O(n log n)!", 20.899, 40.464),
     ],
     "seg_03_fractional_knapsack": [
-        ("Fractional Knapsack (W=50): (60,10)->r=6, (100,20)->r=5, (120,30)->r=4 (Sort Desc)!", 0.00, 16.62),
-        ("Take 10kg(+60, rem=40) -> 20kg(+100, rem=20) -> 20/30 of Item3(+80) = Profit 240!", 16.62, 35.25),
-        ("0/1 Knapsack-এ item ভাঙা যায় না, তাই সেখানে Dynamic Programming লাগে!", 35.25, 43.339),
+        ("Fractional Knapsack (W=50): (60,10)->r=6, (100,20)->r=5, (120,30)->r=4 (Sort Desc)!", 0.000, 16.171),
+        ("Take 10kg(+60, rem=40) -> 20kg(+100, rem=20) -> 20/30 of Item3(+80) = Profit 240!", 16.171, 34.297),
+        ("0/1 Knapsack-এ item ভাঙা যায় না, তাই সেখানে Dynamic Programming লাগে!", 34.297, 42.168),
     ],
     "seg_04_huffman_coding": [
-        ("Huffman Prefix Coding: Freqs A:5, B:9, C:12, D:13, E:16, F:45 (Min-Heap Merge)!", 0.00, 15.98),
-        ("Merge 5+9=14, 12+13=25, 14+16=30, 25+30=55, F:45+55=100 (Prefix-Free Tree)!", 15.98, 34.68),
-        ("Frequent F = 1 bit (0), Rare A/B = 4 bits | Time Complexity = O(n log n)!", 34.68, 45.658),
+        ("Huffman Prefix Coding: Freqs A:5, B:9, C:12, D:13, E:16, F:45 (Min-Heap Merge)!", 0.000, 15.548),
+        ("Merge 5+9=14, 12+13=25, 14+16=30, 25+30=55, F:45+55=100 (Prefix-Free Tree)!", 15.548, 33.743),
+        ("Frequent F = 1 bit (0), Rare A/B = 4 bits | Time Complexity = O(n log n)!", 33.743, 44.424),
     ],
     "seg_05_summary_qr": [
-        ("Summary: Earliest Finish, Max Ratio, Min-Heap Merge = O(n log n) | Fail হলে DP!", 0.00, 19.25),
-        ("পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!", 19.25, 27.651),
+        ("Summary: Earliest Finish, Max Ratio, Min-Heap Merge = O(n log n) | Fail হলে DP!", 0.000, 18.730),
+        ("পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!", 18.730, 26.904),
     ],
 }
 
@@ -182,7 +182,7 @@ class DSAGreedyBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 8.28)
+        ui["wait_until"](t0 + 8.056)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#FFD166")
         sync_step(
             13, "#FFD166", "Rule", "Local Best -> No Backtrack => O(n log n)",
@@ -210,7 +210,7 @@ class DSAGreedyBengali(Scene):
             extra_anims=[Transform(r_box, b2)],
         )
 
-        ui["wait_until"](t0 + 21.48)
+        ui["wait_until"](t0 + 20.899)
         b3 = make_range_box(cells, ("A", 5), ("E", 5), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "ActMax", "A3[4,7] OK (4>=3) | A4[6,9] Skip => Max = 2!",
@@ -238,7 +238,7 @@ class DSAGreedyBengali(Scene):
             extra_anims=[Transform(r_box, b4)],
         )
 
-        ui["wait_until"](t0 + 16.62)
+        ui["wait_until"](t0 + 16.171)
         b5 = make_range_box(cells, ("A", 7), ("E", 7), color="#C3E88D")
         sync_step(
             6, "#C3E88D", "Profit", "10kg(+60) + 20kg(+100) + 20/30(+80) = 240!",
@@ -282,7 +282,7 @@ class DSAGreedyBengali(Scene):
             extra_anims=[Transform(r_box, b7)],
         )
 
-        ui["wait_until"](t0 + 19.25)
+        ui["wait_until"](t0 + 18.730)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
