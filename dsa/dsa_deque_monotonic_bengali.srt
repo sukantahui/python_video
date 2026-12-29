@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:06,350
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Deque, Monotonic Stack ও Monotonic Queue.
+
+2
+00:00:06,350 --> 00:00:18,480
+Double-Ended Queue (Deque): front ও rear দুই প্রান্ত থেকেই O(1) push ও pop!
+
+3
+00:00:18,480 --> 00:00:29,976
+Circular: front = (front-1+N)%N, rear = (rear+1)%N — Stack + Queue দুটোই হয়!
+
+4
+00:00:30,433 --> 00:00:46,663
+Input-Restricted Deque (1-end insert, 2-end delete) | Output-Restricted Deque!
+
+5
+00:00:46,663 --> 00:00:52,393
+Work-Stealing Schedulers ও Undo-Redo Buffer-এ Deque ব্যবহৃত হয়।
+
+6
+00:00:52,850 --> 00:01:09,050
+Next Greater Element [4, 5, 2, 10, 8]: Brute Force O(N²) -> Stack O(N)!
+
+7
+00:01:09,050 --> 00:01:28,274
+Decreasing Stack-এ <= pop করে উত্তর: [5, 10, 10, -1, -1] (Amortized O(N))!
+
+8
+00:01:28,733 --> 00:01:44,633
+Sliding Window Max (K=3) [1, 3, -1, -3, 5, 3, 6, 7]: Deque-তে index রাখুন!
+
+9
+00:01:44,633 --> 00:02:04,493
+Out-of-window popFront + smaller popBack -> [3, 3, 5, 5, 6, 7] in O(N)!
+
+10
+00:02:04,950 --> 00:02:18,350
+Each element enters & leaves AT MOST ONCE -> Monotonic Stack/Deque = O(N)!
+
+11
+00:02:18,350 --> 00:02:29,358
+সম্পূর্ণ C code ও Circular Deque logic পেতে QR code scan বা codernaccotax.co.in দেখুন!
