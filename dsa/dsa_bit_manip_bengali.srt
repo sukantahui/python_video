@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:21,330
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Bit Manipulation — O(1) CPU Tricks।
+
+2
+00:00:21,330 --> 00:00:33,230
+Bitwise (&, |, ^, ~, <<, >>) & Two's Complement (-N = ~N+1): <<1 = *2, >>1 = /2!
+
+3
+00:00:33,230 --> 00:00:44,449
+XOR Magic (a^a=0, a^0=a): [4,1,2,1,2] => Unique = 4 | Time O(n), Space O(1)!
+
+4
+00:00:44,900 --> 00:01:01,250
+K-th Bit O(1) Formulas (mask = 1<<k): Check (n>>k)&1, Set n|mask!
+
+5
+00:01:01,250 --> 00:01:08,930
+Clear n & ~mask | Toggle n ^ mask (Bit manipulation at hardware speed)!
+
+6
+00:01:08,930 --> 00:01:18,792
+Example n=10 (1010): Set bit 0 => 11 (1011) | Clear bit 3 => 3 (0011)!
+
+7
+00:01:19,250 --> 00:01:36,480
+Kernighan Trick: n&(n-1) clears lowest set bit | Pow2: n>0 && !(n&(n-1))!
+
+8
+00:01:36,480 --> 00:01:53,300
+n=12 (1100): 12&11=8 (1000) -> 8&7=0 => Popcount=2 in 2 steps (not 32)!
+
+9
+00:01:53,300 --> 00:01:58,248
+Lowest Set Bit for Fenwick BIT: n & (-n) isolates rightmost 1 bit!
+
+10
+00:01:58,700 --> 00:02:15,770
+Bitmask Subsets: 0 to (2^n - 1) integers encode every subset uniquely!
+
+11
+00:02:15,770 --> 00:02:24,050
+{A, B, C} -> 8 Masks (0..7): Mask 5 (101) picks bits 0 & 2 => {A, C}!
+
+12
+00:02:24,050 --> 00:02:32,617
+Iterative loop 0..(1<<n)-1 => All subsets in O(n * 2^n) without recursion!
+
+13
+00:02:33,083 --> 00:02:48,083
+Summary: XOR Unique | (1<<k) Ops | Kernighan n&(n-1) | Bitmask 0..(1<<n)-1!
+
+14
+00:02:48,083 --> 00:02:57,454
+পূর্ণাঙ্গ C কোড ও Bitwise Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!
