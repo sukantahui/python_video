@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:08,080
+Coder & AccoTax-এ স্বাগতম! আজকের বিষয়: Data Validation, Cleaning ও Protection.
+
+2
+00:00:08,080 --> 00:00:31,656
+Alt + A + V + V -> Whole (1-50), Text Length (=10) ও Dynamic List (=Dept#)!
+
+3
+00:00:32,117 --> 00:00:45,847
+Dependent Dropdown: B2-তে Category (Laptop/Phone) নির্বাচন করুন!
+
+4
+00:00:45,847 --> 00:01:05,621
+C2 List = INDIRECT(B2) -> কেবল MacBook/ThinkPad! স্পেসে SUBSTITUTE বা FILTER#
+
+5
+00:01:06,083 --> 00:01:29,383
+Custom Rule (No Duplicates): =COUNTIF($A$2:$A$7, A2)=1 -> E102 দুবার লিখলে ব্লক!
+
+6
+00:01:29,383 --> 00:01:44,363
+Budget Cap: =SUM($D$2:$D$7)<=50000 -> 45,000+10,000=55,000 হওয়ায় এন্ট্রি ব্লক!
+
+7
+00:01:44,817 --> 00:02:02,137
+Error Alerts: Stop / Warning / Info; পুরনো ভুল ধরতে Circle Invalid Data!
+
+8
+00:02:02,137 --> 00:02:19,593
+Cleaning: TRIM() ও CLEAN(); Auditing: Trace Precedents, Dependents & Evaluate!
+
+9
+00:02:20,050 --> 00:02:39,230
+Protection Step 1: সব সেল ডিফল্ট Locked — আগে Input সেল Ctrl+1 দিয়ে Unlock করুন!
+
+10
+00:02:39,230 --> 00:02:56,550
+Formula Locked+Hidden রেখে Protect Sheet/Workbook ও Document Inspector দিন!
+
+11
+00:02:56,550 --> 00:03:01,762
+সম্পূর্ণ নোটস ও প্র্যাকটিস শিট পেতে QR স্ক্যান বা codernaccotax.co.in দেখুন!
