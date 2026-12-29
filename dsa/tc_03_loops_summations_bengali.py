@@ -34,25 +34,25 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_single_step_stride": [
-        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 3: Single ও Nested Loops বিশ্লেষণ!", 0.00, 11.45),
-        ("Simple loop i++, i += 5, বা i-- -> N/5 = O(N) | Fixed 0..100 (No N) => O(1)!", 11.45, 31.450),
+        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 3: Single ও Nested Loops বিশ্লেষণ!", 0.000, 11.141),
+        ("Simple loop i++, i += 5, বা i-- -> N/5 = O(N) | Fixed 0..100 (No N) => O(1)!", 11.141, 30.600),
     ],
     "seg_02_independent_nested": [
-        ("Independent Nested Loops: N x N = O(N^2) | M rows x N cols = O(M * N) (Not N^2)!", 0.00, 23.75),
-        ("3 Equal Nested Loops (i, j, k from 0..N-1) => Time Complexity = O(N^3)!", 23.75, 29.921),
+        ("Independent Nested Loops: N x N = O(N^2) | M rows x N cols = O(M * N) (Not N^2)!", 0.000, 23.108),
+        ("3 Equal Nested Loops (i, j, k from 0..N-1) => Time Complexity = O(N^3)!", 23.108, 29.112),
     ],
     "seg_03_dependent_triangle": [
-        ("Dependent Inner Loop (j = 0..i বা i..N): 1+2+3+...+N = N(N+1)/2 Steps!", 0.00, 17.03),
-        ("N = 100 -> 5,050 Steps (Half of N^2), তবুও 1/2 বাদ দিয়ে Complexity = O(N^2)!", 17.03, 29.501),
+        ("Dependent Inner Loop (j = 0..i বা i..N): 1+2+3+...+N = N(N+1)/2 Steps!", 0.000, 16.570),
+        ("N = 100 -> 5,050 Steps (Half of N^2), তবুও 1/2 বাদ দিয়ে Complexity = O(N^2)!", 16.570, 28.704),
     ],
     "seg_04_early_break_tricky": [
-        ("Hidden Linear Trap: Outer for(i=0..N) + Inner while(j<N && a[j]<b[i]) j++!", 0.00, 14.40),
-        ("pointer j কিন্তু reset হয় না — পুরো কোডে 0 থেকে N পর্যন্ত মোট N বারই বাড়ে!", 14.40, 23.12),
-        ("Total Ops = N + N = 2N => আসল Complexity O(N), কখনোই O(N^2) নয়!", 23.12, 33.078),
+        ("Hidden Linear Trap: Outer for(i=0..N) + Inner while(j<N && a[j]<b[i]) j++!", 0.000, 14.011),
+        ("pointer j কিন্তু reset হয় না — পুরো কোডে 0 থেকে N পর্যন্ত মোট N বারই বাড়ে!", 14.011, 22.495),
+        ("Total Ops = N + N = 2N => আসল Complexity O(N), কখনোই O(N^2) নয়!", 22.495, 32.184),
     ],
     "seg_05_summary_qr": [
-        ("Loop Rules: Stride->O(N), Matrix->O(MN), Triangle->O(N^2), Monotone While->O(N)!", 0.00, 15.30),
-        ("Loop Summation Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!", 15.30, 25.579),
+        ("Loop Rules: Stride->O(N), Matrix->O(MN), Triangle->O(N^2), Monotone While->O(N)!", 0.000, 14.886),
+        ("Loop Summation Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.886, 24.888),
     ],
 }
 
@@ -179,7 +179,7 @@ class TC03LoopsSummationsBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 11.45)
+        ui["wait_until"](t0 + 11.141)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#7CE0F7")
         sync_step(
             2, "#7CE0F7", "Stride", "i += 5 => N / 5 steps = O(N) | 0..100 => O(1)",
@@ -255,7 +255,7 @@ class TC03LoopsSummationsBengali(Scene):
             extra_anims=[Transform(r_box, b5)],
         )
 
-        ui["wait_until"](t0 + 15.30)
+        ui["wait_until"](t0 + 14.886)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
