@@ -34,26 +34,26 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_what_is_tc": [
-        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 1: Step-by-Step Time Complexity!", 0.00, 13.55),
-        ("Time Complexity seconds নয় — N বাড়লে basic ops কীভাবে বাড়ে! a+b = O(1).", 13.55, 33.522),
+        ("Coder & AccoTax-এ স্বাগতম! Complexity Part 1: Step-by-Step Time Complexity!", 0.000, 13.184),
+        ("Time Complexity seconds নয় — N বাড়লে basic ops কীভাবে বাড়ে! a+b = O(1).", 13.184, 32.616),
     ],
     "seg_02_line_by_line": [
-        ("Line-by-Line Count: int sum = 0 (1x) | for i < N (N+1 checks)!", 0.00, 12.90),
-        ("Body sum += a[i] & i++ (N times) | return sum (1 time)!", 12.90, 23.95),
-        ("Total Operations Count = 3N + 3 Steps -> Growth proportional to N!", 23.95, 32.535),
+        ("Line-by-Line Count: int sum = 0 (1x) | for i < N (N+1 checks)!", 0.000, 12.551),
+        ("Body sum += a[i] & i++ (N times) | return sum (1 time)!", 12.551, 23.303),
+        ("Total Operations Count = 3N + 3 Steps -> Growth proportional to N!", 23.303, 31.656),
     ],
     "seg_03_drop_constants": [
-        ("Rule 1: Drop Constants -> 3N + 3 becomes O(N) Linear Time!", 0.00, 12.03),
-        ("Rule 2: Keep Dominant Power -> 5N^2 + 100N + 500 = O(N^2) (N=10,000 => 10^8)!", 12.03, 28.860),
+        ("Rule 1: Drop Constants -> 3N + 3 becomes O(N) Linear Time!", 0.000, 11.705),
+        ("Rule 2: Keep Dominant Power -> 5N^2 + 100N + 500 = O(N^2) (N=10,000 => 10^8)!", 11.705, 28.080),
     ],
     "seg_04_multi_blocks": [
-        ("Sequential Loops: Loop(N) + Loop(N) = 2N => Add = O(N)!", 0.00, 13.78),
-        ("Nested Loops: Loop(N) inside Loop(N) = N * N => Multiply = O(N^2)!", 13.78, 21.40),
-        ("if-else Branch: Only worst branch counts => max(O(1), O(N)) = O(N)!", 21.40, 30.217),
+        ("Sequential Loops: Loop(N) + Loop(N) = 2N => Add = O(N)!", 0.000, 13.408),
+        ("Nested Loops: Loop(N) inside Loop(N) = N * N => Multiply = O(N^2)!", 13.408, 20.822),
+        ("if-else Branch: Only worst branch counts => max(O(1), O(N)) = O(N)!", 20.822, 29.400),
     ],
     "seg_05_summary_qr": [
-        ("5 Golden Rules: Count -> Add Seq -> Mult Nest -> Max Branch -> Drop Constants!", 0.00, 12.85),
-        ("Interactive Complexity Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!", 12.85, 22.373),
+        ("5 Golden Rules: Count -> Add Seq -> Mult Nest -> Max Branch -> Drop Constants!", 0.000, 12.503),
+        ("Interactive Complexity Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!", 12.503, 21.768),
     ],
 }
 
@@ -180,7 +180,7 @@ class TC01StepCalculationBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 13.55)
+        ui["wait_until"](t0 + 13.184)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "O(1)", "int c = a + b => 1 Primitive Op = O(1) Constant",
@@ -253,7 +253,7 @@ class TC01StepCalculationBengali(Scene):
             "5 Golden Rules make calculating Time Complexity effortless!",
         )
 
-        ui["wait_until"](t0 + 12.85)
+        ui["wait_until"](t0 + 12.503)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
