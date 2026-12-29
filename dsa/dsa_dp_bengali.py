@@ -34,27 +34,27 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_dp_memo_tab": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব DP — Memo, Tabulation, 1D/2D & Knapsack।", 0.00, 10.23),
-        ("Overlapping Subproblems: Fib O(2^n) -> Top-Down Memoization O(n) Cache!", 10.23, 23.43),
-        ("Bottom-Up Tabulation: Iterative loop with 2 vars => Time O(n), Space O(1)!", 23.43, 33.892),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব DP — Memo, Tabulation, 1D/2D & Knapsack।", 0.000, 9.954),
+        ("Overlapping Subproblems: Fib O(2^n) -> Top-Down Memoization O(n) Cache!", 9.954, 22.797),
+        ("Bottom-Up Tabulation: Iterative loop with 2 vars => Time O(n), Space O(1)!", 22.797, 32.976),
     ],
     "seg_02_1d_dp": [
-        ("1D DP Climbing Stairs (n=4): dp[i] = dp[i-1] + dp[i-2] => [1, 2, 3, 5] Ways!", 0.00, 14.78),
-        ("House Robber [2,7,9,3,1]: dp[i] = max(dp[i-1], nums[i] + dp[i-2])!", 14.78, 28.03),
-        ("Running Max: 2 -> 7 -> 11 -> 11 -> 12 (Max Loot = 12) | Time O(n)!", 28.03, 39.319),
+        ("1D DP Climbing Stairs (n=4): dp[i] = dp[i-1] + dp[i-2] => [1, 2, 3, 5] Ways!", 0.000, 14.381),
+        ("House Robber [2,7,9,3,1]: dp[i] = max(dp[i-1], nums[i] + dp[i-2])!", 14.381, 27.272),
+        ("Running Max: 2 -> 7 -> 11 -> 11 -> 12 (Max Loot = 12) | Time O(n)!", 27.272, 38.256),
     ],
     "seg_03_2d_lcs": [
-        ("2D LCS ('ABCDE', 'ACE'): Match => 1 + dp[i-1][j-1], else max(top, left)!", 0.00, 17.40),
-        ("Table Fill -> Final LCS Length = 3 ('ACE') | Time & Space = O(M * N)!", 17.40, 32.363),
+        ("2D LCS ('ABCDE', 'ACE'): Match => 1 + dp[i-1][j-1], else max(top, left)!", 0.000, 16.930),
+        ("Table Fill -> Final LCS Length = 3 ('ACE') | Time & Space = O(M * N)!", 16.930, 31.488),
     ],
     "seg_04_knapsack_01": [
-        ("0/1 Knapsack (W=4, wt=[1,3,4], val=[15,20,30]): Whole item or skip!", 0.00, 14.25),
-        ("Item1(15) + Item2(20) = wt 4, Max Value 35! (Beats single wt 4 val 30!)", 14.25, 25.20),
-        ("Reverse inner loop (w=W..wt[i]) solves in 1D Array => O(W) Space!", 25.20, 35.002),
+        ("0/1 Knapsack (W=4, wt=[1,3,4], val=[15,20,30]): Whole item or skip!", 0.000, 13.865),
+        ("Item1(15) + Item2(20) = wt 4, Max Value 35! (Beats single wt 4 val 30!)", 13.865, 24.519),
+        ("Reverse inner loop (w=W..wt[i]) solves in 1D Array => O(W) Space!", 24.519, 34.056),
     ],
     "seg_05_summary_qr": [
-        ("DP Formula: 1) Define State  2) Recurrence  3) Base Case & Space Opt!", 0.00, 13.68),
-        ("পূর্ণাঙ্গ কোড ও CnatCode DP Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!", 13.68, 22.126),
+        ("DP Formula: 1) Define State  2) Recurrence  3) Base Case & Space Opt!", 0.000, 13.310),
+        ("পূর্ণাঙ্গ কোড ও CnatCode DP Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!", 13.310, 21.528),
     ],
 }
 
@@ -181,7 +181,7 @@ class DSADPBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 10.23)
+        ui["wait_until"](t0 + 9.954)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Tab", "Bottom-Up 2-Var Tabulation => Time O(n), Space O(1)",
@@ -209,7 +209,7 @@ class DSADPBengali(Scene):
             extra_anims=[Transform(r_box, b2)],
         )
 
-        ui["wait_until"](t0 + 14.78)
+        ui["wait_until"](t0 + 14.381)
         b3 = make_range_box(cells, ("A", 5), ("E", 5), color="#C3E88D")
         sync_step(
             5, "#C3E88D", "Robber", "Rob [2,7,9,3,1]: max(p1, a[i]+p2) => Loot = 12",
@@ -269,7 +269,7 @@ class DSADPBengali(Scene):
             extra_anims=[Transform(r_box, b6)],
         )
 
-        ui["wait_until"](t0 + 13.68)
+        ui["wait_until"](t0 + 13.310)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
