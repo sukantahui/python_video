@@ -34,25 +34,25 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_dsu_union_find": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব DSU, Segment Tree, Fenwick BIT এবং B+ Tree।", 0.00, 16.48),
-        ("DSU: Path Compression + Union by Rank => Amortized O(alpha(N)) ≈ O(1) Constant!", 16.48, 29.329),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব DSU, Segment Tree, Fenwick BIT এবং B+ Tree।", 0.000, 16.035),
+        ("DSU: Path Compression + Union by Rank => Amortized O(alpha(N)) ≈ O(1) Constant!", 16.035, 28.536),
     ],
     "seg_02_segment_tree": [
-        ("Segment Tree (Size 4N): Left=2*idx, Right=2*idx+1 | Query & Update O(log N)!", 0.00, 12.00),
-        ("Array [1,3,5,7,9,11]: Root Sum = 36 | Update idx 1 (3->10, +7)!", 12.00, 22.62),
-        ("শুধু log N Ancestors আপডেট হয়ে নতুন Root Sum = 43 | Time O(log N)!", 22.62, 32.338),
+        ("Segment Tree (Size 4N): Left=2*idx, Right=2*idx+1 | Query & Update O(log N)!", 0.000, 11.676),
+        ("Array [1,3,5,7,9,11]: Root Sum = 36 | Update idx 1 (3->10, +7)!", 11.676, 22.009),
+        ("শুধু log N Ancestors আপডেট হয়ে নতুন Root Sum = 43 | Time O(log N)!", 22.009, 31.464),
     ],
     "seg_03_lazy_fenwick": [
-        ("Lazy Propagation: lazy[]-তে pending update জমা রেখে Range Update O(log N)!", 0.00, 14.38),
-        ("Fenwick BIT (1-indexed): i += i&(-i) Update | i -= i&(-i) Prefix Sum!", 14.38, 31.105),
+        ("Lazy Propagation: lazy[]-তে pending update জমা রেখে Range Update O(log N)!", 0.000, 13.991),
+        ("Fenwick BIT (1-indexed): i += i&(-i) Update | i -= i&(-i) Prefix Sum!", 13.991, 30.264),
     ],
     "seg_04_btree_indexing": [
-        ("B-Tree Disk Indexing: Multi-way high fanout per disk page -> Height 3 to 4!", 0.00, 17.93),
-        ("B+ Tree: Data pointers কেবল Linked Leaves-এ থাকায় SQL Range Scan বজ্রগতিতে চলে!", 17.93, 28.786),
+        ("B-Tree Disk Indexing: Multi-way high fanout per disk page -> Height 3 to 4!", 0.000, 17.445),
+        ("B+ Tree: Data pointers কেবল Linked Leaves-এ থাকায় SQL Range Scan বজ্রগতিতে চলে!", 17.445, 28.008),
     ],
     "seg_05_summary_qr": [
-        ("Summary: DSU O(alpha N) | SegTree/BIT O(log N) | Database Disk Index = B+ Tree!", 0.00, 15.00),
-        ("পূর্ণাঙ্গ C কোড ও Tree Visualizers পেতে QR Scan বা codernaccotax.co.in দেখুন!", 15.00, 23.655),
+        ("Summary: DSU O(alpha N) | SegTree/BIT O(log N) | Database Disk Index = B+ Tree!", 0.000, 14.595),
+        ("পূর্ণাঙ্গ C কোড ও Tree Visualizers পেতে QR Scan বা codernaccotax.co.in দেখুন!", 14.595, 23.016),
     ],
 }
 
@@ -179,7 +179,7 @@ class DSADsuSegtreeBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 16.48)
+        ui["wait_until"](t0 + 16.035)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "DSU", "Path Compression + Union by Rank => O(alpha(N))",
@@ -252,7 +252,7 @@ class DSADsuSegtreeBengali(Scene):
             "Pick DSU, SegTree, Fenwick BIT or B+ Tree per workload!",
         )
 
-        ui["wait_until"](t0 + 15.00)
+        ui["wait_until"](t0 + 14.595)
         notes_card = RoundedRectangle(
             width=6.32, height=2.66, corner_radius=0.12, fill_color="#111D38", fill_opacity=0.96, stroke_color="#4ECDC4", stroke_width=1.8
         ).move_to(np.array([RIGHT_X, 0.58, 0.0])).set_z_index(10)
