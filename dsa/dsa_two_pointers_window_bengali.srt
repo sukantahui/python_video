@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:09,470
+Coder & AccoTax-এ স্বাগতম! আজ শিখব Two Pointers ও Sliding Window.
+
+2
+00:00:09,470 --> 00:00:29,088
+Pair Sum (9) & Container Most Water (49): ছোট pointer সরিয়ে O(N²)->O(N)!
+
+3
+00:00:29,550 --> 00:00:41,080
+Dutch National Flag (0, 1, 2 Sort): 3 Pointers (low, mid, high) — Single Pass O(N)!
+
+4
+00:00:41,080 --> 00:00:56,142
+0 -> swap(low++, mid++), 1 -> mid++, 2 -> swap(mid, high--) in O(1) Space!
+
+5
+00:00:56,600 --> 00:01:18,872
+Fixed Sliding Window (K=3): window += a[right] - a[left] -> O(N*K) -> O(N)!
+
+6
+00:01:19,333 --> 00:01:38,333
+Variable Window 'abcabcbb': Expand Right, Shrink Left on dup -> max len = 3 ('abc')!
+
+7
+00:01:38,333 --> 00:01:48,445
+Difference Array দিয়ে যেকোনো Range Update করা যায় মাত্র O(1)-এ!
+
+8
+00:01:48,900 --> 00:02:03,800
+Sorted / Water -> Opposite Ptr | 3-Way -> DNF | Subarray -> Sliding Window O(N)!
+
+9
+00:02:03,800 --> 00:02:11,916
+সম্পূর্ণ C code পেতে QR code scan বা codernaccotax.co.in visit করুন!
