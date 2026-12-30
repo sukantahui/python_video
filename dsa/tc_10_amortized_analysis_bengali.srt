@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:13,622
+Coder & AccoTax-এ স্বাগতম! Complexity Part 10: Amortized Analysis!
+
+2
+00:00:13,622 --> 00:00:28,560
+C++ vector / Python list-এ মাঝে মাঝে O(N) resize হলেও গড় খরচ O(1)!
+
+3
+00:00:29,017 --> 00:00:48,963
+Dynamic Array 2x Growth: N cheap inserts + (1+2+4+..+N/2) ≈ N copy cost!
+
+4
+00:00:48,963 --> 00:01:04,561
+Total Work ≈ 2N for N pushes => Amortized Cost = 2N / N = O(1)!
+
+5
+00:01:05,017 --> 00:01:24,476
+Multi-Pop Stack: প্রতিটি item জীবনে সর্বোচ্চ 1 বার push এবং 1 বারই pop হয়!
+
+6
+00:01:24,476 --> 00:01:39,265
+N-টি operations-এ মোট কাজ max 2N => Amortized O(1) per operation!
+
+7
+00:01:39,717 --> 00:01:55,771
+Monotonic Deque: inner while-এ প্রতি element একবারই ঢোকে ও বের হয়!
+
+8
+00:01:55,771 --> 00:02:08,085
+Nested মনে হলেও পুরো প্রোগ্রামে total pointer moves <= 2N => O(N)!
+
+9
+00:02:08,550 --> 00:02:23,145
+3 Methods: Aggregate (Total/N) | Banker's (Credits) | Potential (Energy)!
+
+10
+00:02:23,145 --> 00:02:32,790
+Amortized Visuals ও Practice পেতে QR Scan বা codernaccotax.co.in দেখুন!
