@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:11,676
+Coder & AccoTax-এ স্বাগতম! Complexity Part 8: sqrt(N), Harmonic & Sieve!
+
+2
+00:00:11,676 --> 00:00:23,952
+log না লিখেও Loop Bound (i*i <= N) ও Step Jumping (j += i) থেকে sqrt ও log আসে!
+
+3
+00:00:24,417 --> 00:00:44,363
+Primality Test: যদি N = a*b হয়, অন্তত একটি factor <= sqrt(N) অবশ্যই থাকে!
+
+4
+00:00:44,363 --> 00:01:06,969
+while(i*i <= N) => O(sqrt(N))! N=10^9 হলে মাত্র ~31,600 iterations!
+
+5
+00:01:07,433 --> 00:01:25,919
+Harmonic Trick: for(i=1..N) inner j += i => N/1 + N/2 + N/3 + ... + N/N!
+
+6
+00:01:25,919 --> 00:01:41,009
+ভুলে N^2 ভাববেন না! Sum = N * (1 + 1/2 + ... + 1/N) ≈ O(N log N)!
+
+7
+00:01:41,467 --> 00:01:57,521
+Prime Sieve of Eratosthenes: শুধু prime p-এর multiples mark করা হয়!
+
+8
+00:01:57,521 --> 00:02:12,331
+N/2 + N/3 + N/5 + N/7 + ... = N * Sum(1/p) => O(N log log N) Almost Linear!
+
+9
+00:02:12,783 --> 00:02:29,129
+3 Laws: i*i <= N => O(sqrt N) | j += i => O(N log N) | Sieve => N loglog N!
+
+10
+00:02:29,129 --> 00:02:40,887
+Code Templates ও Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!
