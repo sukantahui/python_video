@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_overflow_bounds": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Advanced Binary Search.", 0.00, 10.12),
-        ("Overflow-Safe mid = low + (high-low)/2 | Lower (>=) & Upper (>) Bound O(log N)!", 10.12, 32.016),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Advanced Binary Search.", 0.000, 10.082),
+        ("Overflow-Safe mid = low + (high-low)/2 | Lower (>=) & Upper (>) Bound O(log N)!", 10.082, 31.896),
     ],
     "seg_02_rotated_array": [
         ("Rotated [4, 5, 6, 7, 0, 1, 2], Target=0: mid=3 (val 7) -> Left [4..7] sorted!", 0.00, 13.38),
@@ -177,7 +177,7 @@ class DSABinarySearchAdvBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 10.12)
+        ui["wait_until"](t0 + 10.082)
         b_bnd = make_range_box(cells, ("A", 2), ("E", 3), color="#7CE0F7")
         sync_step(
             2, "#7CE0F7", "Bound", "Count(x) = upperBound(x) - lowerBound(x)",

@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_height_balance": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Binary Tree Properties, BST ও LCA.", 0.00, 8.93),
-        ("Height = 1 + max(left child, right child) | Balanced Check |lh - rh| <= 1 O(N)!", 8.93, 36.672),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Binary Tree Properties, BST ও LCA.", 0.000, 8.685),
+        ("Height = 1 + max(left child, right child) | Balanced Check |lh - rh| <= 1 O(N)!", 8.685, 35.664),
     ],
     "seg_02_diameter_bst": [
         ("Diameter = যেকোনো 2 nodes-এর longest path (leftHeight + rightHeight) O(N)!", 0.00, 16.00),
@@ -178,7 +178,7 @@ class DSATreesBSTCoreBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 22.15)
+        ui["wait_until"](t0 + 21.541)
         b_hb = make_range_box(cells, ("A", 2), ("E", 3), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Bal", "if (abs(lh - rh) > 1) return -1;  // Fast O(N)",

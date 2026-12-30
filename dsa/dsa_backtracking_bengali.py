@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_recursion_base": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Recursion ও Backtracking — Call Stack থেকে N-Queens।", 0.000, 8.319),
-        ("Recursion: Base Case (n <= 1) না থাকলে Stack Overflow! fact(4)->fact(3)->fact(2)->fact(1).", 8.319, 21.872),
-        ("Unwind: 2 x 1 = 2 -> 3 x 2 = 6 -> 4 x 6 = 24 | Auxiliary Space = O(n)!", 21.872, 32.976),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Recursion ও Backtracking — Call Stack থেকে N-Queens।", 0.000, 8.295),
+        ("Recursion: Base Case (n <= 1) না থাকলে Stack Overflow! fact(4)->fact(3)->fact(2)->fact(1).", 8.295, 21.808),
+        ("Unwind: 2 x 1 = 2 -> 3 x 2 = 6 -> 4 x 6 = 24 | Auxiliary Space = O(n)!", 21.808, 32.880),
     ],
     "seg_02_backtrack_subsets": [
         ("Backtracking 3-Step Rule: Choose -> Explore -> Unchoose | [1,2,3]-এর 2^3 = 8 Subsets!", 0.000, 11.948),
@@ -182,7 +182,7 @@ class DSABacktrackingBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 8.319)
+        ui["wait_until"](t0 + 8.295)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#FFD166")
         sync_step(
             1, "#FFD166", "Base", "fact(4)->fact(3)->fact(2)->fact(1) == 1",
@@ -194,7 +194,7 @@ class DSABacktrackingBengali(Scene):
             extra_anims=[Create(r_box)],
         )
 
-        ui["wait_until"](t0 + 21.872)
+        ui["wait_until"](t0 + 21.808)
         b2 = make_range_box(cells, ("A", 3), ("E", 3), color="#4ECDC4")
         sync_step(
             2, "#4ECDC4", "Unwind", "2*1=2 -> 3*2=6 -> 4*6=24 (Final Result = 24)",

@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_c_strings_trie": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Strings, Trie, KMP LPS ও Rabin-Karp।", 0.000, 14.225),
-        ("Trie Node: 26 child pointers (a..z) + isEnd! 'CAT' ও 'CAR' share করে C->A!", 14.225, 23.400),
-        ("Prefix & Word Search চলে word length O(L) সময়ে — Dictionary N যতই বড় হোক!", 23.400, 32.184),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Strings, Trie, KMP LPS ও Rabin-Karp।", 0.000, 13.642),
+        ("Trie Node: 26 child pointers (a..z) + isEnd! 'CAT' ও 'CAR' share করে C->A!", 13.642, 22.440),
+        ("Prefix & Word Search চলে word length O(L) সময়ে — Dictionary N যতই বড় হোক!", 22.440, 30.864),
     ],
     "seg_02_naive_vs_kmp": [
         ("Naive Match: Mismatch হলেই text pointer backtrack => Worst Time O(N * M)!", 0.000, 17.027),
@@ -180,7 +180,7 @@ class DSAStringsTrieBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 14.225)
+        ui["wait_until"](t0 + 13.642)
         r_box = make_range_box(cells, ("A", 3), ("E", 3), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Trie", "C->A shared by 'CAT' & 'CAR' -> O(L) Search!",

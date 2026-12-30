@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_greedy_choice": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Greedy Algorithms — Activity, Knapsack ও Huffman।", 0.000, 8.056),
-        ("Greedy Strategy: প্রতিটি step-এ Best Local Choice নেওয়া হয় (No Backtracking)!", 8.056, 17.562),
-        ("2 Properties: Greedy Choice + Optimal Substructure | Sort/Min-Heap = O(n log n)!", 17.562, 26.592),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Greedy Algorithms — Activity, Knapsack ও Huffman।", 0.000, 8.340),
+        ("Greedy Strategy: প্রতিটি step-এ Best Local Choice নেওয়া হয় (No Backtracking)!", 8.340, 18.180),
+        ("2 Properties: Greedy Choice + Optimal Substructure | Sort/Min-Heap = O(n log n)!", 18.180, 27.528),
     ],
     "seg_02_activity_selection": [
         ("Activity Selection (Finish-sorted): A1[1,3], A2[2,5], A3[4,7], A4[6,9]।", 0.000, 11.968),
@@ -182,7 +182,7 @@ class DSAGreedyBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 8.056)
+        ui["wait_until"](t0 + 8.340)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#FFD166")
         sync_step(
             13, "#FFD166", "Rule", "Local Best -> No Backtrack => O(n log n)",

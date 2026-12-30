@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_dsu_union_find": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব DSU, Segment Tree, Fenwick BIT এবং B+ Tree।", 0.000, 16.035),
-        ("DSU: Path Compression + Union by Rank => Amortized O(alpha(N)) ≈ O(1) Constant!", 16.035, 28.536),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো DSU, Segment Tree, Fenwick BIT এবং B+ Tree।", 0.000, 16.305),
+        ("DSU: Path Compression + Union by Rank => Amortized O(alpha(N)) ≈ O(1) Constant!", 16.305, 29.016),
     ],
     "seg_02_segment_tree": [
         ("Segment Tree (Size 4N): Left=2*idx, Right=2*idx+1 | Query & Update O(log N)!", 0.000, 11.676),
@@ -179,7 +179,7 @@ class DSADsuSegtreeBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 16.035)
+        ui["wait_until"](t0 + 16.305)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "DSU", "Path Compression + Union by Rank => O(alpha(N))",

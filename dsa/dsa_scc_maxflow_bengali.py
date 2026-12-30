@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_scc_kosaraju": [
-        ("Coder & AccoTax-এ স্বাগতম! Final Chapter: SCC (Kosaraju/Tarjan) ও Max Flow!", 0.000, 24.032),
-        ("Kosaraju 2-DFS: Finish Stack on G -> DFS on G^T => {0,1,2}, {3}, {4} (3 SCCs)!", 24.032, 40.368),
+        ("Coder & AccoTax-এ স্বাগতম! Final Chapter: SCC (Kosaraju/Tarjan) ও Max Flow!", 0.000, 23.303),
+        ("Kosaraju 2-DFS: Finish Stack on G -> DFS on G^T => {0,1,2}, {3}, {4} (3 SCCs)!", 23.303, 39.144),
     ],
     "seg_02_tarjan_scc": [
         ("Tarjan's Single-DFS SCC: Track disc[u] & low[u] (no transpose graph needed)!", 0.000, 15.198),
@@ -178,7 +178,7 @@ class DSASccMaxflowBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 24.032)
+        ui["wait_until"](t0 + 23.303)
         r_box = make_range_box(cells, ("A", 2), ("E", 2), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Kosa", "SCCs Found: {0, 1, 2}, {3}, {4} => 3 SCCs!",

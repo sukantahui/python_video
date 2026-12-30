@@ -34,7 +34,7 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_opposite_pointers": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Two Pointers ও Sliding Window.", 0.00, 9.47),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Two Pointers ও Sliding Window.", 0.00, 9.47),
         ("Pair Sum (9) & Container Most Water (49): ছোট pointer সরিয়ে O(N²)->O(N)!", 9.47, 29.088),
     ],
     "seg_02_dutch_flag": [

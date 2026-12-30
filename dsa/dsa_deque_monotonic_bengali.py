@@ -34,7 +34,7 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_deque_intro": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Deque, Monotonic Stack ও Monotonic Queue.", 0.00, 6.35),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Deque, Monotonic Stack ও Monotonic Queue.", 0.00, 6.35),
         ("Double-Ended Queue (Deque): front ও rear দুই প্রান্ত থেকেই O(1) push ও pop!", 6.35, 18.48),
         ("Circular: front = (front-1+N)%N, rear = (rear+1)%N — Stack + Queue দুটোই হয়!", 18.48, 29.976),
     ],

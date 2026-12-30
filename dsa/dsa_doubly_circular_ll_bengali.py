@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_doubly_intro": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Doubly, Circular Linked List ও Slow-Fast Pointer.", 0.00, 7.30),
-        ("Doubly Linked List-এ থাকে 2 pointers: prev ও next — দুই দিকেই traverse + O(1) delete!", 7.30, 27.096),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Doubly, Circular Linked List ও Slow-Fast Pointer.", 0.000, 7.300),
+        ("Doubly Linked List-এ থাকে 2 pointers: prev ও next — দুই দিকেই traverse + O(1) delete!", 7.300, 27.096),
     ],
     "seg_02_doubly_delete": [
         ("O(1) Delete node X: X->prev->next = X->next; X->next->prev = X->prev; free(X)!", 0.00, 15.62),
@@ -178,7 +178,7 @@ class DSADoublyCircularLLBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 7.30)
+        ui["wait_until"](t0 + 7.300)
         b_dll = make_range_box(cells, ("A", 3), ("E", 3), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "DNode", "2 Pointers: prev <-> next (2-Way Traversal)",

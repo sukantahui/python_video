@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_intro_collision": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Hash Tables এবং Collision Resolution.", 0.00, 5.65),
-        ("Hash Table: O(1) average insert/search/delete | h(k) = k mod 7.", 5.65, 19.95),
-        ("22->slot 1, 10->slot 3, 4->slot 4 | কিন্তু 15-ও mod 7-এ slot 1 দেয় -> Collision!", 19.95, 32.448),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Hash Tables এবং Collision Resolution.", 0.000, 5.696),
+        ("Hash Table: O(1) average insert/search/delete | h(k) = k mod 7.", 5.696, 20.112),
+        ("22->slot 1, 10->slot 3, 4->slot 4 | কিন্তু 15-ও mod 7-এ slot 1 দেয় -> Collision!", 20.112, 32.712),
     ],
     "seg_02_chaining": [
         ("Separate Chaining: প্রতিটি bucket-এ থাকে একটি Linked List (15 -> 22 at slot 1)!", 0.00, 11.43),
@@ -179,7 +179,7 @@ class DSAHashTablesBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 19.95)
+        ui["wait_until"](t0 + 20.112)
         b_col = make_range_box(cells, ("A", 3), ("E", 3), color="#FF6B6B")
         sync_step(
             2, "#FF6B6B", "Slot1", "22%7=1, 10%7=3, 4%7=4 | 15%7=1 -> COLLISION!",

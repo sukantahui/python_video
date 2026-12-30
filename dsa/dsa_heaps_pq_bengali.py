@@ -34,7 +34,7 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_heap_array": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Binary Heap, Priority Queue ও Heap Sort.", 0.00, 7.05),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Binary Heap, Priority Queue ও Heap Sort.", 0.00, 7.05),
         ("Complete Binary Tree সরাসরি 1D array-তে রাখুন — কোন pointer ছাড়াই!", 7.05, 15.38),
         ("Left child = 2*i+1, Right child = 2*i+2, Parent = (i-1)/2 (idx 1 -> 3, 4)!", 15.38, 34.584),
     ],

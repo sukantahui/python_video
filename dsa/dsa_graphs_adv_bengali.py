@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_topo_sort": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Advanced Graphs — Topo Sort, MST ও Shortest Paths।", 0.000, 10.975),
-        ("Kahn's Topological Sort (DAG Only): Indegree=[0,1,1,2] -> Queue [0] -> Relax 1, 2!", 10.975, 25.035),
-        ("Topological Order: 0 -> 1 -> 2 -> 3 | Time Complexity = O(V + E)!", 25.035, 38.472),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Advanced Graphs — Topo Sort, MST ও Shortest Paths।", 0.000, 12.146),
+        ("Kahn's Topological Sort (DAG Only): Indegree=[0,1,1,2] -> Queue [0] -> Relax 1, 2!", 12.146, 27.706),
+        ("Topological Order: 0 -> 1 -> 2 -> 3 | Time Complexity = O(V + E)!", 27.706, 42.576),
     ],
     "seg_02_kruskal_prim": [
         ("Minimum Spanning Tree (MST): V vertices-কে V-1 edges দিয়ে Min Cost-এ connect করা!", 0.000, 10.022),
@@ -181,7 +181,7 @@ class DSAGraphsAdvBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 10.975)
+        ui["wait_until"](t0 + 12.146)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#FFD166")
         sync_step(
             2, "#FFD166", "Topo", "0->1, 0->2, 1->3, 2->3 => Order [0, 1, 2, 3]",

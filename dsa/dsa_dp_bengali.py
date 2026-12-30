@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_dp_memo_tab": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব DP — Memo, Tabulation, 1D/2D & Knapsack।", 0.000, 9.954),
-        ("Overlapping Subproblems: Fib O(2^n) -> Top-Down Memoization O(n) Cache!", 9.954, 22.797),
-        ("Bottom-Up Tabulation: Iterative loop with 2 vars => Time O(n), Space O(1)!", 22.797, 32.976),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো DP — Memo, Tabulation, 1D/2D & Knapsack।", 0.000, 10.208),
+        ("Overlapping Subproblems: Fib O(2^n) -> Top-Down Memoization O(n) Cache!", 10.208, 23.378),
+        ("Bottom-Up Tabulation: Iterative loop with 2 vars => Time O(n), Space O(1)!", 23.378, 33.816),
     ],
     "seg_02_1d_dp": [
         ("1D DP Climbing Stairs (n=4): dp[i] = dp[i-1] + dp[i-2] => [1, 2, 3, 5] Ways!", 0.000, 14.381),
@@ -181,7 +181,7 @@ class DSADPBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 9.954)
+        ui["wait_until"](t0 + 10.208)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Tab", "Bottom-Up 2-Var Tabulation => Time O(n), Space O(1)",

@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_bubble_selection": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Bubble, Selection ও Linear Sorts.", 0.00, 10.08),
-        ("Bubble Sort: swapped flag দিলে sorted array Best O(N), Stable!", 10.08, 24.864),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Bubble, Selection ও Linear Sorts.", 0.000, 10.061),
+        ("Bubble Sort: swapped flag দিলে sorted array Best O(N), Stable!", 10.061, 24.816),
     ],
     "seg_02_selection_lowerbound": [
         ("Selection Sort: মাত্র N-1 swaps (EEPROM-এ সেরা!), Unstable O(N²)!", 0.00, 12.88),
@@ -178,7 +178,7 @@ class DSAElemLinearSortsBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 10.08)
+        ui["wait_until"](t0 + 10.061)
         b_s = make_range_box(cells, ("A", 2), ("E", 2), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "Bubbl", "if (!swapped) break;  // Best Case O(N)!",

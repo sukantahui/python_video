@@ -34,9 +34,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_bitwise_twos": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Bit Manipulation — O(1) CPU Tricks।", 0.000, 20.754),
-        ("Bitwise (&, |, ^, ~, <<, >>) & Two's Complement (-N = ~N+1): <<1 = *2, >>1 = /2!", 20.754, 32.332),
-        ("XOR Magic (a^a=0, a^0=a): [4,1,2,1,2] => Unique = 4 | Time O(n), Space O(1)!", 32.332, 43.248),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Bit Manipulation — O(1) CPU Tricks।", 0.000, 20.178),
+        ("Bitwise (&, |, ^, ~, <<, >>) & Two's Complement (-N = ~N+1): <<1 = *2, >>1 = /2!", 20.178, 31.435),
+        ("XOR Magic (a^a=0, a^0=a): [4,1,2,1,2] => Unique = 4 | Time O(n), Space O(1)!", 31.435, 42.048),
     ],
     "seg_02_bit_checks": [
         ("K-th Bit O(1) Formulas (mask = 1<<k): Check (n>>k)&1, Set n|mask!", 0.000, 15.908),
@@ -182,7 +182,7 @@ class DSABitManipBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 20.754)
+        ui["wait_until"](t0 + 20.178)
         r_box = make_range_box(cells, ("A", 2), ("E", 3), color="#FFD166")
         sync_step(
             2, "#FFD166", "XOR", "[4, 1, 2, 1, 2] => Pairs cancel -> Unique = 4!",
