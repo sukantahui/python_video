@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:06,350
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Deque, Monotonic Stack ও Monotonic Queue.
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Deque, Monotonic Stack ও Monotonic Queue.
 
 2
 00:00:06,350 --> 00:00:18,480
