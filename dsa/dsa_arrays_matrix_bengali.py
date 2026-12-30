@@ -34,8 +34,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_memory_address": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Array Memory, Dynamic Array ও Matrix.", 0.00, 7.62),
-        ("Base 1000 + 3*4 = 1012 -> O(1) Random Access! malloc=Garbage, calloc=Zero.", 7.62, 30.240),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Array Memory, Dynamic Array ও Matrix.", 0.000, 7.735),
+        ("Base 1000 + 3*4 = 1012 -> O(1) Random Access! malloc=Garbage, calloc=Zero.", 7.735, 30.696),
     ],
     "seg_02_dynamic_realloc": [
         ("Dynamic Array-তে capacity 2->4->8 double হয় -> Amortized O(1)!", 0.00, 12.62),
@@ -178,7 +178,7 @@ class DSAArraysMatrixBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 10.08)
+        ui["wait_until"](t0 + 10.232)
         b_mem = make_range_box(cells, ("A", 2), ("E", 3), color="#C3E88D")
         sync_step(
             1, "#C3E88D", "Idx3", "1000 + 3 * 4 bytes = 1012  (Direct O(1)!)",
