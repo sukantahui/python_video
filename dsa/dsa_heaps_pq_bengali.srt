@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:07,050
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Binary Heap, Priority Queue ও Heap Sort.
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Binary Heap, Priority Queue ও Heap Sort.
 
 2
 00:00:07,050 --> 00:00:15,380
