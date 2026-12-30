@@ -36,9 +36,9 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_recipe_notations": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখব Time ও Space Complexity বের করার সহজ নিয়ম।", 0.00, 6.45),
-        ("3-Step Recipe: Dominant Ops গুনুন, Constants ও Lower Terms বাদ -> 3n²+5n+2 = O(n²)!", 6.45, 23.73),
-        ("Worst Case = Big-O (O), Best Case = Omega (Ω), Tight Bound = Theta (Θ)!", 23.73, 30.816),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Time ও Space Complexity বের করার সহজ নিয়ম।", 0.000, 6.405),
+        ("3-Step Recipe: Dominant Ops গুনুন, Constants ও Lower Terms বাদ -> 3n²+5n+2 = O(n²)!", 6.405, 23.564),
+        ("Worst Case = Big-O (O), Best Case = Omega (Ω), Tight Bound = Theta (Θ)!", 23.564, 30.600),
     ],
     "seg_02_loop_patterns": [
         ("Loop ট্রিক (n = 16): Single Loop 0..n-1 ঘোরে 16 বার -> O(n)!", 0.00, 13.55),
@@ -184,7 +184,7 @@ class DSATimeComplexityBengali(Scene):
             run_time=0.9,
         )
 
-        ui["wait_until"](t0 + 13.55)
+        ui["wait_until"](t0 + 13.455)
         poly_box = make_range_box(cells, ("A", 2), ("E", 2), color="#C3E88D")
         sync_step(
             2, "#C3E88D", "Step3", "3n^2 + 5n + 2 -> Drop 3 & 5n+2 -> O(n^2)",

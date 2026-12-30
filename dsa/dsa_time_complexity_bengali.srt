@@ -1,55 +1,55 @@
 1
-00:00:00,000 --> 00:00:06,450
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Time ও Space Complexity বের করার সহজ নিয়ম।
+00:00:00,000 --> 00:00:06,405
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Time ও Space Complexity বের করার সহজ নিয়ম।
 
 2
-00:00:06,450 --> 00:00:23,730
+00:00:06,405 --> 00:00:23,564
 3-Step Recipe: Dominant Ops গুনুন, Constants ও Lower Terms বাদ -> 3n²+5n+2 = O(n²)!
 
 3
-00:00:23,730 --> 00:00:30,816
+00:00:23,564 --> 00:00:30,600
 Worst Case = Big-O (O), Best Case = Omega (Ω), Tight Bound = Theta (Θ)!
 
 4
-00:00:31,267 --> 00:00:44,817
+00:00:31,050 --> 00:00:44,600
 Loop ট্রিক (n = 16): Single Loop 0..n-1 ঘোরে 16 বার -> O(n)!
 
 5
-00:00:44,817 --> 00:00:54,517
+00:00:44,600 --> 00:00:54,300
 Halving Loop (i /= 2): 16->8->4->2->1 মাত্র 4 steps -> O(log n)!
 
 6
-00:00:54,517 --> 00:01:09,403
+00:00:54,300 --> 00:01:09,186
 Triangle Nested Loop (j = i..n) = n(n+1)/2 = 136 steps -> তবুও O(n²)!
 
 7
-00:01:09,867 --> 00:01:24,467
+00:01:09,650 --> 00:01:24,250
 Sequential Loops (M ও N আলাদা input) -> O(M) + O(N) = O(M + N)!
 
 8
-00:01:24,467 --> 00:01:39,123
+00:01:24,250 --> 00:01:38,906
 if-else Branch: কেবল Worst Case নেওয়া হয় -> max(O(1), O(n)) = O(n)!
 
 9
-00:01:39,583 --> 00:01:52,263
+00:01:39,367 --> 00:01:52,047
 Factorial: Call Stack-এ n-টি frame -> Time = O(n), Auxiliary Space = O(n)!
 
 10
-00:01:52,263 --> 00:02:04,783
+00:01:52,047 --> 00:02:04,567
 Binary Search = O(log n) | Merge Sort (log n levels x n work) = O(n log n)!
 
 11
-00:02:04,783 --> 00:02:13,639
+00:02:04,567 --> 00:02:13,423
 Naive Fibonacci-তে প্রতি node-এর 2 children -> Exponential O(2^n)!
 
 12
-00:02:14,100 --> 00:02:35,380
+00:02:13,883 --> 00:02:35,163
 n=1000 Scale: O(1)=1 | O(log n)≈10 | O(n)=1000 | O(n log n)≈10000 | O(n²)=1M!
 
 13
-00:02:35,380 --> 00:02:41,350
+00:02:35,163 --> 00:02:41,133
 Auxiliary Space = Input ছাড়া Extra Memory বা Recursive Call Stack!
 
 14
-00:02:41,350 --> 00:02:50,844
+00:02:41,133 --> 00:02:50,627
 বিস্তারিত গাইড ও Interactive Solver পেতে QR Scan বা codernaccotax.co.in দেখুন!
