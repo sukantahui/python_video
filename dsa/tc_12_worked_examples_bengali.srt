@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,162
+Coder & AccoTax-এ স্বাগতম! Complexity Part 12 Grand Finale: 10 Tricky Snippets!
+
+2
+00:00:12,162 --> 00:00:23,376
+Exam, Viva & Interview-এর tricky loop bounds, steps ও recursion আজ live solve!
+
+3
+00:00:23,833 --> 00:00:45,238
+#1: i+=2 => O(N) | #2: j*=2 => O(log N) | #3: N * log N => O(N log N)!
+
+4
+00:00:45,238 --> 00:00:56,689
+#4: Sequential Loops N + N^2 + N log N => Dominant O(N^2)!
+
+5
+00:00:57,150 --> 00:01:23,420
+#5: j=0..i => N(N-1)/2 = O(N^2) | #6: Non-reset while j++ => Amortized O(N)!
+
+6
+00:01:23,420 --> 00:01:31,878
+#7: i*i < N => O(sqrt(N)) Square-Root Bound!
+
+7
+00:01:32,333 --> 00:01:53,738
+#8: j+=i => Harmonic O(N log N) | #9: 2*T(n-1) => Exponential O(2^N)!
+
+8
+00:01:53,738 --> 00:02:10,277
+#10: N-loop + n/=2 => N + N/2 + N/4 + ... = 2N => Linear O(N)!
+
+9
+00:02:10,733 --> 00:02:24,841
+অভিনন্দন! 12-Part Time & Space Complexity Series সম্পূর্ণ হয়েছে!
+
+10
+00:02:24,841 --> 00:02:35,573
+Solved Snippets, Quiz ও Full Notes-এর জন্য QR Scan বা codernaccotax.co.in দেখুন!
