@@ -1,39 +1,63 @@
 1
-00:00:00,000 --> 00:00:09,000
-Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 3: BFS Traversal!
+00:00:00,000 --> 00:00:11,200
+Coder & AccoTax-এ স্বাগতম! আজ ধাপে ধাপে শিখবো Graph Mastery Part 3: BFS Traversal!
 
 2
-00:00:09,000 --> 00:00:18,456
-FIFO Queue ব্যবহার করে BFS পুকুরের ঢেউয়ের মতো Graph-কে level-by-level ঘুরে!
+00:00:11,200 --> 00:00:31,584
+পুকুরের ঢেউয়ের মতো Source থেকে 1-hop, 2-hop, 3-hop Level-by-Level খোঁজে FIFO Queue দিয়ে!
 
 3
-00:00:18,917 --> 00:00:26,517
-CRITICAL RULE: Queue-তে Enqueue করার সাথে সাথেই visited[v] = 1 mark করতে হবে!
+00:00:32,050 --> 00:00:43,850
+Step 1 (Init): visited[]=0, dist[]=INF, parent[]=-1 | সব vertex unvisited!
 
 4
-00:00:26,517 --> 00:00:33,077
-Source A pop -> B ও C marked & queued at Distance = 1 hop!
+00:00:43,850 --> 00:00:56,746
+Source A: visited[A]=1, dist[A]=0 করে Queue-তে Push করলাম -> Queue: [ A ]!
 
 5
-00:00:33,533 --> 00:00:41,733
-B pop -> D ও E Enqueue & marked | এরপর C pop হয়ে E দেখলে already visited পায়!
+00:00:57,200 --> 00:01:13,700
+Step 2: Front থেকে A Pop -> Order: [ A ]! এবার A-এর neighbors B ও C দেখি।
 
 6
-00:00:41,733 --> 00:00:48,725
-আগেই Enqueue-তে mark করায় E দুবার Queue-তে ঢুকে duplicate explosion ঘটায় না!
+00:01:13,700 --> 00:01:32,624
+B: vis=1, dist=0+1=1, par=A, Enqueue | C: vis=1, dist=1, par=A, Enqueue -> Queue: [ B, C ]!
 
 7
-00:00:49,183 --> 00:00:57,983
-D/E থেকে F আবিষ্কৃত হলো Distance = 3 hops! Unweighted Graph-এ প্রথম পথই Shortest!
+00:01:33,083 --> 00:01:48,283
+Step 3: B Pop -> Order: [ A, B ] | B-এর neighbor A already visited -> Skip!
 
 8
-00:00:57,983 --> 00:01:05,287
-Adj List Time Complexity = O(V + E), Queue Space = O(V)!
+00:01:48,283 --> 00:02:08,507
+D: vis=1, dist=1+1=2, par=B | E: vis=1, dist=2, par=B -> Queue: [ C, D, E ]!
 
 9
-00:01:05,750 --> 00:01:13,550
-Queue + Enqueue-Visited Rule + Unweighted Shortest Path = BFS Mastery!
+00:02:08,967 --> 00:02:30,967
+Step 4: C Pop -> Order: [ A, B, C ]! C দেখে A (visited) এবং E (already vis=1 -> Skip!).
 
 10
-00:01:13,550 --> 00:01:20,918
-পূর্ণাঙ্গ C Code ও BFS Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!
+00:02:30,967 --> 00:02:47,439
+কেন Enqueue-তে mark? নাহলে Pop-এর আগে C আবার E-কে ঢুকিয়ে Duplicate Explosion ঘটাতো!
+
+11
+00:02:47,900 --> 00:03:03,700
+Step 5: D Pop -> Order: [A,B,C,D] | Neighbor F: vis=1, dist=3, par=D, Queue: [E, F].
+
+12
+00:03:03,700 --> 00:03:24,788
+Step 6 & 7: E Pop (সব neighbor visited), তারপর F Pop -> Queue: [ ], Order: A B C D E F!
+
+13
+00:03:25,250 --> 00:03:41,450
+Level-order Queue হওয়ায় Unweighted Graph-এ প্রথম পৌঁছানোই Shortest Hop Path!
+
+14
+00:03:41,450 --> 00:03:55,346
+Parent Backtrack (F <- D <- B <- A): Shortest Path A -> B -> D -> F = ঠিক 3 Hops!
+
+15
+00:03:55,800 --> 00:04:17,600
+Complexity: প্রতি Vertex একবার Queue-তে (V), প্রতি Edge <= 2 বার (2E) => Time O(V+E), Space O(V)!
+
+16
+00:04:17,600 --> 00:04:28,560
+সম্পূর্ণ C Code ও Interactive BFS Lab পেতে QR Scan বা codernaccotax.co.in দেখুন!

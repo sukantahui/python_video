@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:09,500
+Welcome to Coder & AccoTax! Today: Graph Mastery Part 2 — Graph Memory Layout in C!
+
+2
+00:00:09,500 --> 00:00:19,128
+Three ways to store a graph: Adjacency Matrix, Adjacency List & Edge List.
+
+3
+00:00:19,583 --> 00:00:30,183
+Adjacency Matrix: V x V 2D Array! Edge check is O(1) constant time.
+
+4
+00:00:30,183 --> 00:00:42,695
+Consumes O(V^2) space — for V=10,000, nearly 400 MB is wasted on zeros!
+
+5
+00:00:43,150 --> 00:00:52,750
+Adjacency List: each vertex holds a linked list of only its actual neighbors!
+
+6
+00:00:52,750 --> 00:01:03,958
+Takes O(V + E) space — the fastest choice for BFS, DFS & Dijkstra!
+
+7
+00:01:04,417 --> 00:01:15,617
+Edge List: a compact flat array of struct Edge {u, v, w} using O(E) space!
+
+8
+00:01:15,617 --> 00:01:26,329
+Ideal when sorting or scanning all edges in Kruskal or Bellman-Ford.
+
+9
+00:01:26,783 --> 00:01:38,583
+Dense -> Matrix | BFS/DFS/Dijkstra -> Adj List | Kruskal/Bellman -> Edge List!
+
+10
+00:01:38,583 --> 00:01:49,727
+Scan QR or visit codernaccotax.co.in for complete C Code & the Visual Lab!

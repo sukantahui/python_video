@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:09,800
+Welcome to Coder & AccoTax! Today: Graph Mastery Part 1 — Foundations & Types.
+
+2
+00:00:09,800 --> 00:00:23,256
+Graph G = (V, E): V is the set of Vertices (Nodes), E is the set of connecting Edges.
+
+3
+00:00:23,717 --> 00:00:36,317
+Undirected edges work both ways; Directed (Digraph) edges have arrows from u to v!
+
+4
+00:00:36,317 --> 00:00:44,381
+When edges carry cost or distance values, it is called a Weighted Graph.
+
+5
+00:00:44,833 --> 00:00:53,033
+The number of edges touching a vertex is its Degree! Handshaking: sum(deg) = 2 * |E|.
+
+6
+00:00:53,033 --> 00:01:03,193
+In any Undirected Graph, the sum of all vertex degrees is ALWAYS an Even Number!
+
+7
+00:01:03,650 --> 00:01:22,150
+Simple Graphs have no self-loops or parallel edges! Complete K4 has V(V-1)/2 = 6 edges.
+
+8
+00:01:22,150 --> 00:01:29,978
+A Connected Acyclic Graph is a Tree, which always has exactly V - 1 edges.
+
+9
+00:01:30,433 --> 00:01:40,933
+Summary: G=(V,E), Directed vs Undirected, Weighted Edges & Handshaking Lemma!
+
+10
+00:01:40,933 --> 00:01:51,001
+Scan QR or visit codernaccotax.co.in for complete C Code & Interactive Graph Notes!

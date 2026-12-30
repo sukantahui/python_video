@@ -1,4 +1,4 @@
-"""Bengali Graph Mastery Part 03 (4K): Breadth-First Search (BFS) & Unweighted Shortest Path."""
+"""Bengali Graph Mastery Part 03 (4K): Complete Step-by-Step BFS & Unweighted Shortest Path."""
 
 from pathlib import Path
 import sys
@@ -11,71 +11,91 @@ if str(ROOT_DIR) not in sys.path:
 
 from common.digital_logic_common import (
     LEFT_X,
+    RIGHT_X,
     export_srt_copies,
     load_audio_clips,
     make_aligned_code_block,
     setup_scene_chrome,
 )
 from common.graph_common import (
+    NODE_STYLES,
     apply_graph_state,
     build_graph_mobjects,
     show_graph_qr_card,
 )
 
 SEGMENT_IDS = [
-    "seg_01_intro",
-    "seg_02_enqueue_rule",
-    "seg_03_dup_bug",
-    "seg_04_levels_complexity",
-    "seg_05_summary_qr",
+    "seg_01_intro_concept",
+    "seg_02_init_src",
+    "seg_03_pop_a",
+    "seg_04_pop_b",
+    "seg_05_pop_c_why_mark_enqueue",
+    "seg_06_pop_def_finish",
+    "seg_07_shortest_path_proof",
+    "seg_08_complexity_qr",
 ]
 
 SEGMENT_CUES = {
-    "seg_01_intro": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 3: BFS Traversal!", 0.000, 9.000),
-        ("FIFO Queue ব্যবহার করে BFS পুকুরের ঢেউয়ের মতো Graph-কে level-by-level ঘুরে!", 9.000, 18.456),
+    "seg_01_intro_concept": [
+        ("Coder & AccoTax-এ স্বাগতম! আজ ধাপে ধাপে শিখবো Graph Mastery Part 3: BFS Traversal!", 0.000, 11.200),
+        ("পুকুরের ঢেউয়ের মতো Source থেকে 1-hop, 2-hop, 3-hop Level-by-Level খোঁজে FIFO Queue দিয়ে!", 11.200, 31.584),
     ],
-    "seg_02_enqueue_rule": [
-        ("CRITICAL RULE: Queue-তে Enqueue করার সাথে সাথেই visited[v] = 1 mark করতে হবে!", 0.000, 7.600),
-        ("Source A pop -> B ও C marked & queued at Distance = 1 hop!", 7.600, 14.160),
+    "seg_02_init_src": [
+        ("Step 1 (Init): visited[]=0, dist[]=INF, parent[]=-1 | সব vertex unvisited!", 0.000, 11.800),
+        ("Source A: visited[A]=1, dist[A]=0 করে Queue-তে Push করলাম -> Queue: [ A ]!", 11.800, 24.696),
     ],
-    "seg_03_dup_bug": [
-        ("B pop -> D ও E Enqueue & marked | এরপর C pop হয়ে E দেখলে already visited পায়!", 0.000, 8.200),
-        ("আগেই Enqueue-তে mark করায় E দুবার Queue-তে ঢুকে duplicate explosion ঘটায় না!", 8.200, 15.192),
+    "seg_03_pop_a": [
+        ("Step 2: Front থেকে A Pop -> Order: [ A ]! এবার A-এর neighbors B ও C দেখি।", 0.000, 16.500),
+        ("B: vis=1, dist=0+1=1, par=A, Enqueue | C: vis=1, dist=1, par=A, Enqueue -> Queue: [ B, C ]!", 16.500, 35.424),
     ],
-    "seg_04_levels_complexity": [
-        ("D/E থেকে F আবিষ্কৃত হলো Distance = 3 hops! Unweighted Graph-এ প্রথম পথই Shortest!", 0.000, 8.800),
-        ("Adj List Time Complexity = O(V + E), Queue Space = O(V)!", 8.800, 16.104),
+    "seg_04_pop_b": [
+        ("Step 3: B Pop -> Order: [ A, B ] | B-এর neighbor A already visited -> Skip!", 0.000, 15.200),
+        ("D: vis=1, dist=1+1=2, par=B | E: vis=1, dist=2, par=B -> Queue: [ C, D, E ]!", 15.200, 35.424),
     ],
-    "seg_05_summary_qr": [
-        ("Queue + Enqueue-Visited Rule + Unweighted Shortest Path = BFS Mastery!", 0.000, 7.800),
-        ("পূর্ণাঙ্গ C Code ও BFS Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!", 7.800, 15.168),
+    "seg_05_pop_c_why_mark_enqueue": [
+        ("Step 4: C Pop -> Order: [ A, B, C ]! C দেখে A (visited) এবং E (already vis=1 -> Skip!).", 0.000, 22.000),
+        ("কেন Enqueue-তে mark? নাহলে Pop-এর আগে C আবার E-কে ঢুকিয়ে Duplicate Explosion ঘটাতো!", 22.000, 38.472),
+    ],
+    "seg_06_pop_def_finish": [
+        ("Step 5: D Pop -> Order: [A,B,C,D] | Neighbor F: vis=1, dist=3, par=D, Queue: [E, F].", 0.000, 15.800),
+        ("Step 6 & 7: E Pop (সব neighbor visited), তারপর F Pop -> Queue: [ ], Order: A B C D E F!", 15.800, 36.888),
+    ],
+    "seg_07_shortest_path_proof": [
+        ("Level-order Queue হওয়ায় Unweighted Graph-এ প্রথম পৌঁছানোই Shortest Hop Path!", 0.000, 16.200),
+        ("Parent Backtrack (F <- D <- B <- A): Shortest Path A -> B -> D -> F = ঠিক 3 Hops!", 16.200, 30.096),
+    ],
+    "seg_08_complexity_qr": [
+        ("Complexity: প্রতি Vertex একবার Queue-তে (V), প্রতি Edge <= 2 বার (2E) => Time O(V+E), Space O(V)!", 0.000, 21.800),
+        ("সম্পূর্ণ C Code ও Interactive BFS Lab পেতে QR Scan বা codernaccotax.co.in দেখুন!", 21.800, 32.760),
     ],
 }
 
 CODE_REF_LINES: list[tuple[str, str]] = [
-    ("// BFS Level-Order & Unweighted Shortest Path", "#82AAFF"),
-    ("visited[src] = 1; dist[src] = 0;", "#C3E88D"),
-    ("queue[rear++] = src; // Mark ON ENQUEUE!", "#FFD166"),
-    ("while (front < rear) {", "#7CE0F7"),
-    ("    int u = queue[front++];", "#EAEAF2"),
+    ("// BFS Level-Order & Shortest Path (Unweighted)", "#82AAFF"),
+    ("for(i=0;i<V;i++){ vis[i]=0; dist[i]=-1; par[i]=-1; }", "#9FB3E8"),
+    ("vis[src] = 1; dist[src] = 0;       // Init Source", "#C3E88D"),
+    ("queue[rear++] = src;               // Enqueue Source", "#FFD166"),
+    ("while (front < rear) {             // FIFO Loop", "#7CE0F7"),
+    ("    int u = queue[front++];        // Pop Front", "#EAEAF2"),
     ("    for (each neighbor v of u) {", "#7CE0F7"),
-    ("        if (!visited[v]) {", "#4ECDC4"),
-    ("            visited[v] = 1; // NEVER wait to pop!", "#FF6B6B"),
-    ("            dist[v] = dist[u] + 1;", "#C3E88D"),
-    ("            queue[rear++] = v;", "#FFD166"),
+    ("        if (!vis[v]) {", "#4ECDC4"),
+    ("            vis[v] = 1;            // Mark ON ENQUEUE!", "#FF6B6B"),
+    ("            dist[v] = dist[u] + 1; // Wave + 1 hop", "#C3E88D"),
+    ("            par[v] = u;            // Track parent", "#7CE0F7"),
+    ("            queue[rear++] = v;     // Push to Rear", "#FFD166"),
     ("        }", "#7CE0F7"),
     ("    }", "#7CE0F7"),
     ("} // Time: O(V + E) | Space: O(V)", "#C792EA"),
 ]
 
-BFS_NODES = {
-    "A": (-0.85, 0.00),
-    "B": (-0.28, 0.65),
-    "C": (-0.28, -0.65),
-    "D": (0.35, 0.65),
-    "E": (0.35, -0.65),
-    "F": (0.88, 0.00),
+# Right-pane absolute coordinates calibrated to fit graph + queue + state table cleanly
+ABS_NODES = {
+    "A": (1.45, 1.29),
+    "B": (2.78, 1.74),
+    "C": (2.78, 0.84),
+    "D": (4.38, 1.74),
+    "E": (4.38, 0.84),
+    "F": (5.72, 1.29),
 }
 
 BFS_EDGES = [
@@ -88,9 +108,85 @@ BFS_EDGES = [
     ("E", "F"),
 ]
 
+VERTICES = ["A", "B", "C", "D", "E", "F"]
+
+
+def build_abs_graph(edges_spec: list[tuple[str, str]], radius: float = 0.21) -> dict:
+    """Build BFS graph in upper half of right panel leaving room for Queue & State Table."""
+    from common.graph_common import make_edge_mobject, make_node_mobject
+
+    pos_map = {nid: np.array([x, y, 0.0]) for nid, (x, y) in ABS_NODES.items()}
+    label_map = {nid: nid for nid in ABS_NODES}
+    node_mobs = {nid: make_node_mobject(nid, pos_map[nid], state="idle", radius=radius) for nid in ABS_NODES}
+    edge_mobs = {}
+    edge_meta = {}
+    root = VGroup()
+    for u, v in edges_spec:
+        eid = f"{u}-{v}"
+        mob = make_edge_mobject(pos_map[u], pos_map[v], directed=False, radius=radius)
+        edge_mobs[eid] = mob
+        edge_meta[eid] = {"u": u, "v": v, "weight": None, "curve": 0.0, "directed": False, "radius": radius}
+        root.add(mob)
+    for nid in ABS_NODES:
+        root.add(node_mobs[nid])
+    return {
+        "group": root,
+        "pos": pos_map,
+        "labels": label_map,
+        "nodes": node_mobs,
+        "edges": edge_mobs,
+        "edge_meta": edge_meta,
+        "badges": {},
+        "radius": radius,
+    }
+
+
+def make_queue_order_strip(q_str: str, o_str: str) -> VGroup:
+    """Render live FIFO Queue and Traversal Order pills at y=+0.26."""
+    qb = RoundedRectangle(width=3.26, height=0.33, corner_radius=0.07, fill_color="#0F172A", fill_opacity=0.96, stroke_color="#22D3EE", stroke_width=1.5).move_to(np.array([2.02, 0.26, 0.0]))
+    qt = Text(f"Queue: {q_str}", font="Consolas", font_size=11.0, color="#22D3EE", weight=BOLD).move_to(qb.get_center())
+    ob = RoundedRectangle(width=3.06, height=0.33, corner_radius=0.07, fill_color="#0F172A", fill_opacity=0.96, stroke_color="#34D399", stroke_width=1.5).move_to(np.array([5.30, 0.26, 0.0]))
+    ot = Text(f"Order: {o_str}", font="Consolas", font_size=11.0, color="#34D399", weight=BOLD).move_to(ob.get_center())
+    return VGroup(qb, qt, ob, ot).set_z_index(8)
+
+
+def make_state_table(vis: dict[str, str], dist: dict[str, str], par: dict[str, str]) -> VGroup:
+    """Build live Vertex/vis/dist/parent teacher whiteboard table inside y in [-0.77, +0.02]."""
+    rows = [
+        ("Array", VERTICES, "#9FB3E8", "#172445"),
+        ("vis[]", [vis[k] for k in VERTICES], "#7CE0F7", "#0B1325"),
+        ("dist[]", [dist[k] for k in VERTICES], "#FFD166", "#0B1325"),
+        ("par[]", [par[k] for k in VERTICES], "#C792EA", "#0B1325"),
+    ]
+    grp = VGroup()
+    xs = [1.20, 2.08, 2.92, 3.76, 4.60, 5.44, 6.28]
+    ys = [-0.08, -0.28, -0.48, -0.68]
+    for r_idx, ((lbl, vals, col, bgc), y) in enumerate(zip(rows, ys)):
+        bg = RoundedRectangle(
+            width=6.36,
+            height=0.185,
+            corner_radius=0.04,
+            fill_color=bgc,
+            fill_opacity=0.95,
+            stroke_color="#253358" if r_idx > 0 else "#3B4F82",
+            stroke_width=1.0,
+        ).move_to(np.array([RIGHT_X, y, 0.0]))
+        grp.add(bg)
+        grp.add(Text(lbl, font="Consolas", font_size=9.5, color=col, weight=BOLD).move_to(np.array([xs[0], y, 0.0])).set_z_index(2))
+        for x, val in zip(xs[1:], vals):
+            vcol = col
+            if r_idx == 1:
+                vcol = "#34D399" if val == "1" else "#64748B"
+            elif r_idx == 2 and val == "INF":
+                vcol = "#64748B"
+            elif r_idx == 3 and val == "-1":
+                vcol = "#64748B"
+            grp.add(Text(val, font="Consolas", font_size=9.5, color=vcol, weight=BOLD).move_to(np.array([x, y, 0.0])).set_z_index(2))
+    return grp.set_z_index(8)
+
 
 class GM03BFSShortestUnweightedBengali(Scene):
-    """4K Bengali Graph Mastery Part 03: BFS & Enqueue-Visited Invariant."""
+    """4K Bengali Graph Mastery Part 03: Detailed Teacher-Grade BFS & Shortest Path."""
 
     def construct(self):
         root_dir = ROOT_DIR
@@ -99,17 +195,17 @@ class GM03BFSShortestUnweightedBengali(Scene):
             self,
             root_dir,
             "Graph Mastery 03: Breadth-First Search",
-            "FIFO Queue Waves, Mark-On-Enqueue & Unweighted Shortest Path",
-            "C BFS Queue Implementation",
-            "Live BFS Wave & Level Canvas",
-            "Queue: [ ] | Order: [ ]",
-            "L0: A | Unvisited: B, C, D, E, F",
-            "Unweighted BFS explores all k-hop nodes strictly before k+1!",
+            "Step-by-Step Teacher Trace: Queue, Visited-on-Enqueue & Shortest Path",
+            "C Complete BFS With Parent[]",
+            "Live BFS Wave, Queue & Array Trace",
+            "Step 0: Initialize vis=0, dist=INF, par=-1",
+            "Queue: FIFO | Level-by-Level Ripple",
+            "Every vertex and edge step traced like a classroom whiteboard!",
             SEGMENT_CUES,
             clip_map,
         )
-        code_grp, line_ys = make_aligned_code_block(CODE_REF_LINES, center_x=LEFT_X, top_y=1.82, font_size=10.2, row_step=0.32)
-        code_hl = RoundedRectangle(width=5.82, height=0.27, corner_radius=0.05, fill_color=YELLOW, fill_opacity=0.14, stroke_color=YELLOW, stroke_width=2.0).move_to(np.array([LEFT_X, line_ys[0], 0.0])).set_z_index(4)
+        code_grp, line_ys = make_aligned_code_block(CODE_REF_LINES, center_x=LEFT_X, top_y=1.84, font_size=9.2, row_step=0.285)
+        code_hl = RoundedRectangle(width=5.82, height=0.24, corner_radius=0.05, fill_color=YELLOW, fill_opacity=0.14, stroke_color=YELLOW, stroke_width=2.0).move_to(np.array([LEFT_X, line_ys[0], 0.0])).set_z_index(4)
         self.add(ui["left_card"], ui["left_hdr"], ui["left_hdr_lbl"], ui["right_card"], ui["right_hdr"], ui["right_hdr_lbl"])
         self.add(ui["mode_pill"], ui["mode_txt"], ui["vars_pill"], ui["vars_txt"], ui["trace_text"], ui["trace_box"])
         self.add(code_grp, code_hl)
@@ -117,87 +213,215 @@ class GM03BFSShortestUnweightedBengali(Scene):
         def move_hl(line_idx: int, col: str = YELLOW):
             return Transform(
                 code_hl,
-                RoundedRectangle(width=5.82, height=0.27, corner_radius=0.05, fill_color=col, fill_opacity=0.14, stroke_color=col, stroke_width=2.0).move_to(np.array([LEFT_X, line_ys[line_idx], 0.0])).set_z_index(4),
+                RoundedRectangle(width=5.82, height=0.24, corner_radius=0.05, fill_color=col, fill_opacity=0.14, stroke_color=col, stroke_width=2.0).move_to(np.array([LEFT_X, line_ys[line_idx], 0.0])).set_z_index(4),
             )
 
-        gm = build_graph_mobjects(BFS_NODES, BFS_EDGES, directed=False, radius=0.25)
+        gm = build_abs_graph(BFS_EDGES, radius=0.21)
+        vis = {k: "0" for k in VERTICES}
+        dist = {k: "INF" for k in VERTICES}
+        par = {k: "-1" for k in VERTICES}
+        strip = make_queue_order_strip("[ ]", "[ ]")
+        tbl = make_state_table(vis, dist, par)
 
-        # === SEGMENT 1: Intro ===
-        t0, t_end = ui["start_voice"]("seg_01_intro")
-        ui["set_status"]("Part 3: Breadth-First Search (FIFO Queue Ripple)", "#7CE0F7")
-        self.play(FadeIn(gm["group"]), move_hl(1, "#C3E88D"), run_time=0.8)
+        def update_board(q_str: str, o_str: str, rt: float = 0.45):
+            nonlocal strip, tbl
+            new_strip = make_queue_order_strip(q_str, o_str)
+            new_tbl = make_state_table(vis, dist, par)
+            self.play(Transform(strip, new_strip), Transform(tbl, new_tbl), run_time=rt)
+
+        # === SEGMENT 1: Intro & Pond Ripple Analogy ===
+        t0, t_end = ui["start_voice"]("seg_01_intro_concept")
+        ui["set_status"]("Part 3: BFS — Level-by-Level Pond Ripple via FIFO Queue", "#7CE0F7")
+        self.play(FadeIn(gm["group"]), FadeIn(strip), FadeIn(tbl), move_hl(0, "#82AAFF"), run_time=0.9)
+        ui["wait_until"](t0 + 13.5)
         apply_graph_state(
             self, gm,
-            node_states={"A": "active"},
-            badges={"A": ("d=0", "#FFD166")},
-            run_time=0.6,
-        )
-        ui["set_mode_vars"]("Queue: [ A ]", "#FFD166", "vis[A]=1 | dist[A]=0 (Root Wave)")
-        ui["wait_until"](t_end)
-
-        # === SEGMENT 2: Mark on Enqueue Rule ===
-        t0, t_end = ui["start_voice"]("seg_02_enqueue_rule")
-        ui["set_status"]("Rule: Mark visited[v] = 1 ON ENQUEUE (A -> B, C)", "#4ECDC4")
-        self.play(move_hl(7, "#FF6B6B"), run_time=0.4)
-        apply_graph_state(
-            self, gm,
-            node_states={"A": "done", "B": "frontier", "C": "frontier"},
-            edge_states={"A-B": "tree", "A-C": "tree"},
-            badges={"A": ("d=0", "#34D399"), "B": ("d=1", "#22D3EE"), "C": ("d=1", "#22D3EE")},
-            run_time=0.7,
-        )
-        ui["set_mode_vars"]("Queue: [ B, C ] | Order: A", "#22D3EE", "Both B & C marked visited BEFORE popping!")
-        ui["wait_until"](t_end)
-
-        # === SEGMENT 3: Prevent Duplicate E ===
-        t0, t_end = ui["start_voice"]("seg_03_dup_bug")
-        ui["set_status"]("Pop B -> Mark D, E | Pop C -> Skips Already-Visited E!", "#FFD166")
-        self.play(move_hl(6, "#4ECDC4"), run_time=0.4)
-        apply_graph_state(
-            self, gm,
-            node_states={"A": "done", "B": "done", "C": "active", "D": "frontier", "E": "frontier"},
-            edge_states={"A-B": "tree", "A-C": "tree", "B-D": "tree", "B-E": "tree", "C-E": "rejected"},
-            badges={"D": ("d=2", "#22D3EE"), "E": ("d=2", "#22D3EE")},
+            node_states={"A": "active", "B": "frontier", "C": "frontier"},
+            badges={"A": ("L0", "#FFD166"), "B": ("L1", "#22D3EE"), "C": ("L1", "#22D3EE"), "D": ("L2", "#A78BFA"), "E": ("L2", "#A78BFA"), "F": ("L3", "#34D399")},
             run_time=0.8,
         )
-        ui["set_mode_vars"]("Queue: [ D, E ] | Order: A, B, C", "#FFD166", "Edge C-E skipped! Zero duplicates pushed!")
-        ui["set_trace"]("If we waited until pop, C would push E a 2nd time!", "#FF6B6B")
+        ui["set_mode_vars"]("Wave Levels: L0={A} -> L1={B,C} -> L2={D,E} -> L3={F}", "#7CE0F7", "FIFO Queue ensures Level k finishes before k+1!")
         ui["wait_until"](t_end)
 
-        # === SEGMENT 4: Level 3 Target F & Complexity ===
-        t0, t_end = ui["start_voice"]("seg_04_levels_complexity")
-        ui["set_status"]("Pop D -> Discover F (d=3) | Exact Time: O(V + E)", "#34D399")
-        self.play(move_hl(12, "#C792EA"), run_time=0.4)
+        # === SEGMENT 2: Step 1 Initialize & Enqueue Source A ===
+        t0, t_end = ui["start_voice"]("seg_02_init_src")
+        ui["set_status"]("Step 1: Initialize Arrays -> Mark & Enqueue Source A", "#C3E88D")
+        self.play(move_hl(1, "#9FB3E8"), run_time=0.4)
         apply_graph_state(
             self, gm,
-            node_states={"A": "done", "B": "done", "C": "done", "D": "done", "E": "done", "F": "done"},
-            edge_states={"D-F": "tree", "E-F": "rejected"},
-            badges={"F": ("d=3!", "#34D399")},
-            run_time=0.7,
+            node_states={k: "idle" for k in VERTICES},
+            badges={k: ("d=-1", "#64748B") for k in VERTICES},
+            run_time=0.5,
         )
-        ui["set_mode_vars"]("Queue: [ ] | Order: A, B, C, D, E, F", "#34D399", "Shortest Unweighted Hops A -> F = 3 Edges")
-        ui["set_trace"]("Each vertex & edge processed once => O(V + E) Time, O(V) Space!", "#34D399")
+        ui["wait_until"](t0 + 11.8)
+        vis["A"] = "1"; dist["A"] = "0"; par["A"] = "-"
+        self.play(move_hl(3, "#FFD166"), run_time=0.4)
+        apply_graph_state(self, gm, node_states={"A": "frontier"}, badges={"A": ("d=0", "#22D3EE")}, run_time=0.5)
+        update_board("[ A ]", "[ ]")
+        ui["set_mode_vars"]("Source A Ready: vis[A]=1, dist[A]=0, par[A]=-", "#C3E88D", "Queue Front -> [ A ] <- Rear")
         ui["wait_until"](t_end)
 
-        # === SEGMENT 5: Summary & QR ===
-        t0, t_end = ui["start_voice"]("seg_05_summary_qr")
-        ui["set_status"]("Graph Mastery 03 Summary & Notes QR", "#FFD166")
-        self.play(move_hl(2, "#FFD166"), run_time=0.4)
-        ui["wait_until"](t0 + 7.8)
+        # === SEGMENT 3: Step 2 Pop A, Discover B and C ===
+        t0, t_end = ui["start_voice"]("seg_03_pop_a")
+        ui["set_status"]("Step 2: Pop A -> Inspect Neighbors B & C -> Enqueue Both", "#22D3EE")
+        self.play(move_hl(5, "#EAEAF2"), run_time=0.4)
+        apply_graph_state(self, gm, node_states={"A": "active"}, run_time=0.4)
+        update_board("[ ]", "[ A ]")
+        ui["set_mode_vars"]("Popped u = A | Checking neighbors: B, C", "#FFD166", "Order so far: [ A ]")
+
+        ui["wait_until"](t0 + 14.5)
+        vis["B"] = "1"; dist["B"] = "1"; par["B"] = "A"
+        self.play(move_hl(8, "#FF6B6B"), run_time=0.35)
+        apply_graph_state(
+            self, gm,
+            node_states={"B": "frontier"},
+            edge_states={"A-B": "tree"},
+            badges={"B": ("d=1", "#22D3EE")},
+            run_time=0.5,
+        )
+        update_board("[ B ]", "[ A ]")
+
+        ui["wait_until"](t0 + 25.0)
+        vis["C"] = "1"; dist["C"] = "1"; par["C"] = "A"
+        self.play(move_hl(11, "#FFD166"), run_time=0.35)
+        apply_graph_state(
+            self, gm,
+            node_states={"A": "done", "C": "frontier"},
+            edge_states={"A-C": "tree"},
+            badges={"A": ("d=0", "#34D399"), "C": ("d=1", "#22D3EE")},
+            run_time=0.5,
+        )
+        update_board("[ B, C ]", "[ A ]")
+        ui["set_mode_vars"]("A Done! Neighbors B & C marked ON ENQUEUE", "#22D3EE", "Queue: [ B, C ] | Order: [ A ]")
+        ui["wait_until"](t_end)
+
+        # === SEGMENT 4: Step 3 Pop B, Skip A, Discover D and E ===
+        t0, t_end = ui["start_voice"]("seg_04_pop_b")
+        ui["set_status"]("Step 3: Pop B -> Skip A (visited) -> Enqueue D & E", "#FFD166")
+        self.play(move_hl(5, "#EAEAF2"), run_time=0.35)
+        apply_graph_state(self, gm, node_states={"B": "active"}, run_time=0.4)
+        update_board("[ C ]", "[ A, B ]")
+
+        ui["wait_until"](t0 + 11.5)
+        ui["set_trace"]("B checks neighbor A: vis[A]==1 already -> SKIP A!", "#9FB3E8")
+
+        ui["wait_until"](t0 + 15.2)
+        vis["D"] = "1"; dist["D"] = "2"; par["D"] = "B"
+        self.play(move_hl(9, "#C3E88D"), run_time=0.35)
+        apply_graph_state(
+            self, gm,
+            node_states={"D": "frontier"},
+            edge_states={"B-D": "tree"},
+            badges={"D": ("d=2", "#22D3EE")},
+            run_time=0.5,
+        )
+        update_board("[ C, D ]", "[ A, B ]")
+
+        ui["wait_until"](t0 + 24.5)
+        vis["E"] = "1"; dist["E"] = "2"; par["E"] = "B"
+        self.play(move_hl(8, "#FF6B6B"), run_time=0.35)
+        apply_graph_state(
+            self, gm,
+            node_states={"B": "done", "E": "frontier"},
+            edge_states={"B-E": "tree"},
+            badges={"B": ("d=1", "#34D399"), "E": ("d=2", "#22D3EE")},
+            run_time=0.5,
+        )
+        update_board("[ C, D, E ]", "[ A, B ]")
+        ui["set_mode_vars"]("B Done! D & E marked vis=1, dist=2, par=B", "#FFD166", "Queue: [ C, D, E ] | Order: [ A, B ]")
+        ui["wait_until"](t_end)
+
+        # === SEGMENT 5: Step 4 Pop C -> Why Mark on Enqueue Prevents Duplicate E ===
+        t0, t_end = ui["start_voice"]("seg_05_pop_c_why_mark_enqueue")
+        ui["set_status"]("Step 4: Pop C -> Why Marking ON ENQUEUE Saves Us!", "#FF6B6B")
+        self.play(move_hl(7, "#4ECDC4"), run_time=0.4)
+        apply_graph_state(self, gm, node_states={"C": "active"}, run_time=0.4)
+        update_board("[ D, E ]", "[ A, B, C ]")
+
+        ui["wait_until"](t0 + 13.0)
+        apply_graph_state(
+            self, gm,
+            node_states={"C": "done"},
+            edge_states={"C-E": "rejected"},
+            badges={"C": ("d=1", "#34D399"), "E": ("vis=1!", "#FB7185")},
+            run_time=0.6,
+        )
+        ui["set_mode_vars"]("C sees vis[E]==1 (set by B!) -> SKIP E cleanly!", "#FF6B6B", "Queue stays [ D, E ] (NO duplicate E!)")
+        ui["set_trace"]("TRAP: Marking on POP lets C enqueue E a 2nd time -> Queue explosion!", "#FF6B6B")
+        ui["wait_until"](t_end)
+
+        # === SEGMENT 6: Step 5 Pop D (-> F), Step 6 Pop E, Step 7 Pop F ===
+        t0, t_end = ui["start_voice"]("seg_06_pop_def_finish")
+        ui["set_status"]("Steps 5-7: Pop D (Enqueue F) -> Pop E -> Pop F (Done!)", "#34D399")
+        # Step 5: Pop D -> Discover F
+        self.play(move_hl(9, "#C3E88D"), run_time=0.35)
+        apply_graph_state(self, gm, node_states={"D": "active"}, run_time=0.35)
+        vis["F"] = "1"; dist["F"] = "3"; par["F"] = "D"
+        apply_graph_state(
+            self, gm,
+            node_states={"D": "done", "F": "frontier"},
+            edge_states={"D-F": "tree"},
+            badges={"D": ("d=2", "#34D399"), "E": ("d=2", "#22D3EE"), "F": ("d=3", "#22D3EE")},
+            run_time=0.5,
+        )
+        update_board("[ E, F ]", "[A,B,C,D]")
+        ui["set_mode_vars"]("Pop D -> Enqueue F (dist=3, par=D)", "#34D399", "Queue: [ E, F ] | Order: A, B, C, D")
+
+        # Step 6: Pop E (all neighbors visited)
+        ui["wait_until"](t0 + 15.8)
+        apply_graph_state(
+            self, gm,
+            node_states={"E": "done"},
+            edge_states={"E-F": "rejected"},
+            badges={"E": ("d=2", "#34D399")},
+            run_time=0.5,
+        )
+        update_board("[ F ]", "[A..E]")
+        ui["set_mode_vars"]("Pop E -> Neighbors B, C, F Already Visited", "#7CE0F7", "Queue: [ F ] | Order: A, B, C, D, E")
+
+        # Step 7: Pop F (Queue Empty!)
+        ui["wait_until"](t0 + 27.2)
+        apply_graph_state(self, gm, node_states={"F": "done"}, badges={"F": ("d=3!", "#34D399")}, run_time=0.5)
+        update_board("[ ]", "A,B,C,D,E,F")
+        ui["set_mode_vars"]("BFS Complete! Queue Empty [ ]", "#34D399", "Final Order: A, B, C, D, E, F")
+        ui["wait_until"](t_end)
+
+        # === SEGMENT 7: Why BFS Guarantees Shortest Path & Parent Backtrack ===
+        t0, t_end = ui["start_voice"]("seg_07_shortest_path_proof")
+        ui["set_status"]("Shortest Path Proof & Parent[] Backtrack: F <- D <- B <- A", "#FFD166")
+        self.play(move_hl(10, "#7CE0F7"), run_time=0.4)
+        ui["wait_until"](t0 + 16.0)
+        apply_graph_state(
+            self, gm,
+            node_states={"A": "active", "B": "active", "C": "idle", "D": "active", "E": "idle", "F": "active"},
+            edge_states={"A-B": "active", "B-D": "active", "D-F": "active", "A-C": "rejected", "B-E": "rejected", "C-E": "rejected", "E-F": "rejected"},
+            badges={"A": ("0", "#FFD166"), "B": ("1<-A", "#FFD166"), "D": ("2<-B", "#FFD166"), "F": ("3<-D", "#FFD166")},
+            run_time=0.8,
+        )
+        ui["set_mode_vars"]("Shortest Path A -> B -> D -> F (3 Hops!)", "#FFD166", "Follow par[]: F(D) -> D(B) -> B(A) -> A(-)")
+        ui["set_trace"]("Unweighted BFS discovers every vertex at minimum hop distance first!", "#FFD166")
+        ui["wait_until"](t_end)
+
+        # === SEGMENT 8: Complexity O(V+E) & Summary QR ===
+        t0, t_end = ui["start_voice"]("seg_08_complexity_qr")
+        ui["set_status"]("BFS Time O(V + E), Space O(V) & Notes QR", "#C792EA")
+        self.play(move_hl(14, "#C792EA"), run_time=0.4)
+        ui["set_mode_vars"]("Time: O(V + E) | Space: O(V)", "#C792EA", "Each vertex queued 1x (V), each edge checked <=2x (2E)")
+        ui["wait_until"](t0 + 21.8)
 
         show_graph_qr_card(
             self,
             ui,
             root_dir / "assets" / "qr_graph_mastery_t2.png",
             "Study BFS Shortest Path Online",
-            "BFS Traversal & Enqueue Rule",
-            "• Structure: FIFO Queue + visited[]\n"
-            "• Rule: Mark visited ON ENQUEUE\n"
-            "• Finds min hops (Unweighted only)\n"
+            "BFS Teacher Summary",
+            "• Structure: FIFO Queue + vis, dist, par\n"
+            "• Rule: Mark vis[v]=1 ON ENQUEUE\n"
+            "• Trace: F <- D <- B <- A = 3 Hops\n"
             "• Complexity: O(V+E) Time, O(V) Space",
             "codernaccotax.co.in/dsa/topic/002_004_graphs-complete-guide-and-algorithms/2",
             "Scan QR or visit codernaccotax.co.in for interactive BFS Studio!",
-            fade_out_mobs=[gm["group"], code_hl],
+            fade_out_mobs=[gm["group"], strip, tbl, code_hl],
         )
         ui["wait_until"](t_end + 0.8)
 
