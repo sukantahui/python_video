@@ -37,8 +37,8 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_intro_concept": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ ধাপে ধাপে শিখবো Graph Mastery Part 3: BFS Traversal!", 0.000, 11.200),
-        ("পুকুরের ঢেউয়ের মতো Source থেকে 1-hop, 2-hop, 3-hop Level-by-Level খোঁজে FIFO Queue দিয়ে!", 11.200, 31.584),
+        ("Coder & AccoTax-এ স্বাগতম! আজ সহজ করে ধাপে ধাপে শিখবো Graph Mastery Part 3: BFS Traversal!", 0.000, 11.400),
+        ("পুকুরের ঢেউয়ের মতো Source থেকে 1-hop, 2-hop, 3-hop Level-by-Level খোঁজে FIFO Queue দিয়ে!", 11.400, 32.256),
     ],
     "seg_02_init_src": [
         ("Step 1 (Init): visited[]=0, dist[]=INF, parent[]=-1 | সব vertex unvisited!", 0.000, 11.800),
@@ -90,12 +90,12 @@ CODE_REF_LINES: list[tuple[str, str]] = [
 
 # Right-pane absolute coordinates calibrated to fit graph + queue + state table cleanly
 ABS_NODES = {
-    "A": (1.45, 1.29),
+    "A": (1.45, 1.33),
     "B": (2.78, 1.74),
-    "C": (2.78, 0.84),
+    "C": (2.78, 0.92),
     "D": (4.38, 1.74),
-    "E": (4.38, 0.84),
-    "F": (5.72, 1.29),
+    "E": (4.38, 0.92),
+    "F": (5.72, 1.33),
 }
 
 BFS_EDGES = [
@@ -141,17 +141,53 @@ def build_abs_graph(edges_spec: list[tuple[str, str]], radius: float = 0.21) -> 
     }
 
 
-def make_queue_order_strip(q_str: str, o_str: str) -> VGroup:
-    """Render live FIFO Queue and Traversal Order pills at y=+0.26."""
-    qb = RoundedRectangle(width=3.26, height=0.33, corner_radius=0.07, fill_color="#0F172A", fill_opacity=0.96, stroke_color="#22D3EE", stroke_width=1.5).move_to(np.array([2.02, 0.26, 0.0]))
-    qt = Text(f"Queue: {q_str}", font="Consolas", font_size=11.0, color="#22D3EE", weight=BOLD).move_to(qb.get_center())
-    ob = RoundedRectangle(width=3.06, height=0.33, corner_radius=0.07, fill_color="#0F172A", fill_opacity=0.96, stroke_color="#34D399", stroke_width=1.5).move_to(np.array([5.30, 0.26, 0.0]))
-    ot = Text(f"Order: {o_str}", font="Consolas", font_size=11.0, color="#34D399", weight=BOLD).move_to(ob.get_center())
-    return VGroup(qb, qt, ob, ot).set_z_index(8)
+def make_queue_order_strip(q_hist: list[str], front_idx: int, o_str: str) -> VGroup:
+    """Render a graphical FIFO Queue array with Front/Rear pointers alongside Traversal Order."""
+    grp = VGroup()
+    grp.add(Text("Queue", font="Consolas", font_size=9.5, color="#22D3EE", weight=BOLD).move_to(np.array([0.72, 0.34, 0.0])))
+    slot_xs = [1.30, 1.74, 2.18, 2.62, 3.06, 3.50]
+    rear_idx = len(q_hist)
+
+    for i, x in enumerate(slot_xs):
+        if i < front_idx and i < rear_idx:
+            # Already dequeued slot
+            fill_c, stroke_c, txt_c, val = ("#0F172A", "#334155", "#64748B", q_hist[i])
+        elif front_idx <= i < rear_idx:
+            # Currently active inside FIFO Queue
+            fill_c, stroke_c, txt_c, val = ("#083344", "#22D3EE", "#ECFEFF", q_hist[i])
+        else:
+            # Empty unused slot
+            fill_c, stroke_c, txt_c, val = ("#090D18", "#253358", "#334155", "-")
+
+        cell = RoundedRectangle(
+            width=0.38,
+            height=0.30,
+            corner_radius=0.06,
+            fill_color=fill_c,
+            fill_opacity=0.96,
+            stroke_color=stroke_c,
+            stroke_width=1.6 if (front_idx <= i < rear_idx) else 1.1,
+        ).move_to(np.array([x, 0.34, 0.0]))
+        lbl = Text(val, font="Consolas", font_size=10.5, color=txt_c, weight=BOLD).move_to(cell.get_center())
+        grp.add(cell, lbl)
+
+    ptr_xs = slot_xs + [3.92]
+    fx = ptr_xs[min(front_idx, 6)]
+    rx = ptr_xs[min(rear_idx, 6)]
+    if front_idx == rear_idx:
+        grp.add(Text("F=R (Empty)" if front_idx > 0 else "F=R", font="Consolas", font_size=8.2, color="#FFD166", weight=BOLD).move_to(np.array([min(fx, 3.60), 0.10, 0.0])))
+    else:
+        grp.add(Text("F^", font="Consolas", font_size=8.8, color="#FFD166", weight=BOLD).move_to(np.array([fx, 0.10, 0.0])))
+        grp.add(Text("R^", font="Consolas", font_size=8.8, color="#34D399", weight=BOLD).move_to(np.array([rx, 0.10, 0.0])))
+
+    ob = RoundedRectangle(width=2.66, height=0.32, corner_radius=0.07, fill_color="#0F172A", fill_opacity=0.96, stroke_color="#34D399", stroke_width=1.5).move_to(np.array([5.50, 0.34, 0.0]))
+    ot = Text(f"Order: {o_str}", font="Consolas", font_size=10.2, color="#34D399", weight=BOLD).move_to(ob.get_center())
+    grp.add(ob, ot)
+    return grp.set_z_index(8)
 
 
 def make_state_table(vis: dict[str, str], dist: dict[str, str], par: dict[str, str]) -> VGroup:
-    """Build live Vertex/vis/dist/parent teacher whiteboard table inside y in [-0.77, +0.02]."""
+    """Build live Vertex/vis/dist/parent teacher whiteboard table inside y in [-0.79, -0.05]."""
     rows = [
         ("Array", VERTICES, "#9FB3E8", "#172445"),
         ("vis[]", [vis[k] for k in VERTICES], "#7CE0F7", "#0B1325"),
@@ -160,11 +196,11 @@ def make_state_table(vis: dict[str, str], dist: dict[str, str], par: dict[str, s
     ]
     grp = VGroup()
     xs = [1.20, 2.08, 2.92, 3.76, 4.60, 5.44, 6.28]
-    ys = [-0.08, -0.28, -0.48, -0.68]
+    ys = [-0.14, -0.33, -0.52, -0.71]
     for r_idx, ((lbl, vals, col, bgc), y) in enumerate(zip(rows, ys)):
         bg = RoundedRectangle(
             width=6.36,
-            height=0.185,
+            height=0.175,
             corner_radius=0.04,
             fill_color=bgc,
             fill_opacity=0.95,
@@ -216,16 +252,17 @@ class GM03BFSShortestUnweightedBengali(Scene):
                 RoundedRectangle(width=5.82, height=0.24, corner_radius=0.05, fill_color=col, fill_opacity=0.14, stroke_color=col, stroke_width=2.0).move_to(np.array([LEFT_X, line_ys[line_idx], 0.0])).set_z_index(4),
             )
 
-        gm = build_abs_graph(BFS_EDGES, radius=0.21)
+        gm = build_abs_graph(BFS_EDGES, radius=0.19)
         vis = {k: "0" for k in VERTICES}
         dist = {k: "INF" for k in VERTICES}
         par = {k: "-1" for k in VERTICES}
-        strip = make_queue_order_strip("[ ]", "[ ]")
+        q_hist: list[str] = []
+        strip = make_queue_order_strip(q_hist, 0, "[ ]")
         tbl = make_state_table(vis, dist, par)
 
-        def update_board(q_str: str, o_str: str, rt: float = 0.45):
+        def update_board(front_idx: int, o_str: str, rt: float = 0.45):
             nonlocal strip, tbl
-            new_strip = make_queue_order_strip(q_str, o_str)
+            new_strip = make_queue_order_strip(q_hist, front_idx, o_str)
             new_tbl = make_state_table(vis, dist, par)
             self.play(Transform(strip, new_strip), Transform(tbl, new_tbl), run_time=rt)
 
@@ -255,9 +292,10 @@ class GM03BFSShortestUnweightedBengali(Scene):
         )
         ui["wait_until"](t0 + 11.8)
         vis["A"] = "1"; dist["A"] = "0"; par["A"] = "-"
+        q_hist.append("A")
         self.play(move_hl(3, "#FFD166"), run_time=0.4)
         apply_graph_state(self, gm, node_states={"A": "frontier"}, badges={"A": ("d=0", "#22D3EE")}, run_time=0.5)
-        update_board("[ A ]", "[ ]")
+        update_board(0, "[ ]")
         ui["set_mode_vars"]("Source A Ready: vis[A]=1, dist[A]=0, par[A]=-", "#C3E88D", "Queue Front -> [ A ] <- Rear")
         ui["wait_until"](t_end)
 
@@ -266,11 +304,12 @@ class GM03BFSShortestUnweightedBengali(Scene):
         ui["set_status"]("Step 2: Pop A -> Inspect Neighbors B & C -> Enqueue Both", "#22D3EE")
         self.play(move_hl(5, "#EAEAF2"), run_time=0.4)
         apply_graph_state(self, gm, node_states={"A": "active"}, run_time=0.4)
-        update_board("[ ]", "[ A ]")
+        update_board(1, "[ A ]")
         ui["set_mode_vars"]("Popped u = A | Checking neighbors: B, C", "#FFD166", "Order so far: [ A ]")
 
         ui["wait_until"](t0 + 14.5)
         vis["B"] = "1"; dist["B"] = "1"; par["B"] = "A"
+        q_hist.append("B")
         self.play(move_hl(8, "#FF6B6B"), run_time=0.35)
         apply_graph_state(
             self, gm,
@@ -279,10 +318,11 @@ class GM03BFSShortestUnweightedBengali(Scene):
             badges={"B": ("d=1", "#22D3EE")},
             run_time=0.5,
         )
-        update_board("[ B ]", "[ A ]")
+        update_board(1, "[ A ]")
 
         ui["wait_until"](t0 + 25.0)
         vis["C"] = "1"; dist["C"] = "1"; par["C"] = "A"
+        q_hist.append("C")
         self.play(move_hl(11, "#FFD166"), run_time=0.35)
         apply_graph_state(
             self, gm,
@@ -291,7 +331,7 @@ class GM03BFSShortestUnweightedBengali(Scene):
             badges={"A": ("d=0", "#34D399"), "C": ("d=1", "#22D3EE")},
             run_time=0.5,
         )
-        update_board("[ B, C ]", "[ A ]")
+        update_board(1, "[ A ]")
         ui["set_mode_vars"]("A Done! Neighbors B & C marked ON ENQUEUE", "#22D3EE", "Queue: [ B, C ] | Order: [ A ]")
         ui["wait_until"](t_end)
 
@@ -300,13 +340,14 @@ class GM03BFSShortestUnweightedBengali(Scene):
         ui["set_status"]("Step 3: Pop B -> Skip A (visited) -> Enqueue D & E", "#FFD166")
         self.play(move_hl(5, "#EAEAF2"), run_time=0.35)
         apply_graph_state(self, gm, node_states={"B": "active"}, run_time=0.4)
-        update_board("[ C ]", "[ A, B ]")
+        update_board(2, "[ A, B ]")
 
         ui["wait_until"](t0 + 11.5)
         ui["set_trace"]("B checks neighbor A: vis[A]==1 already -> SKIP A!", "#9FB3E8")
 
         ui["wait_until"](t0 + 15.2)
         vis["D"] = "1"; dist["D"] = "2"; par["D"] = "B"
+        q_hist.append("D")
         self.play(move_hl(9, "#C3E88D"), run_time=0.35)
         apply_graph_state(
             self, gm,
@@ -315,10 +356,11 @@ class GM03BFSShortestUnweightedBengali(Scene):
             badges={"D": ("d=2", "#22D3EE")},
             run_time=0.5,
         )
-        update_board("[ C, D ]", "[ A, B ]")
+        update_board(2, "[ A, B ]")
 
         ui["wait_until"](t0 + 24.5)
         vis["E"] = "1"; dist["E"] = "2"; par["E"] = "B"
+        q_hist.append("E")
         self.play(move_hl(8, "#FF6B6B"), run_time=0.35)
         apply_graph_state(
             self, gm,
@@ -327,7 +369,7 @@ class GM03BFSShortestUnweightedBengali(Scene):
             badges={"B": ("d=1", "#34D399"), "E": ("d=2", "#22D3EE")},
             run_time=0.5,
         )
-        update_board("[ C, D, E ]", "[ A, B ]")
+        update_board(2, "[ A, B ]")
         ui["set_mode_vars"]("B Done! D & E marked vis=1, dist=2, par=B", "#FFD166", "Queue: [ C, D, E ] | Order: [ A, B ]")
         ui["wait_until"](t_end)
 
@@ -336,7 +378,7 @@ class GM03BFSShortestUnweightedBengali(Scene):
         ui["set_status"]("Step 4: Pop C -> Why Marking ON ENQUEUE Saves Us!", "#FF6B6B")
         self.play(move_hl(7, "#4ECDC4"), run_time=0.4)
         apply_graph_state(self, gm, node_states={"C": "active"}, run_time=0.4)
-        update_board("[ D, E ]", "[ A, B, C ]")
+        update_board(3, "[ A, B, C ]")
 
         ui["wait_until"](t0 + 13.0)
         apply_graph_state(
@@ -357,6 +399,7 @@ class GM03BFSShortestUnweightedBengali(Scene):
         self.play(move_hl(9, "#C3E88D"), run_time=0.35)
         apply_graph_state(self, gm, node_states={"D": "active"}, run_time=0.35)
         vis["F"] = "1"; dist["F"] = "3"; par["F"] = "D"
+        q_hist.append("F")
         apply_graph_state(
             self, gm,
             node_states={"D": "done", "F": "frontier"},
@@ -364,7 +407,7 @@ class GM03BFSShortestUnweightedBengali(Scene):
             badges={"D": ("d=2", "#34D399"), "E": ("d=2", "#22D3EE"), "F": ("d=3", "#22D3EE")},
             run_time=0.5,
         )
-        update_board("[ E, F ]", "[A,B,C,D]")
+        update_board(4, "A,B,C,D")
         ui["set_mode_vars"]("Pop D -> Enqueue F (dist=3, par=D)", "#34D399", "Queue: [ E, F ] | Order: A, B, C, D")
 
         # Step 6: Pop E (all neighbors visited)
@@ -376,13 +419,13 @@ class GM03BFSShortestUnweightedBengali(Scene):
             badges={"E": ("d=2", "#34D399")},
             run_time=0.5,
         )
-        update_board("[ F ]", "[A..E]")
+        update_board(5, "A,B,C,D,E")
         ui["set_mode_vars"]("Pop E -> Neighbors B, C, F Already Visited", "#7CE0F7", "Queue: [ F ] | Order: A, B, C, D, E")
 
         # Step 7: Pop F (Queue Empty!)
         ui["wait_until"](t0 + 27.2)
         apply_graph_state(self, gm, node_states={"F": "done"}, badges={"F": ("d=3!", "#34D399")}, run_time=0.5)
-        update_board("[ ]", "A,B,C,D,E,F")
+        update_board(6, "A,B,C,D,E,F")
         ui["set_mode_vars"]("BFS Complete! Queue Empty [ ]", "#34D399", "Final Order: A, B, C, D, E, F")
         ui["wait_until"](t_end)
 
