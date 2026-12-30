@@ -1,55 +1,55 @@
 1
-00:00:00,000 --> 00:00:08,319
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Recursion ও Backtracking — Call Stack থেকে N-Queens।
+00:00:00,000 --> 00:00:08,295
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Recursion ও Backtracking — Call Stack থেকে N-Queens।
 
 2
-00:00:08,319 --> 00:00:21,872
+00:00:08,295 --> 00:00:21,808
 Recursion: Base Case (n <= 1) না থাকলে Stack Overflow! fact(4)->fact(3)->fact(2)->fact(1).
 
 3
-00:00:21,872 --> 00:00:32,976
+00:00:21,808 --> 00:00:32,880
 Unwind: 2 x 1 = 2 -> 3 x 2 = 6 -> 4 x 6 = 24 | Auxiliary Space = O(n)!
 
 4
-00:00:33,433 --> 00:00:45,381
+00:00:33,333 --> 00:00:45,281
 Backtracking 3-Step Rule: Choose -> Explore -> Unchoose | [1,2,3]-এর 2^3 = 8 Subsets!
 
 5
-00:00:45,381 --> 00:00:55,909
+00:00:45,281 --> 00:00:55,809
 Include a[k] -> Recurse(k+1) -> pop_back() (Unchoose) -> Exclude Branch Explore!
 
 6
-00:00:55,909 --> 00:01:07,729
+00:00:55,809 --> 00:01:07,629
 [1,2,3] থেকে [] পর্যন্ত 8 Subsets তৈরি | Time = O(n*2^n), Stack Depth = O(n)!
 
 7
-00:01:08,183 --> 00:01:18,574
+00:01:08,083 --> 00:01:18,474
 Permutations-এ Order গুরুত্বপূর্ণ: [1,2,3] -> 3! = 6 Permutations (Depth 0:3, 1:2, 2:1)!
 
 8
-00:01:18,574 --> 00:01:30,007
+00:01:18,474 --> 00:01:29,907
 Boolean used[i]=1 (Choose) -> Recurse -> pop() & used[i]=0 (Unchoose Reset)!
 
 9
-00:01:30,007 --> 00:01:35,759
+00:01:29,907 --> 00:01:35,659
 সব 6 Permutations তৈরি হয় | Time Complexity = O(n * n!)!
 
 10
-00:01:36,217 --> 00:01:50,617
+00:01:36,117 --> 00:01:50,517
 N-Queens (4x4): Row 0 Col 0 -> Row 1 Col 2 নিলে Row 2 সব Attacked -> Prune & Backtrack!
 
 11
-00:01:50,617 --> 00:02:00,814
+00:01:50,517 --> 00:02:00,714
 Next Choice: Row 0 Col 1 -> R1 C3 -> R2 C0 -> R3 C2 = Valid Solution [1, 3, 0, 2]!
 
 12
-00:02:00,814 --> 00:02:08,161
+00:02:00,714 --> 00:02:08,061
 O(1) Safety Check: col[c], diag1[r-c+N-1] ও anti-diag2[r+c] Arrays!
 
 13
-00:02:08,617 --> 00:02:25,060
+00:02:08,517 --> 00:02:24,960
 Summary: Base Case -> Choose/Explore/Unchoose -> Prune! Subsets O(2^n), Perm O(n!)!
 
 14
-00:02:25,060 --> 00:02:33,241
+00:02:24,960 --> 00:02:33,141
 পূর্ণাঙ্গ কোড ও CnatCode Problems পেতে QR Scan বা codernaccotax.co.in দেখুন!
