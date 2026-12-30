@@ -1,35 +1,35 @@
 1
-00:00:00,000 --> 00:00:10,120
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Advanced Binary Search.
+00:00:00,000 --> 00:00:10,082
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Advanced Binary Search.
 
 2
-00:00:10,120 --> 00:00:32,016
+00:00:10,082 --> 00:00:31,896
 Overflow-Safe mid = low + (high-low)/2 | Lower (>=) & Upper (>) Bound O(log N)!
 
 3
-00:00:32,467 --> 00:00:45,847
+00:00:32,350 --> 00:00:45,730
 Rotated [4, 5, 6, 7, 0, 1, 2], Target=0: mid=3 (val 7) -> Left [4..7] sorted!
 
 4
-00:00:45,847 --> 00:01:04,219
+00:00:45,730 --> 00:01:04,102
 Target 0 নেই Left-এ -> Go Right -> Index 4-এ 0 মেলে in O(log N)!
 
 5
-00:01:04,683 --> 00:01:24,795
+00:01:04,567 --> 00:01:24,679
 Peak Element: mid < a[mid+1] হলে ডানে উঠুন (low=mid+1), নাহলে high=mid!
 
 6
-00:01:25,250 --> 00:01:40,850
+00:01:25,133 --> 00:01:40,733
 Binary Search on Answer (Koko [3,6,7,11], H=8): Speed Range [1..11]!
 
 7
-00:01:40,850 --> 00:01:55,058
+00:01:40,733 --> 00:01:54,941
 Speed 3 -> 10 hrs (Invalid) | Speed 4 -> 8 hrs (Valid!) -> Min Speed = 4!
 
 8
-00:01:55,517 --> 00:02:11,217
+00:01:55,400 --> 00:02:11,100
 Monotonic Predicate থাকলেই O(N log M) — Book Allocation ও Painter Partition!
 
 9
-00:02:11,217 --> 00:02:19,205
+00:02:11,100 --> 00:02:19,088
 সম্পূর্ণ C code পেতে QR code scan বা codernaccotax.co.in visit করুন!
