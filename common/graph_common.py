@@ -51,10 +51,11 @@ def gpos(nx: float, ny: float) -> np.ndarray:
     return np.array([GRAPH_CANVAS_X + nx * GRAPH_HALF_W, GRAPH_CANVAS_Y + ny * GRAPH_HALF_H, 0.0])
 
 
-def decode_mp3_to_wav(mp3_path: Path, wav_path: Path) -> float:
-    """Decode MP3 audio cleanly to 44.1 kHz stereo PCM WAV without frame-pad buzz."""
+def decode_mp3_to_wav(mp3_path: Path, wav_path: Path, target_peak: float = 0.58) -> float:
+    """Decode MP3 audio cleanly to 48 kHz stereo PCM WAV without frame-pad buzz."""
     wav_path.parent.mkdir(parents=True, exist_ok=True)
-    resampler = av.AudioResampler(format="s16", layout="stereo", rate=44100)
+    rate = 48000
+    resampler = av.AudioResampler(format="s16", layout="stereo", rate=rate)
     chunks: list[bytes] = []
     with av.open(str(mp3_path)) as container:
         for frame in container.decode(audio=0):
@@ -63,12 +64,25 @@ def decode_mp3_to_wav(mp3_path: Path, wav_path: Path) -> float:
         for out in resampler.resample(None):
             chunks.append(bytes(out.planes[0])[: out.samples * 4])
     pcm = b"".join(chunks)
+    arr = np.frombuffer(pcm, dtype=np.int16).reshape(-1, 2).astype(np.float64)
+    if len(arr):
+        arr -= np.mean(arr, axis=0, keepdims=True)
+        peak = float(np.max(np.abs(arr)))
+        if peak > 100.0:
+            gain = min(4.0, (target_peak * 32767.0) / peak)
+            arr *= gain
+        fade = min(240, len(arr) // 4)
+        if fade > 0:
+            ramp = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade) / fade))[:, None]
+            arr[:fade] *= ramp
+            arr[-fade:] *= ramp[::-1]
+    out_pcm = np.clip(np.round(arr), -32767, 32767).astype(np.int16).tobytes()
     with wave.open(str(wav_path), "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
-        wf.setframerate(44100)
-        wf.writeframes(pcm)
-    return len(pcm) / (44100 * 4)
+        wf.setframerate(rate)
+        wf.writeframes(out_pcm)
+    return len(out_pcm) / (rate * 4)
 
 
 def make_qr_png(url: str, out_path: Path) -> Path:

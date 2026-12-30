@@ -34,24 +34,24 @@ SEGMENT_IDS = [
 
 SEGMENT_CUES = {
     "seg_01_intro": [
-        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 1: Foundations ও Types!", 0.000, 8.200),
-        ("Graph G = (V, E): V হলো Vertices (Nodes), E হলো Edges যা দুটি Vertex connect করে!", 8.200, 17.568),
+        ("Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 1: Foundations ও Types!", 0.000, 8.900),
+        ("Graph G = (V, E): V হলো Vertices (Nodes), E হলো Edges যা দুটি Vertex connect করে!", 8.900, 19.992),
     ],
     "seg_02_dir_weight": [
-        ("Undirected Graph-এ edge উভয় দিকে যাওয়া যায়; Directed (Digraph)-এ থাকে নির্দিষ্ট arrow!", 0.000, 8.800),
-        ("প্রতিটি edge-এ cost বা distance থাকলে তাকে বলে Weighted Graph!", 8.800, 16.032),
+        ("Undirected Graph-এ edge উভয় দিকে যাওয়া যায়; Directed (Digraph)-এ থাকে নির্দিষ্ট arrow!", 0.000, 9.400),
+        ("প্রতিটি edge-এ cost বা distance থাকলে তাকে বলে Weighted Graph!", 9.400, 16.776),
     ],
     "seg_03_degree_handshake": [
-        ("Vertex-এ যুক্ত edge সংখ্যা = Degree! Handshaking Lemma: sum(deg) = 2 * |E|!", 0.000, 7.800),
-        ("Undirected Graph-এ সব Degree-র যোগফল সবসময় Even Number হয়!", 7.800, 13.704),
+        ("Vertex-এ যুক্ত edge সংখ্যা = Degree! Handshaking Lemma: sum(deg) = 2 * |E|!", 0.000, 7.600),
+        ("Undirected Graph-এ সব Degree-র যোগফল সবসময় Even Number হয়!", 7.600, 14.784),
     ],
     "seg_04_special_types": [
-        ("Self-loop ও Parallel Edge ছাড়া Simple Graph! Complete K4-এ Max Edges = V(V-1)/2 = 6!", 0.000, 12.200),
-        ("কোনো Cycle না থাকলে এবং Connected হলে সেটি Tree — যেখানে Edges ঠিক V - 1!", 12.200, 20.376),
+        ("Self-loop ও Parallel Edge ছাড়া Simple Graph! Complete K4-এ Max Edges = V(V-1)/2 = 6!", 0.000, 13.800),
+        ("কোনো Cycle না থাকলে এবং Connected হলে সেটি Tree — যেখানে Edges ঠিক V - 1!", 13.800, 21.504),
     ],
     "seg_05_summary_qr": [
-        ("মূল সূত্র: G=(V,E), Directed vs Undirected, Handshaking Lemma ও Complete vs Tree!", 0.000, 8.800),
-        ("পূর্ণাঙ্গ C Code ও Interactive Graph Notes পেতে QR Scan বা codernaccotax.co.in দেখুন!", 8.800, 17.016),
+        ("মূল সূত্র: G=(V,E), Directed vs Undirected, Handshaking Lemma ও Complete vs Tree!", 0.000, 8.500),
+        ("পূর্ণাঙ্গ C Code ও Interactive Graph Notes পেতে QR Scan বা codernaccotax.co.in দেখুন!", 8.500, 17.040),
     ],
 }
 
@@ -147,7 +147,7 @@ class GM01FoundationsTypesBengali(Scene):
             badges={"A": ("Vertex", "#7CE0F7"), "B": ("Vertex", "#7CE0F7"), "C": ("Vertex", "#7CE0F7"), "D": ("Vertex", "#7CE0F7")},
             run_time=0.6,
         )
-        ui["wait_until"](t0 + 7.6)
+        ui["wait_until"](t0 + 8.6)
         apply_graph_state(
             self, gm,
             node_states={"A": "done", "B": "done", "C": "done", "D": "done"},
@@ -174,7 +174,7 @@ class GM01FoundationsTypesBengali(Scene):
         )
         ui["set_mode_vars"]("Mode: Directed Graph (One-Way Arrows)", "#FFD166", "Edges: A->B, B->C, C->D, D->A")
 
-        ui["wait_until"](t0 + 8.8)
+        ui["wait_until"](t0 + 9.4)
         gm_wtd = build_graph_mobjects(
             BASE_NODES,
             [("A", "B", "4"), ("B", "C", "7"), ("C", "D", "2"), ("D", "A", "5")],
@@ -228,7 +228,7 @@ class GM01FoundationsTypesBengali(Scene):
         )
         ui["set_mode_vars"]("Complete K4: V*(V-1)/2 = 4*3/2 = 6 Edges", "#FFD166", "Every pair connected directly!")
 
-        ui["wait_until"](t0 + 13.0)
+        ui["wait_until"](t0 + 13.8)
         gm_tree = build_graph_mobjects(
             BASE_NODES,
             [("A", "B"), ("A", "D"), ("B", "C")],
@@ -250,7 +250,7 @@ class GM01FoundationsTypesBengali(Scene):
         t0, t_end = ui["start_voice"]("seg_05_summary_qr")
         ui["set_status"]("Graph Mastery 01 Summary & Notes QR", "#FFD166")
         self.play(move_hl(6, "#FFD166"), run_time=0.4)
-        ui["wait_until"](t0 + 8.8)
+        ui["wait_until"](t0 + 8.5)
 
         show_graph_qr_card(
             self,

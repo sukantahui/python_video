@@ -1,39 +1,39 @@
 1
-00:00:00,000 --> 00:00:08,200
+00:00:00,000 --> 00:00:08,900
 Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 1: Foundations ও Types!
 
 2
-00:00:08,200 --> 00:00:17,568
+00:00:08,900 --> 00:00:19,992
 Graph G = (V, E): V হলো Vertices (Nodes), E হলো Edges যা দুটি Vertex connect করে!
 
 3
-00:00:18,033 --> 00:00:26,833
+00:00:20,450 --> 00:00:29,850
 Undirected Graph-এ edge উভয় দিকে যাওয়া যায়; Directed (Digraph)-এ থাকে নির্দিষ্ট arrow!
 
 4
-00:00:26,833 --> 00:00:34,065
+00:00:29,850 --> 00:00:37,226
 প্রতিটি edge-এ cost বা distance থাকলে তাকে বলে Weighted Graph!
 
 5
-00:00:34,517 --> 00:00:42,317
+00:00:37,683 --> 00:00:45,283
 Vertex-এ যুক্ত edge সংখ্যা = Degree! Handshaking Lemma: sum(deg) = 2 * |E|!
 
 6
-00:00:42,317 --> 00:00:48,221
+00:00:45,283 --> 00:00:52,467
 Undirected Graph-এ সব Degree-র যোগফল সবসময় Even Number হয়!
 
 7
-00:00:48,683 --> 00:01:00,883
+00:00:52,933 --> 00:01:06,733
 Self-loop ও Parallel Edge ছাড়া Simple Graph! Complete K4-এ Max Edges = V(V-1)/2 = 6!
 
 8
-00:01:00,883 --> 00:01:09,059
+00:01:06,733 --> 00:01:14,437
 কোনো Cycle না থাকলে এবং Connected হলে সেটি Tree — যেখানে Edges ঠিক V - 1!
 
 9
-00:01:09,517 --> 00:01:18,317
+00:01:14,900 --> 00:01:23,400
 মূল সূত্র: G=(V,E), Directed vs Undirected, Handshaking Lemma ও Complete vs Tree!
 
 10
-00:01:18,317 --> 00:01:26,533
+00:01:23,400 --> 00:01:31,940
 পূর্ণাঙ্গ C Code ও Interactive Graph Notes পেতে QR Scan বা codernaccotax.co.in দেখুন!
