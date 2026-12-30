@@ -1,39 +1,39 @@
 1
-00:00:00,000 --> 00:00:08,930
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Binary Tree Properties, BST ও LCA.
+00:00:00,000 --> 00:00:08,685
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Binary Tree Properties, BST ও LCA.
 
 2
-00:00:08,930 --> 00:00:36,672
+00:00:08,685 --> 00:00:35,664
 Height = 1 + max(left child, right child) | Balanced Check |lh - rh| <= 1 O(N)!
 
 3
-00:00:37,133 --> 00:00:53,133
+00:00:36,117 --> 00:00:52,117
 Diameter = যেকোনো 2 nodes-এর longest path (leftHeight + rightHeight) O(N)!
 
 4
-00:00:53,133 --> 00:01:06,173
+00:00:52,117 --> 00:01:05,157
 BST Property: Left Subtree < Root < Right Subtree -> Inorder gives Sorted!
 
 5
-00:01:06,633 --> 00:01:24,613
+00:01:05,617 --> 00:01:23,597
 BST Search/Insert = O(log N) balanced, কিন্তু sorted input-এ Skewed = O(N)!
 
 6
-00:01:24,613 --> 00:01:45,609
+00:01:23,597 --> 00:01:44,593
 Validate Trap: শুধু local child নয়, Ancestor (min, max) range pass করুন!
 
 7
-00:01:46,067 --> 00:02:07,817
+00:01:45,050 --> 00:02:06,800
 BST LCA: p, q দুই পাশে split হলেই সেই node LCA in O(H)!
 
 8
-00:02:07,817 --> 00:02:19,955
+00:02:06,800 --> 00:02:18,938
 General Binary Tree LCA: যে node-এর left ও right child non-NULL পায়, সে LCA O(N)!
 
 9
-00:02:20,417 --> 00:02:37,917
+00:02:19,400 --> 00:02:36,900
 Summary: Height/Diameter/BT LCA = O(N) | BST Search/LCA = O(H) | Base NULL->0!
 
 10
-00:02:37,917 --> 00:02:46,577
+00:02:36,900 --> 00:02:45,560
 সম্পূর্ণ C code ও tree trace পেতে QR code scan বা codernaccotax.co.in visit করুন!
