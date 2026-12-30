@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:15,336
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 16: Strongly Connected Components!
+
+2
+00:00:15,800 --> 00:00:26,624
+Kosaraju Pass 1: Finish Time অনুযায়ী Stack-এ রাখো, তারপর সব Edge উল্টে Transpose G^T করো!
+
+3
+00:00:27,083 --> 00:00:40,259
+Pass 2-তে reversed 3->0 bridge বন্ধ হওয়ায় SCC#1 {0,1,2} আলাদা হয়! Tarjan-এ inStack check!
+
+4
+00:00:40,717 --> 00:00:53,197
+Theorem: প্রতিটি SCC-কে একটি super-node ধরলে তা সবসময় Cycle-Free Condensation DAG | O(V+E)!
+
+5
+00:00:53,650 --> 00:01:08,938
+Kosaraju Transpose G^T + Tarjan inStack + Condensation DAG! QR Scan করুন!

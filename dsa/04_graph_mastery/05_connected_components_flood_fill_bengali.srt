@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:09,000
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 5: Connected Components ও Flood Fill!
+
+2
+00:00:09,000 --> 00:00:16,152
+Graph একাধিক দ্বীপে বিভক্ত থাকলে শুধু 0 থেকে DFS চালালে বাকি দ্বীপগুলো unvisited থাকে!
+
+3
+00:00:16,617 --> 00:00:32,241
+Outer Loop: for(i=0..V-1) if(!visited[i]) { comp++; dfs(i); } — সব Component ধরে!
+
+4
+00:00:32,700 --> 00:00:45,660
+2D Grid Problem (Number of Islands): কোনো Adj Matrix নয়, প্রতিটি cell (r, c)-ই Vertex!
+
+5
+00:00:46,117 --> 00:01:04,069
+4-Dir offsets dr={-1,1,0,0}, dc={0,0,-1,1} দিয়ে পুরো Island Flood Fill! Time: O(R * C)!
+
+6
+00:01:04,533 --> 00:01:12,533
+Outer Loop সব Component ধরে + (dr, dc) Grid Flood Fill | O(R * C) Linear Time!
+
+7
+00:01:12,533 --> 00:01:21,333
+পূর্ণাঙ্গ C Code ও Flood Fill Lab পেতে QR Scan বা codernaccotax.co.in দেখুন!

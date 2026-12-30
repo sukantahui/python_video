@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:09,000
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 3: BFS Traversal!
+
+2
+00:00:09,000 --> 00:00:18,456
+FIFO Queue ব্যবহার করে BFS পুকুরের ঢেউয়ের মতো Graph-কে level-by-level ঘুরে!
+
+3
+00:00:18,917 --> 00:00:26,517
+CRITICAL RULE: Queue-তে Enqueue করার সাথে সাথেই visited[v] = 1 mark করতে হবে!
+
+4
+00:00:26,517 --> 00:00:33,077
+Source A pop -> B ও C marked & queued at Distance = 1 hop!
+
+5
+00:00:33,533 --> 00:00:41,733
+B pop -> D ও E Enqueue & marked | এরপর C pop হয়ে E দেখলে already visited পায়!
+
+6
+00:00:41,733 --> 00:00:48,725
+আগেই Enqueue-তে mark করায় E দুবার Queue-তে ঢুকে duplicate explosion ঘটায় না!
+
+7
+00:00:49,183 --> 00:00:57,983
+D/E থেকে F আবিষ্কৃত হলো Distance = 3 hops! Unweighted Graph-এ প্রথম পথই Shortest!
+
+8
+00:00:57,983 --> 00:01:05,287
+Adj List Time Complexity = O(V + E), Queue Space = O(V)!
+
+9
+00:01:05,750 --> 00:01:13,550
+Queue + Enqueue-Visited Rule + Unweighted Shortest Path = BFS Mastery!
+
+10
+00:01:13,550 --> 00:01:20,918
+পূর্ণাঙ্গ C Code ও BFS Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!

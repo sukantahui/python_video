@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:14,472
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 17: Eulerian vs Hamiltonian!
+
+2
+00:00:14,933 --> 00:00:30,269
+Undirected Euler: 0 Odd Nodes -> Circuit | 2 Odd Nodes -> Open Path | >2 Odd -> IMPOSSIBLE!
+
+3
+00:00:30,733 --> 00:00:44,389
+Hierholzer's Algorithm: Walk & delete edges, stuck হলে Stack-এ রেখে Sub-Cycle Splice | O(V+E)!
+
+4
+00:00:44,850 --> 00:00:57,090
+Directed Euler: in == out | Hamiltonian Path (visit every VERTEX once) = NP-Complete!
+
+5
+00:00:57,550 --> 00:01:14,038
+Euler = Every Edge Once O(V+E) | Hamilton = Every Vertex Once NP-Complete! QR Scan করুন!

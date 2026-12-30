@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:13,992
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 15: Tarjan's Bridges ও Articulation Points!
+
+2
+00:00:14,450 --> 00:00:27,530
+DFS-এ দুটি মান: Entry tin[u] ও Earliest Back-Edge Ancestor low[u] (parent edge skip)!
+
+3
+00:00:27,983 --> 00:00:42,071
+BRIDGE: low[v] > tin[u] (strict >) | Non-Root ARTICULATION POINT: low[v] >= tin[u]!
+
+4
+00:00:42,533 --> 00:00:54,677
+Root-এ children > 1 হলেই Articulation Point! Single DFS Pass Time = O(V + E)!
+
+5
+00:00:55,133 --> 00:01:09,461
+Bridge = strict > | Articulation Point = >= (Root: children > 1)! QR Scan করুন!

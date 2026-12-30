@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:13,728
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 12: Floyd-Warshall APSP!
+
+2
+00:00:14,183 --> 00:00:30,023
+DP Formula: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) via intermediate pivot k!
+
+3
+00:00:30,483 --> 00:00:43,179
+CRITICAL RULE: Pivot loop k MUST stay OUTERMOST (for k -> for i -> for j)!
+
+4
+00:00:43,633 --> 00:00:57,577
+Negative Cycle Rule: Main diagonal dist[i][i] < 0! Complexity: O(V^3) Time, O(V^2) Space!
+
+5
+00:00:58,033 --> 00:01:12,145
+Pivot k Outermost + dist[i][i] < 0 Check | সম্পূর্ণ C Code পেতে QR Scan করুন!

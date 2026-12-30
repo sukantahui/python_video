@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:16,104
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 7: Bipartite 2-Coloring!
+
+2
+00:00:16,567 --> 00:00:31,927
+Even Cycle (4-Node Square): রঙ alternate করে Blue-Amber-Blue-Amber — সম্পূর্ণ Valid Bipartite!
+
+3
+00:00:32,383 --> 00:00:45,079
+Odd Cycle (5-Node Pentagon): শেষ edge-এ দুই প্রান্তে SAME COLOR সংঘর্ষ -> Not Bipartite!
+
+4
+00:00:45,533 --> 00:00:58,973
+সব Disconnected Component check করতে হবে ও সব Tree always Bipartite | O(V+E)!
+
+5
+00:00:59,433 --> 00:01:13,761
+Even Cycle = Bipartite | যেকোনো Odd Cycle = Conflict! QR Scan করে Notes দেখুন!

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:13,656
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 11: Bellman-Ford Algorithm!
+
+2
+00:00:14,117 --> 00:00:27,749
+Rule 1: সব Edge পরপর V - 1 বার Relax করতে হয় (Simple path-এ সর্বাধিক V - 1 edges)!
+
+3
+00:00:28,200 --> 00:00:42,264
+S->A(5), S->B(2), A->B(-4): Bellman-Ford সঠিক dist[B] = 5 - 4 = 1 পায় (Dijkstra পারে না)!
+
+4
+00:00:42,717 --> 00:00:55,365
+Rule 2: Extra V-th Pass-এ আরও কমলে Negative Weight Cycle ধরে পড়ে! Time: O(V * E)!
+
+5
+00:00:55,817 --> 00:01:11,081
+V - 1 Relaxation Passes + V-th Pass Negative Cycle Alarm | QR Scan করে Notes দেখুন!

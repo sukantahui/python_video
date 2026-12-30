@@ -33,6 +33,7 @@ def setup_project_paths() -> Path:
         ROOT_DIR / "dsa" / "01_c_dsa",
         ROOT_DIR / "dsa" / "02_dsa_course",
         ROOT_DIR / "dsa" / "03_time_complexity",
+        ROOT_DIR / "dsa" / "04_graph_mastery",
         ROOT_DIR / "branding",
     ):
         s = str(folder)

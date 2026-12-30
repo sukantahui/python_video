@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:08,600
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 2: C-তে Graph Memory Representation!
+
+2
+00:00:08,600 --> 00:00:16,968
+4 vertex-এর Graph store করার 3 পদ্ধতি: Adjacency Matrix, Adjacency List ও Edge List!
+
+3
+00:00:17,433 --> 00:00:27,633
+Adjacency Matrix: V x V 2D Array! Edge থাকলে 1, না থাকলে 0 | Edge check O(1)!
+
+4
+00:00:27,633 --> 00:00:36,873
+Space লাগে O(V^2) — Sparse Graph-এ (V=10k -> 400MB!) প্রচুর memory নষ্ট হয়!
+
+5
+00:00:37,333 --> 00:00:47,133
+Adjacency List: প্রতিটি vertex-এর Linked List-এ শুধু actual neighbors থাকে!
+
+6
+00:00:47,133 --> 00:00:56,245
+Space মাত্র O(V + E) — তাই BFS, DFS ও Dijkstra-র জন্য Fastest ও Best Choice!
+
+7
+00:00:56,700 --> 00:01:05,300
+Edge List: struct Edge {u, v, w}-এর flat array! Space মাত্র O(E)!
+
+8
+00:01:05,300 --> 00:01:13,044
+সব edge weight-এ sort করার দরকার হলে Kruskal ও Bellman-Ford-এ এটিই Best!
+
+9
+00:01:13,500 --> 00:01:21,700
+Dense -> Matrix | BFS/DFS/Dijkstra -> Adj List | Kruskal/Bellman -> Edge List!
+
+10
+00:01:21,700 --> 00:01:28,908
+পূর্ণাঙ্গ C Code ও Visual Lab পেতে QR Scan বা codernaccotax.co.in দেখুন!

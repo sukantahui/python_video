@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:17,184
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 10: Dijkstra's Algorithm (w >= 0)!
+
+2
+00:00:17,650 --> 00:00:30,754
+Min-Heap: S(0) -> A(4), B(2) আপডেট করে সবচেয়ে ছোট B(2) pop হয়!
+
+3
+00:00:31,217 --> 00:00:47,657
+Edge Relaxation: dist[u] + w < dist[v] => B(2)+1 = 3 < 4 => A আপডেট হয়ে 3 হয়!
+
+4
+00:00:48,117 --> 00:01:03,933
+Negative Edge Trap: Popped B locked থাকায় -4 কাজ করে না! Time: O((V + E) log V)!
+
+5
+00:01:04,383 --> 00:01:20,967
+Min-Heap + Non-Negative Weights + Greedy Relaxation = Dijkstra! QR Scan করুন!

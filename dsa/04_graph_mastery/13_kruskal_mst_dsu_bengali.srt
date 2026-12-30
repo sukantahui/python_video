@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:15,864
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 13: Kruskal's MST!
+
+2
+00:00:16,317 --> 00:00:27,405
+Edge-Centric Greedy: সব edge ছোট থেকে বড় weight-এ sort করতে লাগে O(E log E)!
+
+3
+00:00:27,867 --> 00:00:44,739
+DSU Cycle Guard: find(u) != find(v) হলে যুক্ত করো | S-A (w=4) Same Root -> REJECT!
+
+4
+00:00:45,200 --> 00:00:59,000
+V - 1 = 5 edges (A-B:1, S-B:2, C-D:2, D-T:3, A-C:5) পূর্ণ => Min Cost = 13!
+
+5
+00:00:59,467 --> 00:01:15,523
+Sort Edges + DSU Cycle Check + Stop at V - 1 = Kruskal MST! QR Scan করুন!

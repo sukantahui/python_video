@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:11,592
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 6: Cycle Detection Rules!
+
+2
+00:00:12,050 --> 00:00:24,722
+Undirected Cycle Check: parent skip করে অন্য visited neighbor পেলেই Cycle!
+
+3
+00:00:25,183 --> 00:00:37,447
+Directed Diamond DAG (A->B->D & A->C->D): D আগে BLACK হওয়ায় এটি Cycle নয়!
+
+4
+00:00:37,900 --> 00:00:51,316
+Directed 3-Color DFS (WHITE/GRAY/BLACK): Active GRAY ancestor ছুঁলেই Cycle | O(V+E)!
+
+5
+00:00:51,767 --> 00:01:05,567
+Undirected: v != parent | Directed: color[v] == GRAY! QR Scan করে Notes দেখুন!

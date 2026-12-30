@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:16,776
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 8: Topological Sort (DAG Only)!
+
+2
+00:00:17,233 --> 00:00:29,953
+Kahn's Algorithm: প্রথমে সব vertex-এর in-degree গুনতে হয়; in-degree = 0 হলে Queue-তে Push!
+
+3
+00:00:30,417 --> 00:00:45,633
+A pop -> C(1->0), D(2->1) | এরপর B, C, D, E বেরিয়ে linear O(V + E) Topo Order তৈরি!
+
+4
+00:00:46,083 --> 00:01:00,387
+Cycle থাকলে in-degree 0 হয় না => count < V মানেই Cycle! DFS post-order stack-এও করা যায়!
+
+5
+00:01:00,850 --> 00:01:15,970
+DAG Only + Kahn's inDegree == 0 Rule | Notes ও Visualizer পেতে QR Scan করুন!

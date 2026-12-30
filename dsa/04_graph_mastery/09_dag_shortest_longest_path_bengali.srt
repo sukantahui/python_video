@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:17,112
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 9: Shortest & Longest Path in a DAG!
+
+2
+00:00:17,567 --> 00:00:32,087
+Topological Order-এ এক-পাস relax করলে -1 বা -2 এর মতো Negative Edge-ও O(V + E)-তে মিলে!
+
+3
+00:00:32,550 --> 00:00:48,006
+সাধারণ Graph-এ Longest Path NP-Hard, কিন্তু DAG-তে max() বা -w দিয়ে O(V + E)-তে Critical Path বের হয়!
+
+4
+00:00:48,467 --> 00:01:04,811
+B থেকে Shortest Path B->C->E->F = 3 | Longest Critical Path B->C->D->F = 10! Time: O(V+E)!
+
+5
+00:01:05,267 --> 00:01:21,203
+DAG-তে Topological Relaxation সবসময় Dijkstra ও Bellman-Ford-এর চেয়ে Faster! QR Scan করুন!
