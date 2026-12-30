@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:12,454
+Coder & AccoTax-এ স্বাগতম! Complexity Part 7: Recursion Tree & Master Theorem!
+
+2
+00:00:12,454 --> 00:00:28,056
+Recursive code থেকে প্রথমে Recurrence Relation বানান: T(N) = a*T(N/b) + f(N).
+
+3
+00:00:28,517 --> 00:00:45,641
+Linear Recursion: T(N) = T(N-1) + O(1) -> single branch, total O(N)!
+
+4
+00:00:45,641 --> 00:01:07,493
+Branching Recursion (Fib): T(N) = T(N-1) + T(N-2) + O(1) -> O(2^N) Exponential!
+
+5
+00:01:07,950 --> 00:01:26,923
+Merge Sort Tree: T(N) = 2T(N/2) + O(N) -> Every level sums to exactly N!
+
+6
+00:01:26,923 --> 00:01:43,158
+Total levels = log2(N), each level costs N -> Total Time = O(N log N)!
+
+7
+00:01:43,617 --> 00:01:59,671
+Master Theorem: T(N) = aT(N/b) + O(N^d) | Critical exponent = log_b(a)!
+
+8
+00:01:59,671 --> 00:02:17,476
+Case 1 (d < log_b a): O(N^log_b a) | Case 2 (d == log_b a): O(N^d log N)!
+
+9
+00:02:17,476 --> 00:02:30,249
+Case 3 (d > log_b a): Root dominates -> Theta(f(N))!
+
+10
+00:02:30,700 --> 00:02:51,619
+Quick Drills: Binary Search = O(log N) | Strassen Matrix Mult = O(N^2.81)!
+
+11
+00:02:51,619 --> 00:03:03,292
+Recursion Tree notes ও Quiz-এর জন্য QR Scan বা codernaccotax.co.in দেখুন!
