@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:09,470
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Two Pointers ও Sliding Window.
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Two Pointers ও Sliding Window.
 
 2
 00:00:09,470 --> 00:00:29,088
