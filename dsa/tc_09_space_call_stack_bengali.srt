@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:14,108
+Coder & AccoTax-এ স্বাগতম! Complexity Part 9: Space & Call Stack!
+
+2
+00:00:14,108 --> 00:00:32,568
+Total Space (Input + Extra) vs Auxiliary Space (শুধু Extra Temporary Memory)!
+
+3
+00:00:33,033 --> 00:00:50,060
+Array Reverse: Copy => Aux O(N) | 2-Pointer swap => Aux O(1) In-Place!
+
+4
+00:00:50,060 --> 00:01:00,417
+2D N x N Matrix তৈরি করলে Auxiliary Space হয় O(N^2)!
+
+5
+00:01:00,883 --> 00:01:15,478
+Recursion Trap: কোনো array না নিলেও Call Stack-এ stack frame জমা হয়!
+
+6
+00:01:15,478 --> 00:01:29,227
+Linear Factorial / DFS = O(N) Stack Space | Recursive Binary Search = O(log N)!
+
+7
+00:01:29,683 --> 00:01:47,197
+Fib Trick: Time O(2^N), কিন্তু একবারে এক path stack-এ থাকে => Space মাত্র O(N)!
+
+8
+00:01:47,197 --> 00:02:05,419
+Merge Sort = O(N) Aux Array | Quick Sort In-Place = O(log N) Average Stack!
+
+9
+00:02:05,883 --> 00:02:22,910
+RAM Math: 1M ints ≈ 4 MB | 10^5 recursive depth-এ Stack Overflow হতে পারে!
+
+10
+00:02:22,910 --> 00:02:33,027
+Space Complexity Chart-এর জন্য QR Scan বা codernaccotax.co.in দেখুন!
