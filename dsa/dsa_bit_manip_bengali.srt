@@ -1,55 +1,55 @@
 1
-00:00:00,000 --> 00:00:20,754
-Coder & AccoTax-এ স্বাগতম! আজ শিখব Bit Manipulation — O(1) CPU Tricks।
+00:00:00,000 --> 00:00:20,178
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Bit Manipulation — O(1) CPU Tricks।
 
 2
-00:00:20,754 --> 00:00:32,332
+00:00:20,178 --> 00:00:31,435
 Bitwise (&, |, ^, ~, <<, >>) & Two's Complement (-N = ~N+1): <<1 = *2, >>1 = /2!
 
 3
-00:00:32,332 --> 00:00:43,248
+00:00:31,435 --> 00:00:42,048
 XOR Magic (a^a=0, a^0=a): [4,1,2,1,2] => Unique = 4 | Time O(n), Space O(1)!
 
 4
-00:00:43,700 --> 00:00:59,608
+00:00:42,500 --> 00:00:58,408
 K-th Bit O(1) Formulas (mask = 1<<k): Check (n>>k)&1, Set n|mask!
 
 5
-00:00:59,608 --> 00:01:07,081
+00:00:58,408 --> 00:01:05,881
 Clear n & ~mask | Toggle n ^ mask (Bit manipulation at hardware speed)!
 
 6
-00:01:07,081 --> 00:01:16,676
+00:01:05,881 --> 00:01:15,476
 Example n=10 (1010): Set bit 0 => 11 (1011) | Clear bit 3 => 3 (0011)!
 
 7
-00:01:17,133 --> 00:01:33,897
+00:01:15,933 --> 00:01:32,697
 Kernighan Trick: n&(n-1) clears lowest set bit | Pow2: n>0 && !(n&(n-1))!
 
 8
-00:01:33,897 --> 00:01:50,263
+00:01:32,697 --> 00:01:49,063
 n=12 (1100): 12&11=8 (1000) -> 8&7=0 => Popcount=2 in 2 steps (not 32)!
 
 9
-00:01:50,263 --> 00:01:55,077
+00:01:49,063 --> 00:01:53,877
 Lowest Set Bit for Fenwick BIT: n & (-n) isolates rightmost 1 bit!
 
 10
-00:01:55,533 --> 00:02:12,142
+00:01:54,333 --> 00:02:10,942
 Bitmask Subsets: 0 to (2^n - 1) integers encode every subset uniquely!
 
 11
-00:02:12,142 --> 00:02:20,198
+00:02:10,942 --> 00:02:18,998
 {A, B, C} -> 8 Masks (0..7): Mask 5 (101) picks bits 0 & 2 => {A, C}!
 
 12
-00:02:20,198 --> 00:02:28,533
+00:02:18,998 --> 00:02:27,333
 Iterative loop 0..(1<<n)-1 => All subsets in O(n * 2^n) without recursion!
 
 13
-00:02:29,000 --> 00:02:43,595
+00:02:27,800 --> 00:02:42,395
 Summary: XOR Unique | (1<<k) Ops | Kernighan n&(n-1) | Bitmask 0..(1<<n)-1!
 
 14
-00:02:43,595 --> 00:02:52,712
+00:02:42,395 --> 00:02:51,512
 পূর্ণাঙ্গ C কোড ও Bitwise Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!
