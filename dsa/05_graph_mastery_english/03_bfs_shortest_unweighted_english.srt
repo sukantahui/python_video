@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:11,200
+Welcome to Coder & AccoTax! Graph Mastery Part 3: Step-by-Step BFS Traversal.
+
+2
+00:00:11,200 --> 00:00:36,528
+Like ripples on a pond, BFS expands level by level using a FIFO Queue.
+
+3
+00:00:36,983 --> 00:00:51,783
+Step 1 (Init): visited[]=0, dist[]=INF, parent[]=-1 for all vertices.
+
+4
+00:00:51,783 --> 00:01:08,423
+Source A: mark vis[A]=1, dist[A]=0, and enqueue A -> Queue: [ A ].
+
+5
+00:01:08,883 --> 00:01:27,083
+Step 2: Pop A from Front -> Order: [ A ]. Inspect neighbors B and C.
+
+6
+00:01:27,083 --> 00:01:53,307
+Enqueue B & C with vis=1, dist=1, par=A ON ENQUEUE -> Queue: [ B, C ].
+
+7
+00:01:53,767 --> 00:02:13,367
+Step 3: Pop B -> Order: [ A, B ]. Neighbor A is already visited -> Skip!
+
+8
+00:02:13,367 --> 00:02:40,495
+Enqueue D & E with vis=1, dist=2, par=B -> Queue: [ C, D, E ].
+
+9
+00:02:40,950 --> 00:03:02,950
+Step 4: Pop C -> Order: [ A, B, C ]. C sees vis[E]==1 (set by B) -> Skip E!
+
+10
+00:03:02,950 --> 00:03:19,278
+Why mark ON ENQUEUE? Marking on pop causes duplicate pushes and queue overflow!
+
+11
+00:03:19,733 --> 00:03:38,933
+Step 5: Pop D -> Order: [A,B,C,D], Enqueue F (dist=3, par=D).
+
+12
+00:03:38,933 --> 00:04:04,229
+Steps 6 & 7: Pop E (all visited), Pop F -> Queue Empty, Order: A B C D E F.
+
+13
+00:04:04,683 --> 00:04:24,683
+FIFO Queue guarantees 1-hop finish before 2-hop -> first visit is Shortest Path!
+
+14
+00:04:24,683 --> 00:04:41,835
+Backtrack par[] (F <- D <- B <- A): Shortest Path A -> B -> D -> F = 3 Hops!
+
+15
+00:04:42,300 --> 00:05:08,500
+Complexity: V pushes + <=2E edge checks => Time O(V+E), Space O(V).
+
+16
+00:05:08,500 --> 00:05:20,796
+Scan QR or visit codernaccotax.co.in for complete C Code & the BFS Studio!
