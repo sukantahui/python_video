@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:08,200
+Welcome to Coder & AccoTax! Graph Mastery Part 11: Bellman-Ford Algorithm.
+
+2
+00:00:08,200 --> 00:00:16,608
+Handles negative weights safely & detects negative cycles!
+
+3
+00:00:17,067 --> 00:00:37,587
+Rule 1: Relax ALL E edges across (V - 1) full passes with dist[u] != INF!
+
+4
+00:00:38,050 --> 00:00:58,810
+S->A(5), S->B(2), A->B(-4): Bellman-Ford finds exact dist[B] = 5 - 4 = 1!
+
+5
+00:00:59,267 --> 00:01:21,203
+Rule 2: Extra V-th Pass detects Negative Cycle (2 + 1 - 6 = -3) | Time: O(V * E)!
+
+6
+00:01:21,667 --> 00:01:32,167
+Recap: V - 1 Relaxation Passes + V-th Pass Negative Cycle Alarm in O(V * E).
+
+7
+00:01:32,167 --> 00:01:42,859
+Scan QR or visit codernaccotax.co.in for full C code & the Bellman-Ford Lab!
