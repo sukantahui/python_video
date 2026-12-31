@@ -36,6 +36,7 @@ def setup_project_paths() -> Path:
         ROOT_DIR / "dsa" / "04_graph_mastery",
         ROOT_DIR / "dsa" / "05_graph_mastery_english",
         ROOT_DIR / "branding",
+        ROOT_DIR / "greetings",
     ):
         s = str(folder)
         if s not in sys.path:

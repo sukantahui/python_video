@@ -13,7 +13,7 @@ from common.project_paths import setup_project_paths
 
 ROOT_DIR = setup_project_paths()
 
-CATEGORY_FOLDERS = ("dsa", "digital_electronics", "excel", "javascript", "branding", "basics")
+CATEGORY_FOLDERS = ("dsa", "digital_electronics", "excel", "javascript", "branding", "greetings", "basics")
 
 
 def link_or_copy(src: Path, dst: Path) -> None:
