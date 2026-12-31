@@ -1,0 +1,47 @@
+1
+00:00:01,650 --> 00:00:08,700
+async/await & Parallel Concurrency Patterns!
+
+2
+00:00:08,700 --> 00:00:13,450
+async always wraps its return value inside a Promise.
+
+3
+00:00:13,450 --> 00:00:24,234
+await pauses ONLY that function — never the main thread!
+
+4
+00:00:24,700 --> 00:00:37,150
+Trap #1: accidental sequential waterfalls (255ms total)!
+
+5
+00:00:37,150 --> 00:00:42,500
+Fire independent tasks together with Promise.all()!
+
+6
+00:00:42,500 --> 00:00:49,276
+Both run concurrently — 122ms total (2x faster!)
+
+7
+00:00:49,733 --> 00:01:01,183
+Trap #2: plain return inside try/catch bypasses catch!
+
+8
+00:01:01,183 --> 00:01:12,269
+Use return await so the rejection is caught locally.
+
+9
+00:01:12,733 --> 00:01:24,483
+Trap #3: NEVER pass an async callback to .forEach()!
+
+10
+00:01:24,483 --> 00:01:34,141
+Use for...of for sequential, or Promise.all(map) for parallel.
+
+11
+00:01:34,600 --> 00:01:46,400
+Golden Rule: Promise.all, return await in try, no async forEach.
+
+12
+00:01:46,400 --> 00:02:01,048
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Fetch API
