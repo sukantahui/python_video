@@ -1,0 +1,51 @@
+1
+00:00:01,650 --> 00:00:06,500
+Segment 5: DOM Manipulation & Browser APIs!
+
+2
+00:00:06,500 --> 00:00:14,480
+HTML parses into a live tree of JS objects called the DOM.
+
+3
+00:00:14,480 --> 00:00:25,002
+Tags become Element nodes; text becomes Text nodes.
+
+4
+00:00:25,467 --> 00:00:39,247
+querySelectorAll() returns a STATIC NodeList snapshot.
+
+5
+00:00:39,247 --> 00:00:47,797
+getElementsByClassName() returns a LIVE HTMLCollection!
+
+6
+00:00:47,797 --> 00:00:51,603
+Live collections mutate mid-loop (infinite loop hazard).
+
+7
+00:00:52,067 --> 00:00:59,097
+Security rule: NEVER pass user input to innerHTML!
+
+8
+00:00:59,097 --> 00:01:06,547
+innerHTML parses tags & scripts -> XSS attack vector!
+
+9
+00:01:06,547 --> 00:01:15,563
+Use textContent — safe pure text & faster (no HTML parser).
+
+10
+00:01:16,017 --> 00:01:25,997
+Appending 100 nodes inside a loop causes repeated layout work.
+
+11
+00:01:25,997 --> 00:01:35,409
+Build off-screen in DocumentFragment, then append ONCE!
+
+12
+00:01:35,867 --> 00:01:49,697
+Golden Rule: querySelectorAll, textContent, DocumentFragment.
+
+13
+00:01:49,697 --> 00:02:04,787
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Events!
