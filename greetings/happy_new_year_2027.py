@@ -11,7 +11,12 @@ ROOT_DIR = setup_project_paths()
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from manim import *
-from new_year_music import generate_new_year_music
+from new_year_music import generate_coder_new_year_music
+from logo_animation import RADII_ASC, compute_logo_circles
+from logo_assemble import INNER_GLOW, OUTER_BLUE
+
+DIGITS_CENTER_Y_PX = 345.0
+FIB_GRADIENT_STEPS = 28
 
 CANVAS_W = 1920
 CANVAS_H = 1080
@@ -198,13 +203,50 @@ def make_circular_logo(logo_path: Path, size_px: int = 180) -> np.ndarray:
     return np.clip(arr, 0, 255).astype(np.uint8)
 
 
+def make_shaded_circle_fast(
+    radius: float,
+    center: np.ndarray,
+    z_index: int = 10,
+    stroke_width: float = 1.3,
+    stroke_opacity: float = 0.85,
+) -> VGroup:
+    """Create a Fibonacci logo circle with smooth navy-to-silver radial shading."""
+    layers = VGroup()
+    for step in range(FIB_GRADIENT_STEPS):
+        t = step / (FIB_GRADIENT_STEPS - 1)
+        frac = 1.0 - t * 0.95
+        color = interpolate_color(OUTER_BLUE, INNER_GLOW, t**1.35)
+        ring = Circle(
+            radius=radius * frac,
+            color=color,
+            fill_color=color,
+            fill_opacity=1.0,
+            stroke_width=0,
+        ).move_to(center)
+        ring.set_z_index(z_index)
+        layers.add(ring)
+
+    border = Circle(
+        radius=radius,
+        color=WHITE,
+        fill_opacity=0.0,
+        stroke_width=stroke_width,
+        stroke_opacity=stroke_opacity,
+    ).move_to(center)
+    border.set_z_index(z_index)
+
+    group = VGroup(layers, border)
+    group.set_z_index(z_index)
+    return group
+
+
 class HappyNewYear2027(Scene):
     def construct(self):
         self.camera.background_color = "#050816"
         root = ROOT_DIR
-        music_path = generate_new_year_music(
-            root / "media" / "audio" / "happy_new_year_2027.wav",
-            duration=16.0,
+        music_path = generate_coder_new_year_music(
+            root / "media" / "audio" / "happy_new_year_2027_coder.wav",
+            duration=21.0,
         )
         self.add_sound(str(music_path))
 
@@ -215,8 +257,7 @@ class HappyNewYear2027(Scene):
         for i in range(52):
             sx_u = float(star_rng.uniform(-6.8, 6.8))
             sy_u = float(star_rng.uniform(-3.75, 3.75))
-            # Keep central typography box calm
-            if -3.6 < sx_u < 3.6 and -2.1 < sy_u < 2.6:
+            if -3.8 < sx_u < 3.8 and -2.3 < sy_u < 2.8:
                 continue
             r_dot = float(star_rng.uniform(0.014, 0.036))
             op = float(star_rng.uniform(0.28, 0.82))
@@ -232,14 +273,13 @@ class HappyNewYear2027(Scene):
 
         # Sample dense hexagonal dots for "2026" and "2027"
         rng = np.random.default_rng(20262027)
-        x6_raw, y6_raw = sample_text_dots("2026", font_size_px=330, center_y_px=375.0, hex_dx=HEX_DX)
-        x7_raw, y7_raw = sample_text_dots("2027", font_size_px=330, center_y_px=375.0, hex_dx=HEX_DX)
+        x6_raw, y6_raw = sample_text_dots("2026", font_size_px=325, center_y_px=DIGITS_CENTER_Y_PX, hex_dx=HEX_DX)
+        x7_raw, y7_raw = sample_text_dots("2027", font_size_px=325, center_y_px=DIGITS_CENTER_Y_PX, hex_dx=HEX_DX)
 
         count = max(len(x6_raw), len(x7_raw))
         sx, sy = _pad_to_count(x6_raw, y6_raw, count, rng)
         tx_base, ty_base = _pad_to_count(x7_raw, y7_raw, count, rng)
 
-        # Shuffle target pairing so scattered dots stream across all digits organically
         perm = rng.permutation(count)
         tx = tx_base[perm]
         ty = ty_base[perm]
@@ -261,18 +301,15 @@ class HappyNewYear2027(Scene):
         )
         rgb_scatter = scatter_palette[rng.integers(0, len(scatter_palette), size=count)]
 
-        # Precompute cosmic scatter vector & galactic swirl per dot (uniform 2D disk distribution)
-        cx, cy = CANVAS_W / 2.0, 375.0
+        cx, cy = CANVAS_W / 2.0, DIGITS_CENTER_Y_PX
         base_theta = np.arctan2(sy - cy, sx - cx) + rng.uniform(-1.05, 1.05, size=count)
         rad_u = np.sqrt(rng.uniform(0.02, 1.0, size=count))
         burst_vx = np.cos(base_theta) * (760.0 * rad_u)
         burst_vy = np.sin(base_theta) * (410.0 * rad_u)
         swirl_angle = rng.uniform(0.65, 1.55, size=count) * rng.choice([-1.0, 1.0], size=count)
 
-        # Left-to-right staggered assembly into "2027"
         tx_norm = np.clip((tx - tx.min()) / max(1.0, tx.max() - tx.min()), 0.0, 1.0)
         delays = np.clip(0.24 * tx_norm + rng.uniform(0.0, 0.14, size=count), 0.0, 0.38)
-
         kernel = build_dot_kernel(DOT_RADIUS_PX)
 
         def render_morph(alpha: float) -> np.ndarray:
@@ -282,7 +319,6 @@ class HappyNewYear2027(Scene):
             bx = (1.0 - e_t) * sx + e_t * tx
             by = (1.0 - e_t) * sy + e_t * ty
 
-            # Smooth bell burst peaking around alpha = 0.40, exact 0 at alpha = 0 and alpha = 1
             tau = float(alpha) ** 0.78
             w_sc = float(np.sin(np.pi * tau) ** 1.12)
 
@@ -325,7 +361,7 @@ class HappyNewYear2027(Scene):
             font_size=22,
             color="#98A6C7",
             weight=MEDIUM,
-        ).move_to(np.array([0.0, 2.55, 0.0]))
+        ).move_to(np.array([0.0, 2.75, 0.0]))
         farewell_label.set_z_index(4)
 
         # Act 1 (0.0 - 1.8s): Glowing dotted "2026" appears & holds
@@ -338,7 +374,7 @@ class HappyNewYear2027(Scene):
         self.wait(0.9)
 
         # Act 2 & Act 3 (1.8 - 7.8s): Midnight shockwave, "2026" scatters into cosmic dot galaxy, reforms into "2027"
-        digits_center = np.array([0.0, (CANVAS_H / 2.0 - 375.0) / (CANVAS_H / config.frame_height), 0.0])
+        digits_center = np.array([0.0, (CANVAS_H / 2.0 - DIGITS_CENTER_Y_PX) / (CANVAS_H / config.frame_height), 0.0])
         shockwave = Circle(radius=0.35, color="#4CC9F0", stroke_width=3.5, stroke_opacity=0.85).move_to(digits_center)
         shockwave.set_z_index(2)
 
@@ -373,7 +409,7 @@ class HappyNewYear2027(Scene):
             font_size=21,
             color="#FFD166",
             weight=BOLD,
-        ).move_to(np.array([0.0, 2.55, 0.0]))
+        ).move_to(np.array([0.0, 2.75, 0.0]))
         welcome_tag.set_z_index(4)
 
         self.play(
@@ -382,16 +418,17 @@ class HappyNewYear2027(Scene):
             run_time=0.6,
             rate_func=smooth,
         )
+        self.remove(bloom_ring)
 
-        happy_txt = Text("HAPPY", font_size=54, color="#FFF3B0", weight=BOLD)
-        new_txt = Text("NEW", font_size=54, color="#FFD166", weight=BOLD)
-        year_txt = Text("YEAR", font_size=54, color="#4CC9F0", weight=BOLD)
-        banner = VGroup(happy_txt, new_txt, year_txt).arrange(RIGHT, buff=0.34).move_to(np.array([0.0, -0.58, 0.0]))
+        happy_txt = Text("HAPPY", font_size=52, color="#FFF3B0", weight=BOLD)
+        new_txt = Text("NEW", font_size=52, color="#FFD166", weight=BOLD)
+        year_txt = Text("YEAR", font_size=52, color="#4CC9F0", weight=BOLD)
+        banner = VGroup(happy_txt, new_txt, year_txt).arrange(RIGHT, buff=0.34).move_to(np.array([0.0, -0.32, 0.0]))
         banner.set_z_index(4)
 
-        divider_left = Line(np.array([-3.3, -1.18, 0.0]), np.array([-0.26, -1.18, 0.0]), color="#FFD166", stroke_width=2.0, stroke_opacity=0.75)
-        divider_right = Line(np.array([0.26, -1.18, 0.0]), np.array([3.3, -1.18, 0.0]), color="#FFD166", stroke_width=2.0, stroke_opacity=0.75)
-        divider_star = Star(n=4, outer_radius=0.14, inner_radius=0.05, color="#FFD166", fill_color="#FFD166", fill_opacity=0.95, stroke_width=0).move_to(np.array([0.0, -1.18, 0.0]))
+        divider_left = Line(np.array([-3.3, -0.90, 0.0]), np.array([-0.26, -0.90, 0.0]), color="#FFD166", stroke_width=2.0, stroke_opacity=0.75)
+        divider_right = Line(np.array([0.26, -0.90, 0.0]), np.array([3.3, -0.90, 0.0]), color="#FFD166", stroke_width=2.0, stroke_opacity=0.75)
+        divider_star = Star(n=4, outer_radius=0.14, inner_radius=0.05, color="#FFD166", fill_color="#FFD166", fill_opacity=0.95, stroke_width=0).move_to(np.array([0.0, -0.90, 0.0]))
         divider = VGroup(divider_left, divider_star, divider_right).set_z_index(4)
 
         all_letters = VGroup(*happy_txt, *new_txt, *year_txt)
@@ -404,71 +441,141 @@ class HappyNewYear2027(Scene):
             rate_func=smooth,
         )
 
-        # Flanking fireworks blossom in upper-left & upper-right sky
-        fw_left = make_firework(np.array([-4.95, 1.45, 0.0]), radius=1.18, primary_color="#FFD166", secondary_color="#FF5D8F", n_rays=18)
-        fw_right = make_firework(np.array([4.95, 1.55, 0.0]), radius=1.15, primary_color="#4CC9F0", secondary_color="#FFF3B0", n_rays=18)
-        fw_top_l = make_firework(np.array([-5.75, -0.35, 0.0]), radius=0.68, primary_color="#C8B6FF", secondary_color="#FFD166", n_rays=12)
-        fw_top_r = make_firework(np.array([5.75, -0.35, 0.0]), radius=0.68, primary_color="#FF9F1C", secondary_color="#E0FBFC", n_rays=12)
-        fireworks = VGroup(fw_left, fw_right, fw_top_l, fw_top_r).set_z_index(2)
+        # Flanking dotted firework blossoms
+        fw_left = make_firework(np.array([-4.95, 1.60, 0.0]), radius=1.15, primary_color="#FFD166", secondary_color="#FF5D8F", n_rays=16)
+        fw_right = make_firework(np.array([4.95, 1.65, 0.0]), radius=1.12, primary_color="#4CC9F0", secondary_color="#FFF3B0", n_rays=16)
+        fw_low_l = make_firework(np.array([-5.75, -0.25, 0.0]), radius=0.66, primary_color="#C8B6FF", secondary_color="#FFD166", n_rays=12)
+        fw_low_r = make_firework(np.array([5.75, -0.25, 0.0]), radius=0.66, primary_color="#FF9F1C", secondary_color="#E0FBFC", n_rays=12)
+        fireworks = VGroup(fw_left, fw_right, fw_low_l, fw_low_r).set_z_index(2)
 
         self.play(
             LaggedStart(
                 GrowFromCenter(fw_left),
                 GrowFromCenter(fw_right),
-                GrowFromCenter(fw_top_l),
-                GrowFromCenter(fw_top_r),
+                GrowFromCenter(fw_low_l),
+                GrowFromCenter(fw_low_r),
                 lag_ratio=0.16,
             ),
             run_time=1.4,
             rate_func=smooth,
         )
 
-        # Act 5 (11.4 - 14.0s): Warm wish line + Coder & AccoTax branded footer
+        # Act 5 (11.4 - 18.8s): Wish line + Coder & AccoTax Fibonacci Logo Assemble inside footer showcase
         wishes_line = Text(
             "Wishing You a Year of Joy, Creativity, Code & Success",
-            font_size=27,
+            font_size=25,
             color="#DCE6F8",
-        ).move_to(np.array([0.0, -1.78, 0.0]))
+        ).move_to(np.array([0.0, -1.46, 0.0]))
         wishes_line.set_z_index(4)
 
-        self.play(FadeIn(wishes_line, shift=UP * 0.14), run_time=1.2, rate_func=smooth)
-
-        logo_arr = make_circular_logo(root / "assets" / "coder_accotax_logo.png", size_px=160)
-        logo_mob = ImageMobject(logo_arr).scale_to_fit_height(0.62)
-        logo_ring = Circle(radius=0.33, color="#FFD166", stroke_width=2.0, stroke_opacity=0.85)
-        logo_badge = Group(logo_ring, logo_mob)
-        logo_mob.move_to(logo_ring.get_center())
-
-        brand_text = Text(
-            "Warm Wishes from Coder & AccoTax   •   www.codernaccotax.co.in",
-            font_size=21,
-            color="#B8C7E0",
-        )
-        footer_content = Group(logo_badge, brand_text).arrange(RIGHT, buff=0.28)
-        footer_pill = RoundedRectangle(
-            corner_radius=0.38,
-            width=footer_content.width + 0.72,
-            height=0.86,
+        footer_y = -2.76
+        footer_card = RoundedRectangle(
+            corner_radius=0.35,
+            width=10.6,
+            height=1.74,
             color="#FFD166",
-            fill_color="#0B132B",
-            fill_opacity=0.82,
-            stroke_width=1.4,
-            stroke_opacity=0.45,
+            fill_color="#0A1228",
+            fill_opacity=0.84,
+            stroke_width=1.6,
+            stroke_opacity=0.48,
+        ).move_to(np.array([0.0, footer_y, 0.0]))
+        footer_card.set_z_index(4)
+
+        self.play(
+            FadeIn(wishes_line, shift=UP * 0.14),
+            FadeIn(footer_card, shift=UP * 0.14),
+            run_time=1.2,
+            rate_func=smooth,
         )
-        footer_group = Group(footer_pill, footer_content).move_to(np.array([0.0, -2.85, 0.0]))
-        footer_content.move_to(footer_pill.get_center())
-        footer_group.set_z_index(4)
 
-        self.play(FadeIn(footer_group, shift=UP * 0.16), run_time=1.4, rate_func=smooth)
+        # Prepare final text column & exact centered logo position inside footer_card
+        from_label = Text("WARM WISHES FROM", font_size=16, color="#9FB2D4", weight=BOLD)
+        brand_title = Text("CODER & ACCOTAX", font_size=30, color="#FFD166", weight=BOLD)
+        site_line = Text("www.codernaccotax.co.in", font_size=21, color="#FFF3B0")
+        text_col = VGroup(from_label, brand_title, site_line).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
 
-        # Act 6 (14.0 - 16.0s): Gentle celebratory shimmer & calm hold
+        target_logo_r = 0.70
+        target_scale = target_logo_r / 21.0
+        placeholder_logo = Circle(radius=target_logo_r)
+        centered_pair = Group(placeholder_logo, text_col).arrange(RIGHT, buff=0.52).move_to(footer_card.get_center())
+        logo_target_center = placeholder_logo.get_center()
+        text_col.set_z_index(12)
+
+        # Stage 5B (12.6 - 14.2s): 8 shaded Fibonacci circles appear in ascending horizontal lineup across card
+        logo_specs = compute_logo_circles()
+        total = len(logo_specs)
+        lineup_scale = 0.031
+        temp_row = VGroup(*[Circle(radius=r * lineup_scale) for r, _ in logo_specs]).arrange(RIGHT, buff=0.22).move_to(footer_card.get_center())
+
+        lineup_groups: list[VGroup] = []
+        for idx, (radius, _) in enumerate(logo_specs):
+            z_idx = 10 + (total - 1 - idx)
+            shaded = make_shaded_circle_fast(
+                radius=radius * lineup_scale,
+                center=temp_row[idx].get_center(),
+                z_index=z_idx,
+                stroke_width=1.2,
+            )
+            lineup_groups.append(shaded)
+
+        lineup_anims = [
+            AnimationGroup(
+                Create(shaded[1]),
+                FadeIn(shaded[0], rate_func=rush_into),
+                lag_ratio=0.18,
+            )
+            for shaded in lineup_groups
+        ]
+        self.play(LaggedStart(*lineup_anims, lag_ratio=0.16), run_time=1.6)
+
+        # Stage 5C (14.2 - 17.4s): Swirl Fibonacci circles (21 down to 1) along curved arcs into spiral logo
+        assemble_anims = []
+        for idx in range(total - 1, -1, -1):
+            radius, center = logo_specs[idx]
+            z_idx = 10 + (total - 1 - idx)
+            target_circle = make_shaded_circle_fast(
+                radius=radius * target_scale,
+                center=logo_target_center + center * target_scale,
+                z_index=z_idx,
+                stroke_width=1.3,
+            )
+            assemble_anims.append(
+                Transform(
+                    lineup_groups[idx],
+                    target_circle,
+                    path_arc=PI / 2,
+                    rate_func=smooth,
+                )
+            )
+        self.play(LaggedStart(*assemble_anims, lag_ratio=0.18), run_time=3.2)
+
+        # Stage 5D (17.4 - 18.8s): Golden rim around assembled spiral + Coder & AccoTax brand reveal
+        assembled_logo = VGroup(*lineup_groups)
+        gold_rim = Circle(
+            radius=target_logo_r + 0.04,
+            color="#FFD166",
+            stroke_width=2.0,
+            stroke_opacity=0.85,
+        ).move_to(logo_target_center)
+        gold_rim.set_z_index(18)
+
+        self.play(
+            Create(gold_rim),
+            FadeIn(text_col, shift=LEFT * 0.22),
+            run_time=1.4,
+            rate_func=smooth,
+        )
+
+        # Act 6 (18.8 - 21.0s): Gentle celebratory shimmer & calm hold
         self.play(
             fireworks.animate.scale(1.07),
             divider_star.animate.scale(1.35),
+            assembled_logo.animate.scale(1.04),
+            gold_rim.animate.scale(1.04),
             run_time=1.0,
             rate_func=there_and_back,
         )
-        self.wait(1.0)
+        self.wait(1.2)
 
 
 if __name__ == "__main__":
