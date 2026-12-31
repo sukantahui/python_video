@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:12,000
+Welcome to Coder & AccoTax! Graph Mastery Part 4: DFS, Timestamps & 4 Edge Types.
+
+2
+00:00:12,000 --> 00:00:33,000
+LIFO Call Stack plunges deep before backtracking | WHITE -> GRAY (Stack) -> BLACK.
+
+3
+00:00:33,450 --> 00:00:45,450
+Step 1: Init all WHITE, timer=0, Stack Empty | Start dfs(A) -> PUSH A.
+
+4
+00:00:45,450 --> 00:01:01,434
+Stack: [ A ] (TOP=A), color[A]=GRAY, tin[A]=1, Order: [ A ].
+
+5
+00:01:01,900 --> 00:01:19,900
+Step 2: A->B (Tree Edge) -> PUSH B, tin[B]=2 | Stack: [ A, B ].
+
+6
+00:01:19,900 --> 00:01:37,948
+B->C (Tree Edge) -> PUSH C, tin[C]=3 | Stack: [ A, B, C ] (All active GRAY!).
+
+7
+00:01:38,400 --> 00:01:57,400
+Step 3: C->A touches active GRAY A on Stack -> Back Edge (Directed Cycle!).
+
+8
+00:01:57,400 --> 00:02:10,800
+C has no unvisited neighbors -> color[C]=BLACK, tout[C]=4, POP C -> [ A, B ].
+
+9
+00:02:11,267 --> 00:02:39,267
+Step 4: POP B (tout=5, BLACK) -> A->C sees C=BLACK & tin[A]<tin[C] => Forward Edge!
+
+10
+00:02:39,267 --> 00:02:52,283
+A finishes: tout[A]=6, color[A]=BLACK, POP A -> Stack Empty!
+
+11
+00:02:52,733 --> 00:03:23,733
+Step 5: D is still WHITE -> PUSH D, tin[D]=7 | D->C (C=BLACK, tin[D]>tin[C]) => Cross Edge!
+
+12
+00:03:23,733 --> 00:03:38,333
+D finishes: color[D]=BLACK, tout[D]=8, POP D -> Stack Empty, DFS Complete!
+
+13
+00:03:38,783 --> 00:03:58,783
+Parenthesis Theorem: C[3,4] inside B[2,5] inside A[1,6] | Disjoint D[7,8]!
+
+14
+00:03:58,783 --> 00:04:21,023
+Rules: WHITE=Tree | GRAY=Back(Cycle) | BLACK(tin[u]<tin[v])=Forward | (>)=Cross!
+
+15
+00:04:21,483 --> 00:04:39,483
+Complexity: Time O(V + E), Call Stack Space O(V)!
+
+16
+00:04:39,483 --> 00:04:54,939
+Scan QR or visit codernaccotax.co.in for full C code & the Interactive DFS Studio!

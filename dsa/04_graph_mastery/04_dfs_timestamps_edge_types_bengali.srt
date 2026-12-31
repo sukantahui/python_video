@@ -1,31 +1,63 @@
 1
-00:00:00,000 --> 00:00:08,600
-Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 4: DFS Traversal!
+00:00:00,000 --> 00:00:12,000
+Coder & AccoTax-এ স্বাগতম! আজ শিখবো Graph Mastery Part 4: DFS, Timestamps ও 4 Edge Types!
 
 2
-00:00:08,600 --> 00:00:16,608
-Recursion / LIFO Stack দিয়ে DFS এক পথে গভীরে গিয়ে dead-end পেলে backtrack করে!
+00:00:12,000 --> 00:00:31,728
+LIFO Call Stack দিয়ে গভীরে গিয়ে Backtrack | WHITE -> GRAY (Stack) -> BLACK (Done)!
 
 3
-00:00:17,067 --> 00:00:32,211
-প্রতিটি vertex-এ থাকে Entry time (tin) এবং Exit time (tout) | Active = GRAY, Done = BLACK!
+00:00:32,183 --> 00:00:43,183
+Step 1: সব vertex WHITE, timer=0, Stack Empty | A থেকে DFS শুরু -> PUSH A!
 
 4
-00:00:32,667 --> 00:00:46,203
-C -> A active GRAY ancestor-এ গেলে Back Edge (Cycle!) | A -> C finished descendant = Forward Edge!
+00:00:43,183 --> 00:00:55,391
+Stack: [ A ] (TOP=A), color[A]=GRAY, tin[A]=1, Order: [ A ]!
 
 5
-00:00:46,667 --> 00:00:54,867
-আলাদা সাব-ট্রি D থেকে finished BLACK node C-তে যাওয়া edge হলো Cross Edge!
+00:00:55,850 --> 00:01:11,850
+Step 2: A->B (Tree Edge) -> PUSH B, tin[B]=2 | Stack: [ A, B ]!
 
 6
-00:00:54,867 --> 00:01:00,491
-Time Complexity = O(V + E), Recursion Call Stack Space = O(V)!
+00:01:11,850 --> 00:01:27,434
+B->C (Tree Edge) -> PUSH C, tin[C]=3 | Stack: [ A, B, C ] (সবাই GRAY!)
 
 7
-00:01:00,950 --> 00:01:08,950
-Tree, Back, Forward ও Cross Edge — এর মধ্যে শুধু Back Edge-ই Cycle প্রমাণ করে!
+00:01:27,900 --> 00:01:45,900
+Step 3: C->A active GRAY A-কে স্পর্শ করলো -> Back Edge (Directed Cycle)!
 
 8
-00:01:08,950 --> 00:01:16,694
-পূর্ণাঙ্গ C Code ও DFS Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!
+00:01:45,900 --> 00:01:58,452
+C-এর neighbor শেষ -> color[C]=BLACK, tout[C]=4, POP C -> Stack: [ A, B ]!
+
+9
+00:01:58,917 --> 00:02:26,917
+Step 4: POP B (tout=5, BLACK) -> A->C দেখে C=BLACK ও tin[A]<tin[C] => Forward Edge!
+
+10
+00:02:26,917 --> 00:02:40,293
+A শেষ: tout[A]=6, color[A]=BLACK, POP A -> Stack Empty!
+
+11
+00:02:40,750 --> 00:03:06,750
+Step 5: D এখনো WHITE -> PUSH D, tin[D]=7 | D->C (C=BLACK, tin[D]>tin[C]) => Cross Edge!
+
+12
+00:03:06,750 --> 00:03:18,694
+D শেষ: color[D]=BLACK, tout[D]=8, POP D -> Stack Empty, DFS সম্পূর্ণ!
+
+13
+00:03:19,150 --> 00:03:36,150
+Parenthesis Theorem: C[3,4] c B[2,5] c A[1,6] nested | D[7,8] disjoint!
+
+14
+00:03:36,150 --> 00:03:55,246
+নিয়ম: WHITE=Tree | GRAY=Back(Cycle) | BLACK(tin_u<tin_v)=Forward | (tin_u>tin_v)=Cross!
+
+15
+00:03:55,700 --> 00:04:09,700
+Complexity: Time O(V + E), Recursion Call Stack Space O(V)!
+
+16
+00:04:09,700 --> 00:04:23,012
+পূর্ণাঙ্গ C Code ও Interactive DFS Visualizer পেতে QR Scan বা codernaccotax.co.in দেখুন!
