@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:16,220
+Welcome to Segment 2! Functions, Scopes & Closures.
+
+2
+00:00:16,220 --> 00:00:24,250
+Function Declarations hoist fully — callable before definition!
+
+3
+00:00:24,250 --> 00:00:33,930
+const Function Expressions stay in TDZ -> ReferenceError if early!
+
+4
+00:00:34,383 --> 00:00:39,883
+Default parameters keep function signatures clean & safe.
+
+5
+00:00:39,883 --> 00:00:55,613
+add(10, 5) -> 15 | add(10) -> 10 (defaults b = 0 when omitted).
+
+6
+00:00:55,613 --> 00:01:02,415
+Defaults trigger ONLY for undefined — never null, 0, or ''!
+
+7
+00:01:02,867 --> 00:01:10,867
+ES6 Arrow Functions: concise syntax for callbacks & transforms.
+
+8
+00:01:10,867 --> 00:01:22,047
+Single expression = implicit return: double(7) -> 14!
+
+9
+00:01:22,047 --> 00:01:33,107
+Gotcha: wrap implicit object literals in ({ ... }) parentheses!
+
+10
+00:01:33,567 --> 00:01:38,427
+Biggest difference: how the keyword `this` behaves!
+
+11
+00:01:38,427 --> 00:01:47,377
+Regular method binds `this` dynamically -> returns 'Course'.
+
+12
+00:01:47,377 --> 00:02:04,695
+Arrow inherits outer `this` lexically -> returns undefined!
+
+13
+00:02:05,150 --> 00:02:21,990
+Golden Rule: hoisted decl, TDZ expr, ({obj}) arrows, dynamic `this`.
+
+14
+00:02:21,990 --> 00:02:34,598
+Scan QR or visit codernaccotax.co.in/javascript/roadmap! Next: Closures.
