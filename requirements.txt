@@ -3,3 +3,4 @@ av==19.1.0
 numpy==2.5.5
 pillow==13.0.0
 scipy==1.18.1
+qrcode==8.3.1
