@@ -1,0 +1,51 @@
+1
+00:00:01,733 --> 00:00:09,583
+DOM Event Flow: Capturing, Target, and Bubbling!
+
+2
+00:00:09,583 --> 00:00:16,133
+1. Capturing flows down from window -> target.
+
+3
+00:00:16,133 --> 00:00:25,661
+2. Target fires on clicked node. 3. Bubbling climbs up!
+
+4
+00:00:26,133 --> 00:00:32,813
+Interview classic: e.target vs e.currentTarget!
+
+5
+00:00:32,813 --> 00:00:38,283
+e.target = exact inner element the user clicked.
+
+6
+00:00:38,283 --> 00:00:48,117
+e.currentTarget = element owning the listener.
+
+7
+00:00:48,600 --> 00:00:55,500
+Don't add 100 listeners to 100 list items!
+
+8
+00:00:55,500 --> 00:01:03,650
+Attach 1 listener on parent + e.target.closest('button').
+
+9
+00:01:03,650 --> 00:01:12,552
+Delegation saves memory & handles future dynamic items!
+
+10
+00:01:13,067 --> 00:01:24,967
+preventDefault() cancels built-in browser action (reload/jump).
+
+11
+00:01:24,967 --> 00:01:35,387
+stopPropagation() halts bubbling — use carefully!
+
+12
+00:01:35,867 --> 00:01:51,517
+Golden Rule: capture/bubble, target vs current, delegate!
+
+13
+00:01:51,517 --> 00:02:06,803
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Storage!
