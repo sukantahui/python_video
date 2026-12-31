@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:10,330
+Segment 4: Async JavaScript — Event Loop & Queues!
+
+2
+00:00:10,330 --> 00:00:18,470
+Single-threaded Call Stack; timers/fetch run in Host APIs.
+
+3
+00:00:18,470 --> 00:00:27,234
+Callbacks wait in Microtask Queue vs Macrotask Queue.
+
+4
+00:00:27,700 --> 00:00:42,080
+Sync start runs immediately; setTimeout(0) waits in macrotask.
+
+5
+00:00:42,080 --> 00:00:51,100
+Promise.then(p1) & queueMicrotask enter Microtask Queue.
+
+6
+00:00:51,100 --> 00:00:59,068
+Sync end runs 2nd — no callback runs until stack is empty!
+
+7
+00:00:59,533 --> 00:01:06,533
+Microtasks ALWAYS drain before the next macrotask!
+
+8
+00:01:06,533 --> 00:01:15,763
+p1 queues chained p2 behind queueMicrotask (FIFO order)!
+
+9
+00:01:15,763 --> 00:01:24,229
+Order: 1 -> 2 -> 3a (p1) -> 3c (qMicro) -> 3b (p2).
+
+10
+00:01:24,683 --> 00:01:32,283
+Only when microtasks hit 0 does setTimeout ('4') run.
+
+11
+00:01:32,283 --> 00:01:43,663
+Warning: recursive microtasks starve timers, clicks & UI!
+
+12
+00:01:43,663 --> 00:01:47,771
+Use macrotasks when you need to yield to the browser.
+
+13
+00:01:48,233 --> 00:01:59,563
+Golden Rule: Sync -> ALL Microtasks -> Next Macrotask.
+
+14
+00:01:59,563 --> 00:02:16,121
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Promises
