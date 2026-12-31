@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:13,870
+Welcome back! Today: Higher-Order Functions, Callbacks & IIFE.
+
+2
+00:00:13,870 --> 00:00:24,720
+Functions are first-class values: pass, store & return them!
+
+3
+00:00:24,720 --> 00:00:29,130
+A function passed into another function is called a callback.
+
+4
+00:00:29,583 --> 00:00:36,333
+Higher-Order Function: accepts a callback or returns a function.
+
+5
+00:00:36,333 --> 00:00:47,323
+repeat(3, cb) runs the callback 3 times -> collects [0, 1, 2].
+
+6
+00:00:47,323 --> 00:00:59,199
+applyOp(6, 7, (x,y) => x*y) -> 42 (flexible, no duplicate logic!).
+
+7
+00:00:59,650 --> 00:01:05,070
+Built-in Array HOFs: filter & map transform data immutably!
+
+8
+00:01:05,070 --> 00:01:21,920
+scores.filter(s => s >= 60) -> keeps [75, 92, 84].
+
+9
+00:01:21,920 --> 00:01:34,114
+.map(s => s * 2) -> transforms into [150, 184, 168]!
+
+10
+00:01:34,567 --> 00:01:47,957
+IIFE: wraps a function in ( ) and invokes it immediately!
+
+11
+00:01:47,957 --> 00:01:58,367
+secret stays private — never leaks to global window scope.
+
+12
+00:01:58,367 --> 00:02:04,855
+Only the returned result 'INIT-OK' is stored in token.
+
+13
+00:02:05,317 --> 00:02:22,157
+Golden Rule: callbacks for behavior, HOFs for reuse, IIFE setup.
+
+14
+00:02:22,157 --> 00:02:36,517
+Scan QR or visit codernaccotax.co.in/javascript/roadmap! Next: Currying.
