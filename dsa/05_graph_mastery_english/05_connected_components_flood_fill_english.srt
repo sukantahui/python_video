@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:09,500
+Welcome to Coder & AccoTax! Graph Mastery Part 5: Connected Components & Flood Fill.
+
+2
+00:00:09,500 --> 00:00:19,536
+In a disconnected graph, running dfs(0) alone leaves other islands completely unvisited!
+
+3
+00:00:20,000 --> 00:00:43,064
+Outer Driver Loop: for(i=0..V-1) if(!visited[i]) { comp++; dfs(i); } catches ALL islands!
+
+4
+00:00:43,517 --> 00:01:04,133
+2D Grid Problem (Number of Islands): no Adj Matrix — every cell (r, c) IS a vertex!
+
+5
+00:01:04,583 --> 00:01:30,839
+4-Dir offsets dr={-1,1,0,0}, dc={0,0,-1,1} Flood Fill each island in O(R * C) Time & Space!
+
+6
+00:01:31,300 --> 00:01:42,800
+Recap: Outer Driver Loop for components + (dr, dc) Grid Flood Fill in O(R * C) linear time!
+
+7
+00:01:42,800 --> 00:01:54,724
+Scan QR or visit codernaccotax.co.in for complete C Code & the Interactive Flood Fill Lab!
