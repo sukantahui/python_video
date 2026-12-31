@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:11,120
+Segment 3 Finale! Sorting, Searching & Typed Arrays.
+
+2
+00:00:11,120 --> 00:00:22,600
+TRAP: default .sort() compares strings: [1, 10, 2, 30]!
+
+3
+00:00:22,600 --> 00:00:31,554
+Always pass (a, b) => a - b — and prefer .toSorted()!
+
+4
+00:00:32,017 --> 00:00:44,097
+.find() returns the object; .findIndex() returns index or -1.
+
+5
+00:00:44,097 --> 00:00:50,367
+.includes(NaN) returns true (SameValueZero equality)!
+
+6
+00:00:50,367 --> 00:00:58,297
+.indexOf(NaN) uses ===, so it returns -1!
+
+7
+00:00:58,750 --> 00:01:16,030
+new ArrayBuffer(8) allocates 8 raw bytes (not directly indexable).
+
+8
+00:01:16,030 --> 00:01:23,830
+Attach Uint8Array(buf) to read/write bytes 0..255.
+
+9
+00:01:23,830 --> 00:01:31,486
+Overflow wraps modulo 256: setting 256 stores 0!
+
+10
+00:01:31,950 --> 00:01:41,000
+Multiple typed views can share the EXACT same ArrayBuffer!
+
+11
+00:01:41,000 --> 00:01:54,130
+Uint16Array[1] = 513 writes [1, 2] to bytes 2..3 (little-endian).
+
+12
+00:01:54,130 --> 00:02:01,854
+Zero-copy buffers power WebGL, audio, networking & binary files!
+
+13
+00:02:02,317 --> 00:02:19,887
+Segment 3 Complete! Sort comparator, includes(NaN), Typed Arrays.
+
+14
+00:02:19,887 --> 00:02:33,949
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Async JS!
