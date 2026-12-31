@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:10,500
+Welcome to Coder & AccoTax! Graph Mastery Part 9: Shortest & Longest Paths in a DAG.
+
+2
+00:00:10,500 --> 00:00:21,480
+Predecessors finalize before successors, beating Dijkstra & Bellman-Ford in O(V + E)!
+
+3
+00:00:21,933 --> 00:00:47,133
+Topological Sweep from B: B->D(6)->E(5)->F drops via negative (-1, -2) to Min = 3!
+
+4
+00:00:47,600 --> 00:01:08,672
+Longest Path is NP-Hard in general, yet in a DAG flipping '<' finds Critical Path = 10!
+
+5
+00:01:09,133 --> 00:01:30,517
+From B: Shortest B->D->E->F = 3 | Longest Critical B->C->D->F = 10 | Time O(V + E)!
+
+6
+00:01:30,983 --> 00:01:41,183
+Recap: Sort topologically once, relax forward for Min & Max in linear O(V + E)!
+
+7
+00:01:41,183 --> 00:01:50,879
+Scan QR or visit codernaccotax.co.in for full C code & the Interactive DAG Path Lab!
