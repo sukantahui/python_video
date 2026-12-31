@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:11,420
+Welcome! Closing Segment 2: Currying, Partial App & Recursion.
+
+2
+00:00:11,420 --> 00:00:19,250
+Currying turns multi-arg functions into single-arg closure chains.
+
+3
+00:00:19,250 --> 00:00:27,546
+add3(1)(2)(3) receives one arg at a time -> returns 6!
+
+4
+00:00:28,000 --> 00:00:36,550
+Partial Application fixes 1+ leading args up front.
+
+5
+00:00:36,550 --> 00:00:53,730
+vat18 = partial(tax, 0.18) -> vat18(100)=118, vat18(200)=236!
+
+6
+00:00:53,730 --> 00:01:01,120
+Currying = 1 arg at a time | Partial = any number up front.
+
+7
+00:01:01,583 --> 00:01:08,643
+Recursion: a function calls itself on a smaller subproblem.
+
+8
+00:01:08,643 --> 00:01:19,063
+Needs 2 parts: stopping case (base) + shrinking recursive step.
+
+9
+00:01:19,063 --> 00:01:28,055
+Missing stopping case -> Call Stack overflow (RangeError)!
+
+10
+00:01:28,517 --> 00:01:39,287
+factorial(5): 5 * 4 * 3 * 2 * 1 -> hits stopping case (1).
+
+11
+00:01:39,287 --> 00:01:49,657
+Stack unwinds back up: 2 -> 6 -> 24 -> returns 120!
+
+12
+00:01:49,657 --> 00:01:57,965
+countdown(3) collects [3, 2, 1] until n <= 0.
+
+13
+00:01:58,417 --> 00:02:12,677
+Golden Rule: curry pipelines, partial helpers, verify base case!
+
+14
+00:02:12,677 --> 00:02:28,129
+Scan QR or visit codernaccotax.co.in/javascript/roadmap! Next: Arrays.
