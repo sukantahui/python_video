@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:10,500
+Welcome to Coder & AccoTax! Graph Mastery Part 12: Floyd-Warshall All-Pairs Shortest Path.
+
+2
+00:00:10,500 --> 00:00:21,480
+Computes shortest paths between ALL vertex pairs (i, j) in one V x V matrix!
+
+3
+00:00:21,933 --> 00:00:44,421
+DP Formula: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) via pivot k!
+
+4
+00:00:44,883 --> 00:01:04,875
+CRITICAL RULE: Pivot loop k MUST stay OUTERMOST (for k -> for i -> for j)!
+
+5
+00:01:05,333 --> 00:01:27,869
+Negative Cycle Check: Main diagonal dist[i][i] < 0 | Time: O(V^3), Space: O(V^2)!
+
+6
+00:01:28,333 --> 00:01:38,533
+Recap: Pivot k Outermost + d[i][k]+d[k][j] + Diagonal Negative Cycle Check in O(V^3).
+
+7
+00:01:38,533 --> 00:01:47,677
+Scan QR or visit codernaccotax.co.in for full C code & the Pivot Matrix Lab!
