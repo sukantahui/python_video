@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:09,800
+Welcome to Coder & AccoTax! Graph Mastery Part 7: Bipartite Graph 2-Coloring.
+
+2
+00:00:09,800 --> 00:00:19,656
+Divide vertices into Team Blue (0) & Team Violet (1) with zero same-color edges!
+
+3
+00:00:20,117 --> 00:00:42,053
+Even Cycle (Square C4): Blue-Violet-Blue-Violet alternates cleanly -> Valid Bipartite!
+
+4
+00:00:42,517 --> 00:01:07,501
+Odd Cycle (Pentagon C5): Edge C-D forces SAME COLOR (0 == 0) collision -> NOT Bipartite!
+
+5
+00:01:07,967 --> 00:01:26,855
+Check all disconnected components via outer loop | Every Tree is Bipartite | O(V+E)!
+
+6
+00:01:27,317 --> 00:01:35,317
+Recap: Even Cycles pass 2-coloring | Any Odd Cycle fails with a conflict!
+
+7
+00:01:35,317 --> 00:01:43,013
+Scan QR or visit codernaccotax.co.in for full C code & the Interactive Bipartite Lab!
