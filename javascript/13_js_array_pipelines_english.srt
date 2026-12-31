@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:14,450
+Build clean declarative pipelines: map, filter, reduce, flatMap!
+
+2
+00:00:14,450 --> 00:00:22,450
+.map() transforms every item 1-to-1 (same array length).
+
+3
+00:00:22,450 --> 00:00:31,218
+.filter() keeps passing items; original array stays untouched.
+
+4
+00:00:31,683 --> 00:00:48,663
+.reduce() folds an entire array into one single value.
+
+5
+00:00:48,663 --> 00:00:56,213
+TRAP: [].reduce(fn) with no initial value throws TypeError!
+
+6
+00:00:56,213 --> 00:01:01,803
+Always pass a safe initial value: 0, {}, or [].
+
+7
+00:01:02,267 --> 00:01:12,387
+Compare .map() vs .flatMap() when callbacks return arrays!
+
+8
+00:01:12,387 --> 00:01:18,947
+.map() produces nested 2D arrays: [['js','es6'], ['node','v8']].
+
+9
+00:01:18,947 --> 00:01:30,611
+.flatMap() maps & flattens 1 level in one clean pass!
+
+10
+00:01:31,067 --> 00:01:49,267
+Real order pipeline: filter(>=20) -> map(*1.1) -> reduce(99).
+
+11
+00:01:49,267 --> 00:01:55,067
+Pro tip: huge datasets allocate temp arrays per chained step.
+
+12
+00:01:55,067 --> 00:02:00,563
+Use a single for...of loop in hot paths if profiling shows it.
+
+13
+00:02:01,017 --> 00:02:18,497
+Golden Rule: pure callbacks, init reduce, flatMap for nesting!
+
+14
+00:02:18,497 --> 00:02:32,313
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Typed Arrays
