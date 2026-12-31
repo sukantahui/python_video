@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:15,770
+Welcome back! Today: Modern JavaScript Operators (??, ?., ...).
+
+2
+00:00:15,770 --> 00:00:29,880
+Logical || treats 0, "", false as missing -> 0 || 100 returns 100!
+
+3
+00:00:29,880 --> 00:00:41,178
+Nullish ?? only falls back on null / undefined -> 0 stays 0!
+
+4
+00:00:41,633 --> 00:00:55,393
+Optional Chaining (?.) safely reads nested properties (no crash!).
+
+5
+00:00:55,393 --> 00:01:05,473
+user?.address?.pin returns undefined instead of a TypeError.
+
+6
+00:01:05,473 --> 00:01:16,337
+Also works on calls: user.greet?.() & pairs cleanly with ?? 'N/A'.
+
+7
+00:01:16,800 --> 00:01:25,240
+ES2021 Logical Assignment combines logic + assignment concisely.
+
+8
+00:01:25,240 --> 00:01:37,940
+??= assigns only on null / undefined: null->10, 0 stays 0.
+
+9
+00:01:37,940 --> 00:01:54,744
+||= replaces any falsy (0->10); &&= updates only truthy ('hi'->'updated').
+
+10
+00:01:55,200 --> 00:02:01,950
+Spread vs Rest — both use three dots (...), opposite directions!
+
+11
+00:02:01,950 --> 00:02:21,490
+Spread unpacks: [...[1, 2], ...[3, 4]] -> fresh [1, 2, 3, 4].
+
+12
+00:02:21,490 --> 00:02:34,152
+Rest collects params: total(10, 20, 30) -> returns 60!
+
+13
+00:02:34,617 --> 00:02:55,027
+Golden Rule: ?? for 0/"", ?. for safe reads, ??=/||=/&&=, Spread vs Rest.
+
+14
+00:02:55,027 --> 00:03:07,401
+Scan QR or visit codernaccotax.co.in/javascript/roadmap! Next: Control Flow.
