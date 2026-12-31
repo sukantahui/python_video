@@ -1,0 +1,55 @@
+1
+00:00:01,650 --> 00:00:17,060
+Welcome back! Today: Control Flow & Conditional Branching.
+
+2
+00:00:17,060 --> 00:00:24,690
+if-else evaluates top to bottom and stops at the first true branch.
+
+3
+00:00:24,690 --> 00:00:35,778
+Order numeric thresholds highest-to-lowest: 92 -> 'A' immediately!
+
+4
+00:00:36,233 --> 00:00:42,403
+switch matches one value against fixed choices cleanly.
+
+5
+00:00:42,403 --> 00:00:53,823
+switch uses strict === matching: 1 matches case 1, '1' matches '1'!
+
+6
+00:00:53,823 --> 00:01:08,057
+Always break/return — or group cases like 'editor' + 'author'!
+
+7
+00:01:08,517 --> 00:01:23,797
+Ternary: condition ? valueIfTrue : valueIfFalse (one expression!).
+
+8
+00:01:23,797 --> 00:01:30,707
+With age = 20, ticket cleanly evaluates to 'Adult'.
+
+9
+00:01:30,707 --> 00:01:41,661
+Keep ternaries shallow — avoid nesting deeper than two levels.
+
+10
+00:01:42,117 --> 00:01:48,687
+Guard Clause (early return): reject invalid states at the top!
+
+11
+00:01:48,687 --> 00:01:57,427
+Avoid deep nested if pyramids — keep the happy path flat.
+
+12
+00:01:57,427 --> 00:02:13,485
+Missing user -> 'Login first'; no terms -> 'Accept terms'; else 'Submitted!'.
+
+13
+00:02:13,950 --> 00:02:31,910
+Golden Rule: order if-else, strict switch + break, shallow ?:, guards!
+
+14
+00:02:31,910 --> 00:02:45,078
+Scan QR or visit codernaccotax.co.in/javascript/roadmap! Next: Loops.
