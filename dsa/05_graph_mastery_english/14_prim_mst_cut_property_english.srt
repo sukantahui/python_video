@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,000
+Welcome to Coder & AccoTax! Graph Mastery Part 14: Prim's MST & the Cut Property.
+
+2
+00:00:12,000 --> 00:00:24,672
+Vertex-Centric Expansion: Start from root S (key[S]=0) and grow ONE connected tree!
+
+3
+00:00:25,133 --> 00:00:40,133
+Cut Property: The minimum edge crossing the MST cut is guaranteed safe!
+
+4
+00:00:40,133 --> 00:00:55,925
+Expand tree {S}: S->B (w=2), B->A (w=1, beats S-A=4), then A->C (w=5)!
+
+5
+00:00:56,383 --> 00:01:11,383
+EXAM TRAP: Dijkstra compares dist[u] + w < dist[v] (cumulative path cost from start).
+
+6
+00:01:11,383 --> 00:01:27,367
+Prim checks ONLY single edge w < key[v]! Finish via C-D(2), D-T(3) -> MST Cost = 13!
+
+7
+00:01:27,833 --> 00:01:41,833
+Sparse Graph (Adj List + Min-Heap): Prim runs in O((V + E) log V) time.
+
+8
+00:01:41,833 --> 00:01:55,481
+Dense Graph (Adj Matrix array scan): Prim hits O(V^2) with ZERO sorting!
+
+9
+00:01:55,933 --> 00:02:09,933
+Recap: Cut Property + w < key[v] + Sparse O((V+E)logV) vs Dense O(V^2).
+
+10
+00:02:09,933 --> 00:02:23,221
+Scan QR or visit codernaccotax.co.in for full C code & the Prim vs Dijkstra Lab!

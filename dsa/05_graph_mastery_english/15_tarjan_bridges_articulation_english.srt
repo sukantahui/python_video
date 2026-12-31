@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,500
+Welcome to Coder & AccoTax! Graph Mastery Part 15: Tarjan's Bridges & Articulation Points.
+
+2
+00:00:12,500 --> 00:00:26,016
+A Bridge (Cut Edge) or Articulation Point (Cut Vertex) splits the network if removed.
+
+3
+00:00:26,467 --> 00:00:42,467
+Track entry tin[u] and low-link low[u]: earliest back-edge ancestor (skip parent edge!).
+
+4
+00:00:42,467 --> 00:00:56,203
+Triangle 0-1-2 back-edge 2--0 pulls low[2] = tin[0] = 1 -> protected by a cycle!
+
+5
+00:00:56,667 --> 00:01:16,667
+BRIDGE: low[v] > tin[u] (strict >) -> Edge 1--3 has low[3]=4 > tin[1]=2!
+
+6
+00:01:16,667 --> 00:01:35,019
+ARTICULATION POINT (non-root): low[v] >= tin[u] -> Cut Vertices 1 and 3!
+
+7
+00:01:35,483 --> 00:01:50,483
+Root Exception (parent == -1): Cut Vertex iff root has > 1 independent DFS children!
+
+8
+00:01:50,483 --> 00:02:02,603
+Tarjan computes all Bridges and Articulation Points in single DFS O(V + E) time.
+
+9
+00:02:03,067 --> 00:02:15,067
+Recap: Bridge > vs AP >= (Root: children > 1) in linear O(V + E) DFS.
+
+10
+00:02:15,067 --> 00:02:25,651
+Scan QR or visit codernaccotax.co.in for full C code & the interactive Tarjan Lab!

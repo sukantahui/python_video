@@ -55,8 +55,14 @@ def main() -> None:
                 d.rmdir()
 
     linked = 0
-    for mp4 in sorted((ROOT_DIR / "media" / "videos").glob("*/2160p60/*.mp4")):
+    seen_stems: set[str] = set()
+    for mp4 in sorted((ROOT_DIR / "media" / "videos").glob("*/2160p60/*.mp4")) + sorted(
+        (ROOT_DIR / "media" / "videos").glob("*/1920p60/*.mp4")
+    ):
         stem = mp4.parts[-3]
+        if stem in seen_stems:
+            continue
+        seen_stems.add(stem)
         rel_dir = stem_to_rel_dir.get(stem, Path("other"))
         target_dir = out_root / rel_dir
         out_mp4_name = serial_output_name(stem, mp4.name)
@@ -66,7 +72,7 @@ def main() -> None:
         if srt.exists():
             out_srt_name = Path(out_mp4_name).with_suffix(".srt").name
             link_or_copy(srt, target_dir / out_srt_name)
-    print(f"Organized {linked} 4K MP4 files into {out_root}")
+    print(f"Organized {linked} final MP4 files into {out_root}")
 
 
 if __name__ == "__main__":

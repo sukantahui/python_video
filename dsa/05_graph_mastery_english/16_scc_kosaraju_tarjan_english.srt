@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:14,000
+Welcome to Coder & AccoTax! Graph Mastery Part 16: Strongly Connected Components.
+
+2
+00:00:14,000 --> 00:00:29,280
+Mutual Reachability: u and v share an SCC iff BOTH u~>v and v~>u paths exist!
+
+3
+00:00:29,733 --> 00:00:42,733
+Kosaraju Pass 1 pushes nodes by finish time; Step 2 reverses all edges to G^T!
+
+4
+00:00:42,733 --> 00:00:54,621
+Notice bridge 0->3 flips to 3->0 in G^T, trapping finish-stack root 0!
+
+5
+00:00:55,083 --> 00:01:10,083
+Pass 2 on G^T isolates SCC#1 {0,1,2}, SCC#2 {3}, and SCC#3 {4} cleanly!
+
+6
+00:01:10,083 --> 00:01:25,347
+Tarjan One-Pass Guard: Ignore visited cross-edges unless inStack[v] == true!
+
+7
+00:01:25,800 --> 00:01:47,208
+Theorem: Collapsing each SCC into a super-node ALWAYS creates a Cycle-Free DAG | O(V+E)!
+
+8
+00:01:47,667 --> 00:02:00,667
+Recap: Kosaraju Stack + G^T, Tarjan inStack[v] Guard, & Acyclic Condensation DAG!
+
+9
+00:02:00,667 --> 00:02:14,211
+Scan QR or visit codernaccotax.co.in for full C code & the interactive SCC Lab!

@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:12,500
+Welcome to Coder & AccoTax! Graph Mastery Part 13: Kruskal's Minimum Spanning Tree.
+
+2
+00:00:12,500 --> 00:00:26,088
+A Spanning Tree connects all V vertices with V - 1 edges and zero cycles at minimum cost.
+
+3
+00:00:26,550 --> 00:00:40,550
+Edge-Centric Greedy: Sort all E edges ascending in O(E log E) time!
+
+4
+00:00:40,550 --> 00:00:56,046
+Sorted edges: (A-B:1), (S-B:2), (C-D:2), (D-T:3), (S-A:4), (A-C:5)...
+
+5
+00:00:56,500 --> 00:01:12,500
+DSU Cycle Guard: Accept A-B, S-B, C-D, D-T into set1 & set2 when findRoot(u) != findRoot(v).
+
+6
+00:01:12,500 --> 00:01:28,420
+S-A (w=4) has findRoot(S) == findRoot(A) == set1 -> Cycle Detected -> REJECT!
+
+7
+00:01:28,883 --> 00:01:59,219
+Accept A-C (w=5): set1 & set2 unite, reaching V - 1 = 5 edges and Min Cost = 13!
+
+8
+00:01:59,683 --> 00:02:12,683
+Recap: Sort O(E log E) + DSU Cycle Check + Stop at V - 1 edges = Kruskal's MST!
+
+9
+00:02:12,683 --> 00:02:25,291
+Scan QR or visit codernaccotax.co.in for full C code & the Kruskal vs Prim Lab!

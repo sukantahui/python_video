@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:12,000
+Welcome to Coder & AccoTax! Graph Mastery Part 17: Eulerian vs Hamiltonian.
+
+2
+00:00:12,000 --> 00:00:24,504
+Eulerian = Every EDGE once (vertices may repeat) | Hamiltonian = Every VERTEX once.
+
+3
+00:00:24,967 --> 00:00:55,111
+Undirected Euler: 0 Odd Nodes -> Circuit | 2 Odd Nodes -> Open Path | >2 Odd -> IMPOSSIBLE!
+
+4
+00:00:55,567 --> 00:01:24,055
+Hierholzer's Algorithm O(V + E): Walk & delete edges, stack when stuck & splice sub-loops!
+
+5
+00:01:24,517 --> 00:01:50,557
+Directed Euler: inDeg == outDeg (O(V+E)) | Hamiltonian Path / Cycle = NP-Complete!
+
+6
+00:01:51,017 --> 00:02:03,517
+Recap: Euler Parity + Hierholzer O(V+E) vs Hamiltonian Backtrack / Bitmask DP.
+
+7
+00:02:03,517 --> 00:02:15,041
+Scan QR or visit codernaccotax.co.in for full C code & the Parity + Hierholzer Lab!
