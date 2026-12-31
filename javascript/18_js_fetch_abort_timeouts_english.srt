@@ -1,0 +1,43 @@
+1
+00:00:01,650 --> 00:00:09,150
+Segment 4 Finale! Fetch API, AbortController & Timeouts.
+
+2
+00:00:09,150 --> 00:00:17,750
+TRAP: HTTP 404 & 500 responses do NOT reject fetch()!
+
+3
+00:00:17,750 --> 00:00:26,610
+Always check res.ok before calling res.json()!
+
+4
+00:00:27,067 --> 00:00:39,767
+Cancel stale requests with AbortController + ctrl.signal!
+
+5
+00:00:39,767 --> 00:00:51,547
+ctrl.abort() cancels the request & throws AbortError.
+
+6
+00:00:52,000 --> 00:01:05,380
+Modern one-liner: AbortSignal.timeout(ms)!
+
+7
+00:01:05,380 --> 00:01:17,920
+Auto-cancels slow requests with TimeoutError (not AbortError).
+
+8
+00:01:18,383 --> 00:01:28,433
+Production fetch helper: timeout, res.ok check & JSON parse.
+
+9
+00:01:28,433 --> 00:01:41,327
+Handle TimeoutError & AbortError explicitly in catch!
+
+10
+00:01:41,783 --> 00:01:57,213
+Segment 4 Complete! res.ok, AbortController & Signal.timeout.
+
+11
+00:01:57,213 --> 00:02:12,215
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: DOM APIs!
