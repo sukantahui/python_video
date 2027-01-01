@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:14,000
+Welcome to Coder & AccoTax! Complexity Part 4: Logarithms & O(log N) in CS.
+
+2
+00:00:14,000 --> 00:00:29,736
+log2(16) = 4 (16->8->4->2->1) | N = 1,024 -> 10 | N = 1,000,000 -> Only 20 steps!
+
+3
+00:00:30,200 --> 00:00:46,200
+Loops i *= 2 or i /= 2: After k steps 2^k = N => k = log2(N) -> O(log N)!
+
+4
+00:00:46,200 --> 00:01:06,224
+Base 2, Base 3, Base 10 differ only by a constant factor -> All O(log N)!
+
+5
+00:01:06,683 --> 00:01:21,183
+Binary Search halves space -> O(log N) | AVL Tree / Heap Height = O(log N)!
+
+6
+00:01:21,183 --> 00:01:34,211
+Merge Sort & Quick Sort: log N levels x N work/level = Total O(N log N)!
+
+7
+00:01:34,667 --> 00:01:52,667
+Squaring i = i * i (2->4->16->256->65,536 in 4 steps!) & Sieve => O(log log N)!
+
+8
+00:01:52,667 --> 00:02:08,507
+Nesting j *= 2 inside an outer O(N) loop multiplies cleanly to O(N log N)!
+
+9
+00:02:08,967 --> 00:02:22,967
+Log Rules: Halving=O(log N), 1M->20 | Inside N->O(N log N) | Sq->log log N!
+
+10
+00:02:22,967 --> 00:02:34,863
+Scan QR or visit codernaccotax.co.in for our Log Depth Visualizer!
