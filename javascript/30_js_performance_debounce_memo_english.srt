@@ -1,0 +1,39 @@
+1
+00:00:01,650 --> 00:00:12,450
+Segment 7 Finale! Big-O, Debounce, Throttle & Memoization.
+
+2
+00:00:12,450 --> 00:00:29,034
+Measure first, then turn O(n^2) loops into O(n) with Map!
+
+3
+00:00:29,500 --> 00:00:42,700
+Debounce waits for a pause (e.g. 300ms) after typing stops.
+
+4
+00:00:42,700 --> 00:00:53,860
+Each keystroke resets the timer — slashing API requests!
+
+5
+00:00:54,317 --> 00:01:07,297
+Throttle fires at most once per fixed interval (e.g. 100ms).
+
+6
+00:01:07,297 --> 00:01:19,709
+Ideal for continuous scroll, resize & analytics handlers!
+
+7
+00:01:20,167 --> 00:01:35,267
+Memoization caches pure fn outputs in O(1) via Map!
+
+8
+00:01:35,267 --> 00:01:46,687
+Bound cache size or use WeakMap to avoid memory leaks.
+
+9
+00:01:47,150 --> 00:02:01,130
+Segment 7 Complete! Generators, WeakMap, Errors & Perf!
+
+10
+00:02:01,130 --> 00:02:15,470
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Seg 8!
