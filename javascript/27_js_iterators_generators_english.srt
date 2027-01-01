@@ -1,0 +1,39 @@
+1
+00:00:01,650 --> 00:00:12,480
+Segment 7 Ep 1: Iterators, Generators & Symbol.iterator!
+
+2
+00:00:12,480 --> 00:00:27,090
+for...of & spread call [Symbol.iterator]() behind the scenes.
+
+3
+00:00:27,550 --> 00:00:39,880
+Iterable = [Symbol.iterator]() returning an object with next().
+
+4
+00:00:39,880 --> 00:00:49,846
+next() yields { value, done }; stops when done is true!
+
+5
+00:00:50,300 --> 00:01:00,630
+function* creates a generator that pauses on yield!
+
+6
+00:01:00,630 --> 00:01:13,724
+Local state stays frozen until the next .next() call.
+
+7
+00:01:14,183 --> 00:01:27,963
+Lazy generators compute infinite sequences in O(1) RAM!
+
+8
+00:01:27,963 --> 00:01:38,663
+Delegate via yield*; stream async via for await...of.
+
+9
+00:01:39,117 --> 00:01:56,067
+Mastered: Symbol.iterator, {value,done}, function* & yield!
+
+10
+00:01:56,067 --> 00:02:10,821
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: WeakMap!

@@ -1,0 +1,43 @@
+1
+00:00:01,650 --> 00:00:10,600
+Compare localStorage, sessionStorage & HTTP Cookies!
+
+2
+00:00:10,600 --> 00:00:17,200
+Web Storage: ~5 MB strings per origin.
+
+3
+00:00:17,200 --> 00:00:26,970
+localStorage persists; sessionStorage clears on tab close!
+
+4
+00:00:27,433 --> 00:00:38,583
+Gotcha: Web Storage saves strings only ('[object Object]')!
+
+5
+00:00:38,583 --> 00:00:50,137
+Use JSON.stringify() to write & JSON.parse() inside try/catch!
+
+6
+00:00:50,600 --> 00:01:02,280
+Cookies (~4 KB) travel automatically with HTTP requests.
+
+7
+00:01:02,280 --> 00:01:16,256
+Lock them down: HttpOnly, Secure & SameSite flags!
+
+8
+00:01:16,717 --> 00:01:30,317
+Security: NEVER store auth tokens in localStorage (XSS risk)!
+
+9
+00:01:30,317 --> 00:01:40,693
+Use HttpOnly Secure cookies; keep localStorage for UI prefs.
+
+10
+00:01:41,150 --> 00:01:56,100
+Golden Rule: JSON serialize, UI prefs local, tokens in cookies.
+
+11
+00:01:56,100 --> 00:02:12,206
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: ES Modules

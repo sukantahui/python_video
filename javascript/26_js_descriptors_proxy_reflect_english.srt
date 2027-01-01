@@ -1,0 +1,43 @@
+1
+00:00:01,650 --> 00:00:13,270
+Segment 6 Finale! Descriptors, Getters, Proxy & Reflect.
+
+2
+00:00:13,270 --> 00:00:21,100
+3 secret flags: writable, enumerable & configurable!
+
+3
+00:00:21,100 --> 00:00:29,442
+Inspect & lock flags via Object.defineProperty().
+
+4
+00:00:29,900 --> 00:00:44,700
+writable:false, enumerable:false, configurable:false.
+
+5
+00:00:44,700 --> 00:00:56,852
+Object.seal() locks shape; Object.freeze() is read-only!
+
+6
+00:00:57,317 --> 00:01:09,767
+Getters compute live values as clean property reads.
+
+7
+00:01:09,767 --> 00:01:23,717
+Setters validate or reject assignments automatically!
+
+8
+00:01:24,183 --> 00:01:39,283
+Proxy intercepts get/set traps (powers Vue 3 reactivity!).
+
+9
+00:01:39,283 --> 00:01:51,207
+Always pair traps with Reflect.get / Reflect.set!
+
+10
+00:01:51,667 --> 00:02:04,287
+Segment 6 Complete! Prototypes, Classes, this & Proxy!
+
+11
+00:02:04,287 --> 00:02:19,723
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Seg 7!
