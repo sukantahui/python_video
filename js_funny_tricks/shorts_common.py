@@ -324,3 +324,59 @@ def play_countdown(scene: Scene, sfx_dir: Path, center_y: float = -3.45, fade_ex
     if fade_extra is not None:
         fades.append(FadeOut(fade_extra))
     scene.play(*fades, run_time=0.18)
+
+
+def make_teacher_outro_card(
+    root_dir: Path,
+    center_y: float = -4.22,
+    width: float = 7.60,
+    height: float = 1.44,
+    teacher_name: str = "Sukanta Hui",
+    role_line: str = "Founder & Mentor  •  Coder & AccoTax",
+    cta_line: str = "Follow for Daily JS Tricks!",
+) -> tuple[VGroup, ImageMobject | None]:
+    """Create a compact promotional teacher card with circular avatar badge for Short outros."""
+    glow = RoundedRectangle(
+        width=width + 0.14,
+        height=height + 0.14,
+        corner_radius=0.30,
+        fill_color=JS_YELLOW,
+        fill_opacity=0.07,
+        stroke_color=JS_YELLOW,
+        stroke_width=4.0,
+        stroke_opacity=0.28,
+    ).move_to([0.0, center_y, 0]).set_z_index(11)
+
+    bg = RoundedRectangle(
+        width=width,
+        height=height,
+        corner_radius=0.26,
+        fill_color="#0A1429",
+        fill_opacity=0.97,
+        stroke_color=JS_YELLOW,
+        stroke_width=2.6,
+    ).move_to([0.0, center_y, 0]).set_z_index(12)
+
+    badge_path = root_dir / "assets" / "sukanta_hui_badge.png"
+    avatar = None
+    text_left_x = -2.20
+    if badge_path.exists():
+        avatar = ImageMobject(str(badge_path))
+        avatar.height = 1.18
+        avatar.move_to([-2.96, center_y, 0]).set_z_index(14)
+
+    name_lbl = Text(teacher_name, font="Consolas", font_size=23, color="#FFFFFF", weight=BOLD)
+    name_lbl.move_to([0.55, center_y + 0.34, 0]).align_to([text_left_x, 0, 0], LEFT).set_z_index(13)
+
+    role_lbl = Text(role_line, font="Consolas", font_size=14, color=CYAN, weight=BOLD)
+    if role_lbl.width > 5.35:
+        role_lbl.scale_to_fit_width(5.35)
+    role_lbl.move_to([0.55, center_y - 0.02, 0]).align_to([text_left_x, 0, 0], LEFT).set_z_index(13)
+
+    cta_lbl = Text(cta_line, font="Consolas", font_size=15, color=JS_YELLOW, weight=BOLD)
+    if cta_lbl.width > 5.35:
+        cta_lbl.scale_to_fit_width(5.35)
+    cta_lbl.move_to([0.55, center_y - 0.37, 0]).align_to([text_left_x, 0, 0], LEFT).set_z_index(13)
+
+    return VGroup(glow, bg, name_lbl, role_lbl, cta_lbl), avatar
+

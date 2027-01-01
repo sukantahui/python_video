@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:06,400
+JS brain breaker: null > 0 & == 0 are FALSE!
+
+2
+00:00:06,400 --> 00:00:10,200
+What does null >= 0 return?
+
+3
+00:00:10,200 --> 00:00:12,768
+True or false? 3 seconds to guess!
+
+4
+00:00:15,733 --> 00:00:18,733
+Wild answer: it returns TRUE!
+
+5
+00:00:18,733 --> 00:00:24,333
+How can null be >= 0 but not > or == 0?
+
+6
+00:00:24,333 --> 00:00:30,033
+Relational >= converts null to number 0!
+
+7
+00:00:30,033 --> 00:00:35,133
+0 >= 0 is true, and 0 > 0 is false!
+
+8
+00:00:35,133 --> 00:00:43,093
+Loose == only matches null or undefined!
+
+9
+00:00:43,100 --> 00:00:49,400
+Always check val === null explicitly!
+
+10
+00:00:49,400 --> 00:00:57,908
+Series B Finale #10: "11"+1 vs "11"-1!
