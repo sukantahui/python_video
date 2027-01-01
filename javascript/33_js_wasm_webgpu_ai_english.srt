@@ -1,0 +1,39 @@
+1
+00:00:01,650 --> 00:00:11,730
+Segment 8 Ep 3: WebAssembly, WebGPU & Client-Side AI!
+
+2
+00:00:11,730 --> 00:00:25,314
+JS orchestrates near-native CPU (Wasm) & parallel GPU!
+
+3
+00:00:25,767 --> 00:00:41,697
+Rust / C++ / Go -> .wasm binary via instantiateStreaming().
+
+4
+00:00:41,697 --> 00:00:53,823
+Shared ArrayBuffer memory: video codecs, CAD, PDF & DSP!
+
+5
+00:00:54,283 --> 00:01:10,933
+WebGPU unlocks Vulkan/Metal-class WGSL compute shaders!
+
+6
+00:01:10,933 --> 00:01:22,771
+Massive matrix math, physics & parallel GPU transforms.
+
+7
+00:01:23,233 --> 00:01:37,183
+ONNX Web & Transformers.js run AI models in the browser!
+
+8
+00:01:37,183 --> 00:01:47,257
+Offline inference, total privacy & $0 cloud GPU bills!
+
+9
+00:01:47,717 --> 00:02:04,447
+Mastered: WebAssembly, WebGPU shaders & local browser AI!
+
+10
+00:02:04,447 --> 00:02:18,461
+Scan QR: codernaccotax.co.in/javascript/roadmap | Grand Finale!

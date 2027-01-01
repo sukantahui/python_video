@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:06,200
+Silent JS bug: newline after return!
+
+2
+00:00:06,200 --> 00:00:12,072
+Returns object or undefined? 3s to guess!
+
+3
+00:00:15,283 --> 00:00:17,983
+Surprise: it returns UNDEFINED!
+
+4
+00:00:17,983 --> 00:00:22,883
+Automatic Semicolon Insertion (ASI)!
+
+5
+00:00:22,883 --> 00:00:30,383
+JS adds invisible ; right after return!
+
+6
+00:00:30,383 --> 00:00:37,627
+Object below becomes unreachable dead code!
+
+7
+00:00:37,633 --> 00:00:44,033
+Keep opening { on same line as return!
+
+8
+00:00:44,033 --> 00:00:52,753
+Follow Sukanta Hui • #13: map(parseInt)!
