@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:14,000
+Welcome to Coder & AccoTax! Time Complexity Part 1: Step Calculation & 5 Rules.
+
+2
+00:00:14,000 --> 00:00:32,256
+Time Complexity measures operation growth vs N (not seconds!) | a + b = O(1).
+
+3
+00:00:32,717 --> 00:00:48,717
+Line-by-Line Sum: sum=0 (1x) | for i < N (N+1 checks, N i++).
+
+4
+00:00:48,717 --> 00:01:05,405
+Body sum += a[i] (N times) + return sum (1 time) -> Total = 3N + 3 steps!
+
+5
+00:01:05,867 --> 00:01:21,867
+Rule 1: Drop Constants -> 3N + 3 simplifies to O(N) Linear Time!
+
+6
+00:01:21,867 --> 00:01:39,659
+Rule 2: Keep Dominant Power -> 5N^2 + 100N + 500 = O(N^2) (N=10k => 10^8)!
+
+7
+00:01:40,117 --> 00:01:54,117
+Sequential Loops ADD: Loop(N) + Loop(N) = 2N -> O(N)!
+
+8
+00:01:54,117 --> 00:02:10,789
+Nested Loops MULTIPLY: N * N -> O(N^2) | if-else takes MAX branch -> O(N)!
+
+9
+00:02:11,250 --> 00:02:23,750
+5 Golden Rules: Count -> Add Seq -> Mult Nest -> Max Branch -> Drop Constants!
+
+10
+00:02:23,750 --> 00:02:34,866
+Scan QR or visit codernaccotax.co.in for our interactive Complexity Solver!
