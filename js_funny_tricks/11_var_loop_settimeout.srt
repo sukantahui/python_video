@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:08,600
+#1 JS interview trap: var + setTimeout!
+
+2
+00:00:08,600 --> 00:00:16,032
+Prints 0, 1, 2 or 3, 3, 3? 3s to guess!
+
+3
+00:00:18,983 --> 00:00:21,983
+Gotcha: it prints 3 every single time!
+
+4
+00:00:21,983 --> 00:00:29,583
+var is function-scoped: 1 shared i!
+
+5
+00:00:29,583 --> 00:00:34,183
+Loop finishes fast → bumps i to 3!
+
+6
+00:00:34,183 --> 00:00:39,455
+Timers wake up & all read 3!
+
+7
+00:00:39,467 --> 00:00:47,967
+Replace var with let → prints 0, 1, 2!
+
+8
+00:00:47,967 --> 00:00:57,731
+Follow Sukanta Hui • #12: return + newline!
