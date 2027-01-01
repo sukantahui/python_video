@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:12,000
+Welcome to Coder & AccoTax! Graph Mastery Part 18 Finale: Network Max-Flow & Min-Cut.
+
+2
+00:00:12,000 --> 00:00:25,416
+Flow Rules: 0 <= flow <= capacity, and Flow_in == Flow_out at intermediate vertices.
+
+3
+00:00:25,867 --> 00:00:53,563
+Edmonds-Karp BFS pushes +12 on S->1->3->T and adds +12 reverse residual r[v][u]!
+
+4
+00:00:54,017 --> 00:01:12,017
+Augment +4 (S->2->4->T) and +7 (S->2->4->3->T): Max-Flow = 23 in O(V * E^2)!
+
+5
+00:01:12,017 --> 00:01:32,633
+Max-Flow == Min-Cut Theorem: Cut edges (1->3:12) + (4->3:7) + (4->T:4) = 23!
+
+6
+00:01:33,083 --> 00:01:49,083
+Exam Decision Matrix: Unwtd->BFS | >=0->Dijkstra | <0->Bellman/DAG | All->Floyd.
+
+7
+00:01:49,083 --> 00:02:04,115
+Spanning Tree -> Kruskal/Prim | Cycle/Bridge -> DFS/Tarjan | Throughput -> Max-Flow!
+
+8
+00:02:04,567 --> 00:02:18,567
+Graph Mastery 18-Part Series Complete! Reverse residuals + Max-Flow == Min-Cut.
+
+9
+00:02:18,567 --> 00:02:32,599
+Scan QR or visit codernaccotax.co.in for ALL 16 Graph Chapters & Interactive Labs!
