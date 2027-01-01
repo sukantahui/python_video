@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,000
+Quick JS puzzle!
+
+2
+00:00:02,000 --> 00:00:06,900
+[] + {} gives "[object Object]"!
+
+3
+00:00:06,900 --> 00:00:12,672
+What does {} + [] give? 3s to guess!
+
+4
+00:00:15,633 --> 00:00:18,633
+Plot twist: it gives ZERO!
+
+5
+00:00:18,633 --> 00:00:21,333
+Why does order change the answer?
+
+6
+00:00:21,333 --> 00:00:28,033
+{} at line start = empty code block!
+
+7
+00:00:28,033 --> 00:00:32,533
+JS only runs unary +[]!
+
+8
+00:00:32,533 --> 00:00:41,937
+[] -> "" -> 0! Wrap in (...) to fix!
+
+9
+00:00:41,950 --> 00:00:46,950
+Wrap object literals in parentheses!
+
+10
+00:00:46,950 --> 00:00:57,286
+Series B #06: 1<2<3 vs 3>2>1!
