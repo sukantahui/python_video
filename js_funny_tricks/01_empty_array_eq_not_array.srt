@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,200
+Quick JS brain teaser!
+
+2
+00:00:02,200 --> 00:00:05,700
+What does [] == ![] return?
+
+3
+00:00:05,700 --> 00:00:09,936
+True or false? 3 seconds to guess!
+
+4
+00:00:13,183 --> 00:00:16,183
+Plot twist: it returns TRUE!
+
+5
+00:00:16,183 --> 00:00:19,383
+How can a value equal its opposite?
+
+6
+00:00:19,383 --> 00:00:23,783
+Arrays are truthy, so ![] is false.
+
+7
+00:00:23,783 --> 00:00:27,483
+== converts both sides to numbers:
+
+8
+00:00:27,483 --> 00:00:32,783
+false -> 0, and [] -> "" -> 0!
+
+9
+00:00:32,783 --> 00:00:36,679
+JS literally compares 0 == 0!
+
+10
+00:00:36,683 --> 00:00:40,283
+Never trust loose equality (==)!
+
+11
+00:00:40,283 --> 00:00:45,283
+Use === so [] === ![] is false!
+
+12
+00:00:45,283 --> 00:00:51,395
+Follow for Trick #02: "baNaNa"!

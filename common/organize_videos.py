@@ -13,7 +13,12 @@ from common.project_paths import setup_project_paths
 
 ROOT_DIR = setup_project_paths()
 
-CATEGORY_FOLDERS = ("dsa", "digital_electronics", "excel", "javascript", "branding", "greetings", "basics")
+CATEGORY_FOLDERS = ("dsa", "digital_electronics", "excel", "javascript", "js_funny_tricks", "branding", "greetings", "basics")
+
+RES_SUBFOLDERS = {
+    "3840p60": "4k_vertical",
+    "1920p60": "hd_vertical",
+}
 
 
 def link_or_copy(src: Path, dst: Path) -> None:
@@ -56,22 +61,37 @@ def main() -> None:
 
     linked = 0
     seen_stems: set[str] = set()
-    for mp4 in sorted((ROOT_DIR / "media" / "videos").glob("*/2160p60/*.mp4")) + sorted(
-        (ROOT_DIR / "media" / "videos").glob("*/1920p60/*.mp4")
-    ):
-        stem = mp4.parts[-3]
-        if stem in seen_stems:
-            continue
-        seen_stems.add(stem)
-        rel_dir = stem_to_rel_dir.get(stem, Path("other"))
-        target_dir = out_root / rel_dir
-        out_mp4_name = serial_output_name(stem, mp4.name)
-        link_or_copy(mp4, target_dir / out_mp4_name)
-        linked += 1
-        srt = mp4.with_suffix(".srt")
-        if srt.exists():
-            out_srt_name = Path(out_mp4_name).with_suffix(".srt").name
-            link_or_copy(srt, target_dir / out_srt_name)
+    # 1. JS Funny Tricks: keep BOTH 4k_vertical (3840p60) & hd_vertical (1920p60) subfolders neatly organized
+    for res_folder, out_sub in RES_SUBFOLDERS.items():
+        for mp4 in sorted((ROOT_DIR / "media" / "videos").glob(f"*/{res_folder}/*.mp4")):
+            stem = mp4.parts[-3]
+            rel_dir = stem_to_rel_dir.get(stem, Path("other"))
+            if rel_dir.parts and rel_dir.parts[0] == "js_funny_tricks":
+                target_dir = out_root / rel_dir / out_sub
+                out_mp4_name = serial_output_name(stem, mp4.name)
+                link_or_copy(mp4, target_dir / out_mp4_name)
+                linked += 1
+                srt = mp4.with_suffix(".srt")
+                if srt.exists():
+                    link_or_copy(srt, target_dir / Path(out_mp4_name).with_suffix(".srt").name)
+                seen_stems.add(stem)
+
+    # 2. All other series: pick highest available final quality (2160p60 > 3840p60 > 1920p60 > 1080p60)
+    for res_folder in ("2160p60", "3840p60", "1920p60", "1080p60"):
+        for mp4 in sorted((ROOT_DIR / "media" / "videos").glob(f"*/{res_folder}/*.mp4")):
+            stem = mp4.parts[-3]
+            if stem in seen_stems:
+                continue
+            seen_stems.add(stem)
+            rel_dir = stem_to_rel_dir.get(stem, Path("other"))
+            target_dir = out_root / rel_dir
+            out_mp4_name = serial_output_name(stem, mp4.name)
+            link_or_copy(mp4, target_dir / out_mp4_name)
+            linked += 1
+            srt = mp4.with_suffix(".srt")
+            if srt.exists():
+                out_srt_name = Path(out_mp4_name).with_suffix(".srt").name
+                link_or_copy(srt, target_dir / out_srt_name)
     print(f"Organized {linked} final MP4 files into {out_root}")
 
 
