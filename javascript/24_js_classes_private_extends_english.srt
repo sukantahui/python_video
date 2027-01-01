@@ -1,0 +1,43 @@
+1
+00:00:01,650 --> 00:00:12,500
+ES6 Classes: private #fields, static helpers & extends!
+
+2
+00:00:12,500 --> 00:00:19,430
+Underneath, JS classes still run directly on prototypes.
+
+3
+00:00:19,430 --> 00:00:28,098
+Methods land on .prototype & class bodies are strict mode!
+
+4
+00:00:28,550 --> 00:00:42,100
+_balance was only a convention — anyone could mutate it.
+
+5
+00:00:42,100 --> 00:00:58,646
+#balance is engine-private: outside access = SyntaxError!
+
+6
+00:00:59,100 --> 00:01:10,220
+static methods & fields belong to the class itself!
+
+7
+00:01:10,220 --> 00:01:23,676
+Call Account.fromJSON(), never on an object instance.
+
+8
+00:01:24,133 --> 00:01:34,163
+extends wires the subclass prototype chain automatically.
+
+9
+00:01:34,163 --> 00:01:49,189
+Always call super() before 'this' (else ReferenceError!).
+
+10
+00:01:49,650 --> 00:02:06,270
+Mastered: ES6 classes, #fields, static & super()!
+
+11
+00:02:06,270 --> 00:02:18,090
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: this!
