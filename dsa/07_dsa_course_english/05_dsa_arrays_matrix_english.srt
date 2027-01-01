@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:13,500
+Welcome to Coder & AccoTax! DSA Part 5: Array Memory, Dynamic Array & Matrix.
+
+2
+00:00:13,500 --> 00:00:39,624
+Base 1000 + 3*4 = 1012 -> O(1) Access! malloc=Garbage, calloc=Zero.
+
+3
+00:00:40,083 --> 00:00:51,083
+Dynamic Array doubles capacity 2->4->8 -> Amortized O(1) push!
+
+4
+00:00:51,083 --> 00:01:07,683
+Always assign realloc() to temp & check NULL before updating p!
+
+5
+00:01:08,150 --> 00:01:27,650
+C/Python 2D Row-Major Order: Row-by-row loop maximizes L1 CPU Cache hits!
+
+6
+00:01:27,650 --> 00:01:38,054
+When mostly zero, store Sparse Matrix as 3-Tuple (Row, Col, Val)!
+
+7
+00:01:38,517 --> 00:02:05,517
+Prefix Sum [3,1,4,1,5,9] -> [3,4,8,9,14,23] -> sum(2..4) = 14-4 = 10 O(1)!
+
+8
+00:02:05,517 --> 00:02:20,637
+Kadane's Max Subarray resets negative runs to 0 -> [4,-1,2,1] = 6 in O(N)!
+
+9
+00:02:21,100 --> 00:02:36,600
+a[i] == *(a+i) == i[a]! Always call free(p) and set p = NULL.
+
+10
+00:02:36,600 --> 00:02:46,420
+Scan QR or visit codernaccotax.co.in for C code & array exercises!
