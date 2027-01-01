@@ -1,0 +1,39 @@
+1
+00:00:01,650 --> 00:00:12,930
+Segment 7 Ep 2: Symbols, WeakMap, WeakSet & Memory Safety!
+
+2
+00:00:12,930 --> 00:00:29,274
+Symbol('id') !== Symbol('id') — zero naming collisions!
+
+3
+00:00:29,733 --> 00:00:43,483
+Symbols stay hidden from Object.keys() & for...in loops.
+
+4
+00:00:43,483 --> 00:01:01,077
+Well-known: Symbol.iterator, toStringTag & toPrimitive!
+
+5
+00:01:01,533 --> 00:01:18,063
+Regular Map holds strong refs & blocks garbage collection.
+
+6
+00:01:18,063 --> 00:01:30,381
+WeakMap uses weak object keys — GC cleans automatically!
+
+7
+00:01:30,833 --> 00:01:41,013
+WeakSet tracks visited objects safely with zero leaks!
+
+8
+00:01:41,013 --> 00:02:00,209
+No .size or iteration | Always clear timers & listeners.
+
+9
+00:02:00,667 --> 00:02:14,017
+Mastered: Symbols, WeakMap, WeakSet & GC safety!
+
+10
+00:02:14,017 --> 00:02:28,123
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Errors!
