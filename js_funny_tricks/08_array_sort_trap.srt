@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,700
+Classic JS interview trap!
+
+2
+00:00:02,700 --> 00:00:08,500
+[10, 2, 1].sort() -> [1,2,10] or [1,10,2]?
+
+3
+00:00:08,500 --> 00:00:11,088
+3 seconds to guess!
+
+4
+00:00:14,300 --> 00:00:17,300
+Shocking result: [1, 10, 2]!
+
+5
+00:00:17,300 --> 00:00:19,700
+Why does 10 come before 2?
+
+6
+00:00:19,700 --> 00:00:26,400
+JS converts numbers to strings & sorts A-Z!
+
+7
+00:00:26,400 --> 00:00:33,428
+"1" comes before "2" → "10" beats "2"!
+
+8
+00:00:33,433 --> 00:00:39,633
+Pass comparator: (a, b) => a - b!
+
+9
+00:00:39,633 --> 00:00:44,733
+Remember: .sort() mutates the array!
+
+10
+00:00:44,733 --> 00:00:53,617
+Trick #09: null >= 0 vs null == 0!
