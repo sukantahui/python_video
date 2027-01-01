@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:04,900
+JS plot twist: NaN = Not-a-Number!
+
+2
+00:00:04,900 --> 00:00:09,600
+What does typeof NaN return?
+
+3
+00:00:09,600 --> 00:00:12,216
+3 seconds to guess!
+
+4
+00:00:14,617 --> 00:00:19,417
+typeof NaN returns "number"!
+
+5
+00:00:19,417 --> 00:00:27,617
+NaN is an error code inside Number!
+
+6
+00:00:27,617 --> 00:00:32,217
+Examples: 0/0, Math.sqrt(-1), Number('hi')
+
+7
+00:00:32,217 --> 00:00:37,417
+Bonus twist: NaN === NaN is FALSE!
+
+8
+00:00:37,417 --> 00:00:42,049
+Only JS value NOT equal to itself!
+
+9
+00:00:42,050 --> 00:00:45,650
+Never write x === NaN!
+
+10
+00:00:45,650 --> 00:00:50,650
+Always use Number.isNaN(x)!
+
+11
+00:00:50,650 --> 00:00:59,138
+Follow for Trick #05: []+{} vs {}+[]!

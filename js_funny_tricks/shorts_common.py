@@ -297,7 +297,7 @@ def setup_short_chrome(
     return set_subtitle
 
 
-def play_countdown(scene: Scene, sfx_dir: Path, center_y: float = -3.45, fade_extra=None) -> None:
+def play_countdown(scene: Scene, sfx_dir: Path, center_y: float = -3.45, fade_extra=None, step_dur: float = 0.94) -> None:
     """Play an animated 3-2-1 circular arc countdown with subtle audio ticks."""
     sfx_3 = make_tick_sfx(sfx_dir / "tick_3.wav", freq=440.0)
     sfx_2 = make_tick_sfx(sfx_dir / "tick_2.wav", freq=523.25)
@@ -308,7 +308,7 @@ def play_countdown(scene: Scene, sfx_dir: Path, center_y: float = -3.45, fade_ex
     cd_ring = Arc(radius=0.86, start_angle=PI / 2, angle=TAU, stroke_color=JS_YELLOW, stroke_width=10.0).move_to(cd_center).set_z_index(14)
     cd_num = Text("3", font="Consolas", font_size=52, color=JS_YELLOW, weight=BOLD).move_to(cd_center).set_z_index(15)
 
-    scene.play(FadeIn(cd_track, scale=0.8), FadeIn(cd_ring), FadeIn(cd_num, scale=1.25), run_time=0.18)
+    scene.play(FadeIn(cd_track, scale=0.8), FadeIn(cd_ring), FadeIn(cd_num, scale=1.25), run_time=0.16)
     for label, sfx, col, ang_frac in [
         ("3", sfx_3, JS_YELLOW, 2.0 / 3.0),
         ("2", sfx_2, CYAN, 1.0 / 3.0),
@@ -318,9 +318,9 @@ def play_countdown(scene: Scene, sfx_dir: Path, center_y: float = -3.45, fade_ex
         new_num = Text(label, font="Consolas", font_size=52, color=col, weight=BOLD).move_to(cd_center).set_z_index(15)
         cd_num.become(new_num)
         new_arc = Arc(radius=0.86, start_angle=PI / 2, angle=TAU * ang_frac, stroke_color=col, stroke_width=10.0).move_to(cd_center).set_z_index(14)
-        scene.play(Transform(cd_ring, new_arc), cd_num.animate.scale(1.18), run_time=0.94, rate_func=linear)
+        scene.play(Transform(cd_ring, new_arc), cd_num.animate.scale(1.18), run_time=step_dur, rate_func=linear)
 
     fades = [FadeOut(VGroup(cd_track, cd_ring, cd_num), scale=0.7)]
     if fade_extra is not None:
         fades.append(FadeOut(fade_extra))
-    scene.play(*fades, run_time=0.20)
+    scene.play(*fades, run_time=0.18)
