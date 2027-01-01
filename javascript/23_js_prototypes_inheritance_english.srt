@@ -1,0 +1,43 @@
+1
+00:00:01,650 --> 00:00:11,880
+Segment 6 Ep 1: Prototypes, Classes & Object-Oriented Design!
+
+2
+00:00:11,880 --> 00:00:25,480
+JS objects link directly to other objects via prototypes.
+
+3
+00:00:25,480 --> 00:00:33,834
+Modern class syntax is clean sugar over this exact chain!
+
+4
+00:00:34,300 --> 00:00:47,200
+dog.speak() checks dog first, then climbs [[Prototype]].
+
+5
+00:00:47,200 --> 00:01:01,492
+Animal.prototype -> Object.prototype -> null (undefined).
+
+6
+00:01:01,950 --> 00:01:19,700
+fn.prototype = shared blueprint | __proto__ = instance link.
+
+7
+00:01:19,700 --> 00:01:32,406
+Never mutate __proto__! Use Object.create & getPrototypeOf.
+
+8
+00:01:32,867 --> 00:01:51,167
+10,000 instances share ONE prototype method in memory!
+
+9
+00:01:51,167 --> 00:02:00,707
+Use Object.hasOwn(obj, key) to check own vs inherited.
+
+10
+00:02:01,167 --> 00:02:16,497
+Mastered: prototype chain, [[Prototype]], shared methods!
+
+11
+00:02:16,497 --> 00:02:30,831
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Classes!
