@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,000
+Welcome to Coder & AccoTax! Complexity Part 6: Top 6 Common Mistakes & Traps!
+
+2
+00:00:12,000 --> 00:00:32,688
+Trap #1: for(i < strlen(s)) rescans string -> O(N^2)! Cache len & pass &ref!
+
+3
+00:00:33,150 --> 00:00:47,650
+Trap #2: Distinct inputs A[M] & B[N] sequentially => O(M + N) (NOT O(N)!).
+
+4
+00:00:47,650 --> 00:01:01,566
+Matrix with R rows x C cols => O(R * C) — keep distinct dimension variables!
+
+5
+00:01:02,017 --> 00:01:16,017
+Trap #3: Two-Pointer / Sliding Window while inside for -> NOT O(N^2)!
+
+6
+00:01:16,017 --> 00:01:27,505
+Left pointer never resets -> total moves N + N = 2N => Linear O(N)!
+
+7
+00:01:27,967 --> 00:01:46,967
+Traps #4-5: Immutable s += ch (Py/Java) copies O(N^2) -> use StringBuilder/join!
+
+8
+00:01:46,967 --> 00:02:01,903
+Trap #6: Early break gives Best Case Ω(1), yet Worst Case remains O(N)!
+
+9
+00:02:02,367 --> 00:02:16,367
+6 Traps: strlen/copy | M+N & R*C | Monotone While | s += ch | Early Break!
+
+10
+00:02:16,367 --> 00:02:27,687
+Scan QR or visit codernaccotax.co.in for interactive Mistake Drills!
