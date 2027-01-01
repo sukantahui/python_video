@@ -1,0 +1,39 @@
+1
+00:00:01,650 --> 00:00:16,200
+Segment 7 Ep 3: Error Handling & Production Debugging!
+
+2
+00:00:16,200 --> 00:00:27,642
+Fail loudly, preserve context & recover gracefully!
+
+3
+00:00:28,100 --> 00:00:42,650
+finally ALWAYS executes — ideal for cleanup & spinners.
+
+4
+00:00:42,650 --> 00:00:52,484
+Never use empty catch {} — silent failures hide bugs!
+
+5
+00:00:52,950 --> 00:01:05,100
+Extend Error with name, statusCode & retryable flags.
+
+6
+00:01:05,100 --> 00:01:19,038
+ES2022 { cause: err } preserves the original error chain!
+
+7
+00:01:19,500 --> 00:01:33,980
+Level up: console.table(), console.trace() & source maps.
+
+8
+00:01:33,980 --> 00:01:44,292
+Hook global 'unhandledrejection' & 'error' listeners!
+
+9
+00:01:44,750 --> 00:02:02,370
+Mastered: try/finally, custom Errors, cause & DevTools!
+
+10
+00:02:02,370 --> 00:02:16,886
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Perf!
