@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,900
+JS riddle! "11" + 1 gives "111"!
+
+2
+00:00:04,900 --> 00:00:10,416
+What does "11" - 1 give? 3s to guess!
+
+3
+00:00:13,617 --> 00:00:16,317
+Surprise: it gives number 10!
+
+4
+00:00:16,317 --> 00:00:19,317
+Why do + and - behave so differently?
+
+5
+00:00:19,317 --> 00:00:25,017
++ has 2 jobs: add OR join strings!
+
+6
+00:00:25,017 --> 00:00:30,117
+With any string, + converts both to text!
+
+7
+00:00:30,117 --> 00:00:37,617
+Minus only does math → 11 - 1 = 10!
+
+8
+00:00:37,633 --> 00:00:41,933
+Convert form strings with Number(val)!
+
+9
+00:00:41,933 --> 00:00:49,609
+Follow Sukanta Hui • Series C: var + setTimeout!

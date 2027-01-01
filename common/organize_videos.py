@@ -57,7 +57,10 @@ def main() -> None:
                 existing.unlink()
         for d in sorted(out_root.rglob("*"), reverse=True):
             if d.is_dir() and not any(d.iterdir()):
-                d.rmdir()
+                try:
+                    d.rmdir()
+                except OSError:
+                    pass
 
     linked = 0
     seen_stems: set[str] = set()
