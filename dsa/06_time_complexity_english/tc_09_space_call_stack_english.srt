@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:11,000
+Welcome to Coder & AccoTax! Complexity Part 9: Space & Call Stack!
+
+2
+00:00:11,000 --> 00:00:24,456
+Total Space (Input + Extra) vs Auxiliary Space (extra temporary RAM)!
+
+3
+00:00:24,917 --> 00:00:44,417
+Array Reverse: Copy => Aux O(N) | 2-Pointer Swap => Aux O(1) In-Place!
+
+4
+00:00:44,417 --> 00:00:56,021
+Allocating a 2D N x N DP Matrix takes O(N^2) Auxiliary Space!
+
+5
+00:00:56,483 --> 00:01:09,983
+Recursion Trap: Even with no extra arrays, Call Stack holds stack frames!
+
+6
+00:01:09,983 --> 00:01:25,091
+Linear Fact / DFS = O(N) Stack Space | Rec Binary Search = O(log N)!
+
+7
+00:01:25,550 --> 00:01:45,050
+Fib Trick: Time O(2^N), yet only 1 path sits on Stack => Space O(N)!
+
+8
+00:01:45,050 --> 00:01:57,350
+Merge Sort = O(N) Temp Array | In-Place Quick Sort = O(log N) Avg Stack!
+
+9
+00:01:57,817 --> 00:02:19,317
+RAM Math: 1M ints ≈ 4 MB | Depth > 10^5 risks Stack Overflow!
+
+10
+00:02:19,317 --> 00:02:28,633
+Scan QR or visit codernaccotax.co.in for the full Space Complexity Chart!

@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:11,000
+Welcome to Coder & AccoTax! DSA Course Part 1: Time & Space Complexity.
+
+2
+00:00:11,000 --> 00:00:26,500
+3-Step Recipe: Count Ops, Drop Constants & Lower Terms -> 3n^2+5n+2 = O(n^2)!
+
+3
+00:00:26,500 --> 00:00:35,376
+Worst Case = Big-O (O), Best Case = Omega (Ω), Tight Bound = Theta (Θ)!
+
+4
+00:00:35,833 --> 00:00:52,333
+Loop Trick (n = 16): Single Loop 0..n-1 runs 16 times -> Big-O(n)!
+
+5
+00:00:52,333 --> 00:01:04,333
+Halving Loop (i /= 2): 16->8->4->2->1 takes only 4 steps -> O(log n)!
+
+6
+00:01:04,333 --> 00:01:15,697
+Triangle Nested Loop (j = i..n) sums 136 steps -> still O(n^2)!
+
+7
+00:01:16,150 --> 00:01:32,650
+Sequential Loops (Distinct M & N inputs) -> O(M) + O(N) = O(M + N)!
+
+8
+00:01:32,650 --> 00:01:44,974
+if-else Branch picks the heavier worst case -> max(O(1), O(n)) = O(n)!
+
+9
+00:01:45,433 --> 00:01:56,433
+Factorial: n active frames on Call Stack -> Time O(n), Aux Space O(n)!
+
+10
+00:01:56,433 --> 00:02:11,933
+Binary Search = O(log n) | Merge Sort (log n lvls x n work) = O(n log n)!
+
+11
+00:02:11,933 --> 00:02:21,625
+Naive Fibonacci spawns 2 children per node -> Exponential O(2^n)!
+
+12
+00:02:22,083 --> 00:02:38,583
+n=1000 Scale: O(1)=1 | O(log n)≈10 | O(n)=1000 | O(n log n)≈10k | O(n^2)=1M!
+
+13
+00:02:38,583 --> 00:02:47,083
+Auxiliary Space = Extra Heap Memory + Recursion Call Stack frames!
+
+14
+00:02:47,083 --> 00:02:57,051
+Scan QR or visit codernaccotax.co.in for Notes & Interactive Solver!

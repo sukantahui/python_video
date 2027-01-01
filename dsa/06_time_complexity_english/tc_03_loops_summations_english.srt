@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:14,000
+Welcome to Coder & AccoTax! Complexity Part 3: Single & Nested Loop Analysis.
+
+2
+00:00:14,000 --> 00:00:33,576
+Fixed loop 0..100 => O(1) | Strided loop (i++, i--, i += 5) => N/5 = O(N)!
+
+3
+00:00:34,033 --> 00:00:52,033
+Independent Loops: N x N => O(N^2) | M rows x N cols => O(M * N) (Not O(N^2)!).
+
+4
+00:00:52,033 --> 00:01:04,297
+3 Equal Nested Loops (i, j, k from 0..N-1) => Time Complexity = O(N^3)!
+
+5
+00:01:04,750 --> 00:01:20,750
+Dependent Inner Loop (j = 0..i or i..N): 1+2+3+...+N = N(N+1)/2 Steps!
+
+6
+00:01:20,750 --> 00:01:35,014
+At N=100: 5,050 steps (~0.5 N^2), yet dropping 1/2 gives Big-O(N^2)!
+
+7
+00:01:35,467 --> 00:01:51,467
+Interview Trap: Outer for(i=0..N) + Non-resetting while(j<N && a[j]<b[i]) j++!
+
+8
+00:01:51,467 --> 00:02:05,923
+Pointer j never resets -> advances at most N total steps -> 2N = O(N), NOT O(N^2)!
+
+9
+00:02:06,383 --> 00:02:19,383
+Recap: Stride->O(N), Matrix->O(MN), Triangle->O(N^2), Monotone While->O(N)!
+
+10
+00:02:19,383 --> 00:02:29,519
+Scan QR or visit codernaccotax.co.in for our Loop Summation Solver!

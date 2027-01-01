@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:14,000
+Welcome to Coder & AccoTax! Complexity Part 5: Growth Classes & Constraints.
+
+2
+00:00:14,000 --> 00:00:32,784
+Order: O(1) < loglogN < logN < √N < N < N log N < N^2 < 2^N < O(N!)!
+
+3
+00:00:33,250 --> 00:00:46,750
+1 Second CPU Limit ≈ 10^8 (100 Million) Simple Operations!
+
+4
+00:00:46,750 --> 00:01:00,298
+Total Ops <= 10^8 => Accepted (AC) | Over 10^8 => Time Limit Exceeded (TLE)!
+
+5
+00:01:00,750 --> 00:01:15,750
+N <= 10 -> O(N!) (3.6M) | N <= 20 -> O(2^N) (1M Bitmask / Backtrack)!
+
+6
+00:01:15,750 --> 00:01:29,358
+N <= 500 -> O(N^3) (1.25x10^8) | N <= 5,000 -> O(N^2) (2.5x10^7 Safe)!
+
+7
+00:01:29,817 --> 00:01:44,817
+N = 10^5: O(N^2) = 10^10 (~100s TLE!) -> MUST use O(N) or O(N log N)!
+
+8
+00:01:44,817 --> 00:01:59,385
+N = 10^9: Even O(N) TLEs -> Only O(√N) (~31,622), O(log N), or O(1)!
+
+9
+00:01:59,850 --> 00:02:14,350
+N=1000 Scale: O(1)=1, log=10, √N=32, N=1k, NlogN=10k, N^2=1M!
+
+10
+00:02:14,350 --> 00:02:26,466
+Scan QR or visit codernaccotax.co.in for our Growth Atlas & Constraint Solver!

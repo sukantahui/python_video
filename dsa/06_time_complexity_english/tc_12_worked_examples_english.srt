@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:11,500
+Welcome to Coder & AccoTax! Complexity Part 12 Grand Finale: 10 Tricky Snippets!
+
+2
+00:00:11,500 --> 00:00:21,720
+Exam, Viva & Interview loop bounds, steps & recursion solved live!
+
+3
+00:00:22,183 --> 00:00:51,683
+#1: i+=2 => O(N) | #2: j*=2 => O(log N) | #3: N * log N => O(N log N)!
+
+4
+00:00:51,683 --> 00:01:01,135
+#4: Sequential Loops N + N^2 + N log N => Dominant O(N^2)!
+
+5
+00:01:01,600 --> 00:01:21,600
+#5: j=0..i => N(N-1)/2 = O(N^2) | #6: Persistent j++ => Amortized O(N)!
+
+6
+00:01:21,600 --> 00:01:36,100
+Non-reset while j++ never resets to 0 -> Total moves <= N => O(N)!
+
+7
+00:01:36,100 --> 00:01:44,800
+#7: i*i < N => O(sqrt(N)) Square-Root Bound!
+
+8
+00:01:45,267 --> 00:02:01,767
+#8: j+=i => Harmonic O(N log N)!
+
+9
+00:02:01,767 --> 00:02:11,767
+#9: f(n-1) called twice per step => Exponential O(2^N) Tree!
+
+10
+00:02:11,767 --> 00:02:28,275
+#10: N-loop + n/=2 => N + N/2 + N/4 + ... = 2N => Linear O(N)!
+
+11
+00:02:28,733 --> 00:02:43,733
+Congratulations! All 12 Parts of Time & Space Complexity Series Complete!
+
+12
+00:02:43,733 --> 00:02:55,877
+Scan QR or visit codernaccotax.co.in for Complexity Solver, Quiz & Notes!

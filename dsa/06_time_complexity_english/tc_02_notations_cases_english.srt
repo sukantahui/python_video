@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:14,000
+Welcome to Coder & AccoTax! Complexity Part 2: Big-O, Omega & Theta Bounds.
+
+2
+00:00:14,000 --> 00:00:29,496
+Exact count 4N^2 + 7N + 2 is machine-dependent -> Asymptotic Bounds as N -> inf!
+
+3
+00:00:29,950 --> 00:00:44,950
+Big-O (O) = Upper Ceiling: f(n) <= c*g(n) | Omega (Ω) = Lower Floor >= c*g(n).
+
+4
+00:00:44,950 --> 00:00:58,630
+Big-Theta (Θ) = Tight Sandwich Bound when Upper == Lower (e.g., 2N+5 = Θ(N))!
+
+5
+00:00:59,083 --> 00:01:19,083
+Linear Search [10,25,30,45,99]: Target 10 @ idx 0 => Best Ω(1) | Mid => Avg Θ(N).
+
+6
+00:01:19,083 --> 00:01:34,459
+Target missing or @ N-1 => scans all N items -> Worst Big-O(N) (Interviews ask!)
+
+7
+00:01:34,917 --> 00:01:50,917
+GATE Trap — Little-o (<): N = O(N) & N = O(N^2) TRUE, yet N = o(N) is FALSE!
+
+8
+00:01:50,917 --> 00:02:04,053
+Strict Inequality: N = o(N^2) TRUE (<) | N^2 = ω(N) TRUE (>)!
+
+9
+00:02:04,517 --> 00:02:17,517
+Cheat Sheet: O(<=), Ω(>=), Θ(==), o(<), ω(>) | Cases = Inputs, Notations = Bounds!
+
+10
+00:02:17,517 --> 00:02:28,733
+Scan QR or visit codernaccotax.co.in for Asymptotic Proofs & Practice MCQs!
