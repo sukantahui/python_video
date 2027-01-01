@@ -1,0 +1,39 @@
+1
+00:00:01,650 --> 00:00:13,850
+Segment 8 Ep 1: Node.js Runtime, libuv, Buffers & Streams!
+
+2
+00:00:13,850 --> 00:00:28,122
+V8 + libuv power non-blocking file, TCP & DNS APIs!
+
+3
+00:00:28,583 --> 00:00:42,783
+1 JS Event Loop thread + OS async network sockets.
+
+4
+00:00:42,783 --> 00:00:55,151
+libuv pool (4 threads): FS, zlib, crypto & DNS lookups!
+
+5
+00:00:55,617 --> 00:01:06,917
+Buffer (on Uint8Array) handles raw binary bytes directly.
+
+6
+00:01:06,917 --> 00:01:22,233
+Slice, encode & stream binary without heavy UTF-16 strings!
+
+7
+00:01:22,683 --> 00:01:36,803
+readFile() on 5 GB crashes RAM — Streams use 64 KB chunks!
+
+8
+00:01:36,803 --> 00:01:52,827
+pipeline() handles backpressure & cleanup automatically!
+
+9
+00:01:53,283 --> 00:02:07,513
+Mastered: V8 + libuv, Buffers, Streams & pipeline()!
+
+10
+00:02:07,513 --> 00:02:22,707
+Scan QR: codernaccotax.co.in/javascript/roadmap | Next: Workers!
