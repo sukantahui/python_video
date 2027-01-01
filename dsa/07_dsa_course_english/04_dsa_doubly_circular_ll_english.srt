@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:11,000
+Welcome to Coder & AccoTax! DSA Part 4: Doubly, Circular LL & Slow-Fast Ptr.
+
+2
+00:00:11,000 --> 00:00:25,536
+Doubly Linked List has 2 pointers: prev & next -> 2-way traverse + O(1) delete!
+
+3
+00:00:26,000 --> 00:00:46,500
+O(1) Delete node X: X->prev->next = X->next; X->next->prev = X->prev; free(X)!
+
+4
+00:00:46,500 --> 00:00:54,344
+No dangling pointers! Powers browser Back-Forward & LRU Cache.
+
+5
+00:00:54,800 --> 00:01:03,300
+Circular Linked List: last node's next links back to head instead of NULL!
+
+6
+00:01:03,300 --> 00:01:19,784
+Keep tail pointer (tail->next = head) -> Begin/End insert O(1) & Round-Robin!
+
+7
+00:01:20,250 --> 00:01:37,750
+3-Pointer Reversal flips curr->next = prev -> O(N) Time, O(1) Space!
+
+8
+00:01:37,750 --> 00:01:54,594
+Floyd's Tortoise & Hare: slow +1, fast +2 -> meet = Cycle, NULL = Middle!
+
+9
+00:01:55,050 --> 00:02:13,050
+Summary: Doubly O(1) Delete | Circular Tail O(1) Ends | Floyd O(N) Time O(1) Space!
+
+10
+00:02:13,050 --> 00:02:21,786
+Scan QR or visit codernaccotax.co.in for full C code & pointer diagrams!
