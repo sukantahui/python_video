@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,000
+JS comedy time!
+
+2
+00:00:02,000 --> 00:00:07,600
+What does "b"+"a"+ +"a"+"a" print?
+
+3
+00:00:07,600 --> 00:00:10,800
+3 seconds to guess!
+
+4
+00:00:14,033 --> 00:00:16,933
+It literally prints "baNaNa"!
+
+5
+00:00:16,933 --> 00:00:19,833
+How did capital N sneak in?
+
+6
+00:00:19,833 --> 00:00:24,433
+Middle trap: +  +"a" (unary plus!)
+
+7
+00:00:24,433 --> 00:00:30,233
+Second + tries to convert 'a' to number
+
+8
+00:00:30,233 --> 00:00:36,833
+'a' is not a number → produces NaN!
+
+9
+00:00:36,833 --> 00:00:42,473
+Glue together: "b"+"a"+"NaN"+"a" = baNaNa!
+
+10
+00:00:42,483 --> 00:00:48,683
+Always guard math with Number.isNaN()!
+
+11
+00:00:48,683 --> 00:00:57,675
+Follow for Trick #03: 0.1 + 0.2 != 0.3!
