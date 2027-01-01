@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:06,200
+JS paradox! Zero-argument Math calls!
+
+2
+00:00:06,200 --> 00:00:10,100
+Is Math.max() < Math.min()?
+
+3
+00:00:10,100 --> 00:00:12,936
+True or false? 3 seconds to guess!
+
+4
+00:00:15,900 --> 00:00:18,900
+Mind blown: it returns TRUE!
+
+5
+00:00:18,900 --> 00:00:21,800
+How can max be smaller than min?
+
+6
+00:00:21,800 --> 00:00:28,400
+Math.max() starts at -Infinity!
+
+7
+00:00:28,400 --> 00:00:34,700
+Math.min() starts at +Infinity!
+
+8
+00:00:34,700 --> 00:00:39,756
+-Infinity < +Infinity → TRUE!
+
+9
+00:00:39,767 --> 00:00:47,967
+Check array length before Math.max(...arr)!
+
+10
+00:00:47,967 --> 00:00:57,119
+Trick #08: [10,2,1].sort() = [1,10,2]!
