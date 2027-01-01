@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,000
+Welcome to Coder & AccoTax! Complexity Part 11: P, NP, NP-Complete & Tradeoffs!
+
+2
+00:00:12,000 --> 00:00:22,488
+Class P: Problems solvable fast in Polynomial Time (Sort, BFS, Dijkstra)!
+
+3
+00:00:22,950 --> 00:00:31,950
+Class NP: Solutions are hard to find, yet easy to verify in Poly Time!
+
+4
+00:00:31,950 --> 00:00:48,894
+NP-Complete (Sudoku, TSP, 3-SAT): Hardest in NP — if 1 is P, then P = NP!
+
+5
+00:00:49,350 --> 00:00:59,350
+Interview Trap: 0/1 Knapsack DP = O(n * W) is Pseudo-Polynomial Time!
+
+6
+00:00:59,350 --> 00:01:20,502
+W=10^9 needs only b=30 bits, yet loop runs 10^9 steps => O(n * 2^b)!
+
+7
+00:01:20,967 --> 00:01:36,967
+Time-Space Tradeoff: Extra O(N) Hash / Memo turns Fib 2^N -> Linear O(N)!
+
+8
+00:01:36,967 --> 00:01:45,783
+Rolling 2-Row DP array cuts Knapsack memory from N*W down to 2*W!
+
+9
+00:01:46,233 --> 00:01:59,733
+Summary: P = Solve | NP = Verify | O(n*W) = Pseudo-Poly | Time<->Space!
+
+10
+00:01:59,733 --> 00:02:08,049
+Scan QR or visit codernaccotax.co.in for the Advanced Complexity Guide!
