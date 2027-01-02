@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:07,950
+Famous JS trap: ["1","2","3"].map(parseInt)
+
+2
+00:00:07,950 --> 00:00:13,224
+[1, 2, 3] or something wild? 3s to guess!
+
+3
+00:00:16,433 --> 00:00:20,633
+Surprise: it returns [1, NaN, NaN]!
+
+4
+00:00:20,633 --> 00:00:25,433
+map() passes each item AND its index!
+
+5
+00:00:25,433 --> 00:00:29,533
+parseInt() reads index as number base!
+
+6
+00:00:29,533 --> 00:00:39,737
+Base 0→1, base 1 invalid, base 2 rejects 3!
+
+7
+00:00:39,750 --> 00:00:46,700
+Use base 10 arrow fn or arr.map(Number)!
+
+8
+00:00:46,700 --> 00:00:54,534
+Follow Sukanta Hui • #14: arr.length = 0!
