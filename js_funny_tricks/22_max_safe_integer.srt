@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:07,200
+16 nines === 1 followed by 16 zeros?
+
+2
+00:00:07,200 --> 00:00:11,160
+false or true? 3 seconds to guess!
+
+3
+00:00:14,600 --> 00:00:19,350
+It returns true — exact same float!
+
+4
+00:00:19,350 --> 00:00:26,050
+64-bit floats have 53 int bits!
+
+5
+00:00:26,050 --> 00:00:35,912
+Above ~9 quadrillion, nines round up!
+
+6
+00:00:35,933 --> 00:00:44,483
+Use BigInt (123n) or IDs as strings!
+
+7
+00:00:44,483 --> 00:00:49,085
+Follow Sukanta Hui • #23: typeof typeof!
