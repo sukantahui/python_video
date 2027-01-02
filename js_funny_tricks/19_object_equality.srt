@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,000
+Identical objects: { a: 1 } === { a: 1 }?
+
+2
+00:00:05,000 --> 00:00:10,680
+true or false? 3 seconds to guess!
+
+3
+00:00:13,883 --> 00:00:18,233
+It returns false! Even == is false!
+
+4
+00:00:18,233 --> 00:00:24,533
+Objects compare by memory address!
+
+5
+00:00:24,533 --> 00:00:30,183
+Two literals build two separate boxes!
+
+6
+00:00:30,183 --> 00:00:35,627
+=== checks addresses → returns false!
+
+7
+00:00:35,633 --> 00:00:43,983
+Compare fields directly or deep-equal!
+
+8
+00:00:43,983 --> 00:00:51,089
+Follow Sukanta Hui • #20: Grand Finale!
