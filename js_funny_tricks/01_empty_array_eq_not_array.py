@@ -21,6 +21,7 @@ import numpy as np
 from manim import *
 from manim.utils.rate_functions import ease_out_back
 from common.digital_logic_common import export_srt_copies, load_audio_clips
+from js_funny_tricks.shorts_common import make_teacher_outro_card
 
 # True 9:16 portrait logical frame coordinates (x in [-4.5, 4.5], y in [-8.0, 8.0])
 config.frame_width = 9.0
@@ -562,26 +563,26 @@ class JSShort01EmptyArray(Scene):
         self.add_sound(str(clip_map["seg_03_tip_cta"][0]))
 
         pipeline_all = VGroup(big_expr, why_hdr, step1, arr1, step2, arr2, step3, arr3, step4, verdict_glow)
-        tip_title = Text("STUDENT PRO-TIP", font="Consolas", font_size=34, color=JS_YELLOW, weight=BOLD).move_to([0.0, 5.15, 0]).set_z_index(12)
+        tip_title = Text("STUDENT PRO-TIP", font="Consolas", font_size=32, color=JS_YELLOW, weight=BOLD).move_to([0.0, 5.18, 0]).set_z_index(12)
 
         bad_card = make_step_card(
             "X", "Loose Equality (AVOID)",
             [("[]", CYAN), ("==", CORAL), ("![]", CORAL), ("→", MUTED), ("true", CORAL)],
             "Hidden coercion bugs happen silently",
-            CORAL, height=1.55,
-        ).move_to([0.0, 3.30, 0])
+            CORAL, height=1.42,
+        ).move_to([0.0, 3.45, 0])
 
         good_card = make_step_card(
             "OK", "Strict Equality (USE THIS!)",
             [("[]", CYAN), ("===", MINT), ("![]", CYAN), ("→", MUTED), ("false", MINT)],
             "Checks value AND type — zero surprises!",
-            MINT, height=1.55,
-        ).move_to([0.0, 1.32, 0])
+            MINT, height=1.42,
+        ).move_to([0.0, 1.72, 0])
 
         rule_ribbon = make_pill(
-            "ALWAYS USE  ===  (STRICT)", MINT, width=7.20, height=0.88,
-            font_size=26, fill_color="#0A2117", stroke_width=3.0,
-        ).move_to([0.0, -0.35, 0]).set_z_index(12)
+            "ALWAYS USE  ===  (STRICT)", MINT, width=7.20, height=0.76,
+            font_size=22, fill_color="#0A2117", stroke_width=2.8,
+        ).move_to([0.0, 0.25, 0]).set_z_index(12)
 
         self.play(
             set_subtitle("Never trust loose equality (==)!", CORAL),
@@ -610,28 +611,35 @@ class JSShort01EmptyArray(Scene):
 
         # Next Short Teaser Card
         next_bg = RoundedRectangle(
-            width=7.60, height=2.12, corner_radius=0.26,
+            width=7.60, height=1.92, corner_radius=0.26,
             fill_color="#1B1606", fill_opacity=0.96,
-            stroke_color=JS_YELLOW, stroke_width=3.0,
-        ).move_to([0.0, -2.55, 0]).set_z_index(12)
-        next_tag = Text("NEXT SHORT • TRICK #02", font="Consolas", font_size=18, color=JS_YELLOW, weight=BOLD).move_to([0.0, -1.86, 0]).set_z_index(13)
-        next_code = Text('"b" + "a" + +"a" + "a"', font="Consolas", font_size=28, color=CYAN, weight=BOLD).move_to([0.0, -2.50, 0]).set_z_index(13)
-        next_ans = Text('→  "baNaNa"  (CLASSIC!)', font="Consolas", font_size=26, color=MINT, weight=BOLD).move_to([0.0, -3.16, 0]).set_z_index(13)
+            stroke_color=JS_YELLOW, stroke_width=2.8,
+        ).move_to([0.0, -1.62, 0]).set_z_index(12)
+        next_tag = Text("NEXT SHORT • TRICK #02", font="Consolas", font_size=17, color=JS_YELLOW, weight=BOLD).move_to([0.0, -1.00, 0]).set_z_index(13)
+        next_code = Text('"b" + "a" + +"a" + "a"', font="Consolas", font_size=26, color=CYAN, weight=BOLD).move_to([0.0, -1.60, 0]).set_z_index(13)
+        next_ans = Text('→  "baNaNa"  (CLASSIC!)', font="Consolas", font_size=23, color=MINT, weight=BOLD).move_to([0.0, -2.18, 0]).set_z_index(13)
         next_card = VGroup(next_bg, next_tag, next_code, next_ans)
 
-        cta_pill = make_pill(
-            "FOLLOW @CODER & ACCOTAX  •  SAVE & SHARE", JS_YELLOW, width=7.40, height=0.74,
-            font_size=18, fill_color="#0D1528", stroke_width=2.4,
-        ).move_to([0.0, -4.38, 0]).set_z_index(12)
-
-        self.play(
-            set_subtitle('Follow for Trick #02: "baNaNa"!', JS_YELLOW),
-            FadeIn(next_card, scale=0.84),
-            FadeIn(cta_pill, shift=UP * 0.25),
-            run_time=0.75,
-            rate_func=ease_out_back,
+        teacher_card, teacher_avatar = make_teacher_outro_card(
+            ROOT_DIR,
+            center_y=-3.98,
+            width=7.60,
+            height=1.48,
+            teacher_name="Sukanta Hui",
+            role_line="Founder & Mentor  •  Coder & AccoTax",
+            cta_line="Follow for Daily JS Tricks!",
         )
-        self.play(cta_pill.animate.scale(1.04), run_time=0.55, rate_func=there_and_back)
+
+        anims = [
+            set_subtitle('Follow for Trick #02: "baNaNa"!', JS_YELLOW),
+            FadeIn(next_card, scale=0.86),
+            FadeIn(teacher_card, shift=UP * 0.30),
+        ]
+        if teacher_avatar is not None:
+            anims.append(FadeIn(teacher_avatar, scale=0.82))
+
+        self.play(*anims, run_time=0.80, rate_func=ease_out_back)
+        self.play(teacher_card[0].animate.set_stroke(opacity=0.58), run_time=0.60, rate_func=there_and_back)
 
         elapsed = self.renderer.time - t_s3
         if d_tip > elapsed:

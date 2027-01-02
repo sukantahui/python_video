@@ -32,6 +32,7 @@ from js_funny_tricks.shorts_common import (
     make_pill,
     make_sparkle_burst,
     make_step_card,
+    make_teacher_outro_card,
     play_countdown,
     setup_short_chrome,
 )
@@ -290,26 +291,26 @@ class JSShort02BaNaNa(Scene):
         self.add_sound(str(clip_map["seg_03_tip_cta"][0]))
 
         pipeline_all = VGroup(big_expr, why_hdr, step1, arr1, step2, arr2, step3, arr3, step4, verdict_glow)
-        tip_title = Text("STUDENT PRO-TIP", font="Consolas", font_size=34, color=JS_YELLOW, weight=BOLD).move_to([0.0, 5.15, 0]).set_z_index(12)
+        tip_title = Text("STUDENT PRO-TIP", font="Consolas", font_size=32, color=JS_YELLOW, weight=BOLD).move_to([0.0, 5.18, 0]).set_z_index(12)
 
         bad_card = make_step_card(
             "X", "Blind Unary Plus (RISKY)",
             [('+"price"', CORAL), ("→", MUTED), ("NaN", CORAL)],
             "Bad input silently poisons your math!",
-            CORAL, height=1.55,
-        ).move_to([0.0, 3.30, 0])
+            CORAL, height=1.42,
+        ).move_to([0.0, 3.45, 0])
 
         good_card = make_step_card(
             "OK", "Validate First (USE THIS!)",
             [("Number.isNaN(", MINT), ('+"a"', CYAN), (") →", MINT), ("true", JS_YELLOW)],
             "Catch invalid strings before calculating!",
-            MINT, height=1.55, expr_font_size=21,
-        ).move_to([0.0, 1.32, 0])
+            MINT, height=1.42, expr_font_size=21,
+        ).move_to([0.0, 1.72, 0])
 
         rule_ribbon = make_pill(
-            "GUARD MATH WITH Number.isNaN()", MINT, width=7.20, height=0.88,
-            font_size=23, fill_color="#0A2117", stroke_width=3.0,
-        ).move_to([0.0, -0.35, 0]).set_z_index(12)
+            "GUARD MATH WITH Number.isNaN()", MINT, width=7.20, height=0.76,
+            font_size=20, fill_color="#0A2117", stroke_width=2.8,
+        ).move_to([0.0, 0.25, 0]).set_z_index(12)
 
         self.play(
             set_subtitle("Always guard math with Number.isNaN()!", MINT),
@@ -327,28 +328,35 @@ class JSShort02BaNaNa(Scene):
             self.wait(6.15 - elapsed)
 
         next_bg = RoundedRectangle(
-            width=7.60, height=2.12, corner_radius=0.26,
+            width=7.60, height=1.92, corner_radius=0.26,
             fill_color="#1B1606", fill_opacity=0.96,
-            stroke_color=JS_YELLOW, stroke_width=3.0,
-        ).move_to([0.0, -2.55, 0]).set_z_index(12)
-        next_tag = Text("NEXT SHORT • TRICK #03", font="Consolas", font_size=18, color=JS_YELLOW, weight=BOLD).move_to([0.0, -1.86, 0]).set_z_index(13)
-        next_code = Text("0.1 + 0.2 === 0.3", font="Consolas", font_size=30, color=CYAN, weight=BOLD).move_to([0.0, -2.50, 0]).set_z_index(13)
-        next_ans = Text("→  false  (0.30000000000000004!)", font="Consolas", font_size=20, color=CORAL, weight=BOLD).move_to([0.0, -3.16, 0]).set_z_index(13)
+            stroke_color=JS_YELLOW, stroke_width=2.8,
+        ).move_to([0.0, -1.62, 0]).set_z_index(12)
+        next_tag = Text("NEXT SHORT • TRICK #03", font="Consolas", font_size=17, color=JS_YELLOW, weight=BOLD).move_to([0.0, -1.00, 0]).set_z_index(13)
+        next_code = Text("0.1 + 0.2 === 0.3", font="Consolas", font_size=27, color=CYAN, weight=BOLD).move_to([0.0, -1.60, 0]).set_z_index(13)
+        next_ans = Text("→  false  (0.30000000000000004!)", font="Consolas", font_size=19, color=CORAL, weight=BOLD).move_to([0.0, -2.18, 0]).set_z_index(13)
         next_card = VGroup(next_bg, next_tag, next_code, next_ans)
 
-        cta_pill = make_pill(
-            "FOLLOW @CODER & ACCOTAX  •  SAVE & SHARE", JS_YELLOW, width=7.40, height=0.74,
-            font_size=18, fill_color="#0D1528", stroke_width=2.4,
-        ).move_to([0.0, -4.38, 0]).set_z_index(12)
-
-        self.play(
-            set_subtitle("Follow for Trick #03: 0.1 + 0.2 != 0.3!", JS_YELLOW),
-            FadeIn(next_card, scale=0.84),
-            FadeIn(cta_pill, shift=UP * 0.25),
-            run_time=0.75,
-            rate_func=ease_out_back,
+        teacher_card, teacher_avatar = make_teacher_outro_card(
+            ROOT_DIR,
+            center_y=-3.98,
+            width=7.60,
+            height=1.48,
+            teacher_name="Sukanta Hui",
+            role_line="Founder & Mentor  •  Coder & AccoTax",
+            cta_line="Follow for Daily JS Tricks!",
         )
-        self.play(cta_pill.animate.scale(1.04), run_time=0.55, rate_func=there_and_back)
+
+        anims = [
+            set_subtitle("Follow for Trick #03: 0.1 + 0.2 != 0.3!", JS_YELLOW),
+            FadeIn(next_card, scale=0.86),
+            FadeIn(teacher_card, shift=UP * 0.30),
+        ]
+        if teacher_avatar is not None:
+            anims.append(FadeIn(teacher_avatar, scale=0.82))
+
+        self.play(*anims, run_time=0.80, rate_func=ease_out_back)
+        self.play(teacher_card[0].animate.set_stroke(opacity=0.58), run_time=0.60, rate_func=there_and_back)
 
         elapsed = self.renderer.time - t_s3
         if d_tip > elapsed:

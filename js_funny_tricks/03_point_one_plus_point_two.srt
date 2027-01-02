@@ -11,33 +11,33 @@ What does 0.1 + 0.2 === 0.3 return?
 True or false? 3 seconds to guess!
 
 4
-00:00:15,033 --> 00:00:17,833
+00:00:15,000 --> 00:00:17,800
 Shocking answer: it is FALSE!
 
 5
-00:00:17,833 --> 00:00:22,633
+00:00:17,800 --> 00:00:22,600
 JS prints 0.30000000000000004!
 
 6
-00:00:22,633 --> 00:00:27,133
+00:00:22,600 --> 00:00:27,100
 Computers store decimals in binary (Base 2)
 
 7
-00:00:27,133 --> 00:00:33,633
+00:00:27,100 --> 00:00:33,600
 1/3 repeats in Base 10; 0.1 repeats in Base 2
 
 8
-00:00:33,633 --> 00:00:38,889
+00:00:33,600 --> 00:00:38,856
 Tiny rounding gives that extra 4!
 
 9
-00:00:38,900 --> 00:00:44,100
+00:00:38,867 --> 00:00:44,067
 Money apps: use integer paise/cents!
 
 10
-00:00:44,100 --> 00:00:46,700
+00:00:44,067 --> 00:00:46,667
 Or compare with Number.EPSILON!
 
 11
-00:00:46,700 --> 00:00:53,588
+00:00:46,667 --> 00:00:53,555
 Follow for Trick #04: typeof NaN = "number"!
