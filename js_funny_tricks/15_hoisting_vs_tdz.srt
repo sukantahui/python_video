@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:06,950
+Series C Finale: call f() before declaring!
+
+2
+00:00:06,950 --> 00:00:11,832
+const arrow: works or crashes? 3s to guess!
+
+3
+00:00:15,033 --> 00:00:18,283
+Arrow function crashes with ReferenceError!
+
+4
+00:00:18,283 --> 00:00:26,233
+function f(){} hoists with its full body!
+
+5
+00:00:26,233 --> 00:00:35,409
+const f sits in TDZ — uninitialized!
+
+6
+00:00:35,417 --> 00:00:39,767
+Declare const functions before calling!
+
+7
+00:00:39,767 --> 00:00:47,369
+Follow Sukanta Hui • #16: typeof null!
