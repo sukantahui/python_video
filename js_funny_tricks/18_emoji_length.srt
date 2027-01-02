@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:06,500
+One rocket emoji: "\u{1F680}".length?
+
+2
+00:00:06,500 --> 00:00:13,920
+1 or 2? Breaks forms! 3s to guess!
+
+3
+00:00:17,133 --> 00:00:20,383
+It returns 2 — not 1!
+
+4
+00:00:20,383 --> 00:00:26,133
+JS strings count UTF-16 code units!
+
+5
+00:00:26,133 --> 00:00:29,133
+Letters=1 unit, emojis exceed 16 bits!
+
+6
+00:00:29,133 --> 00:00:38,901
+1 rocket splits into 2 surrogate halves!
+
+7
+00:00:38,917 --> 00:00:46,617
+Use [...str].length for real code points!
+
+8
+00:00:46,617 --> 00:00:53,989
+Follow Sukanta Hui • #19: {} === {}!
