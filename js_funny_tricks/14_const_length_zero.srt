@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:08,350
+const arr = [1, 2]; arr.length = 0;
+
+2
+00:00:08,350 --> 00:00:13,368
+TypeError or empty array? 3s to guess!
+
+3
+00:00:16,583 --> 00:00:20,933
+It empties the array to [] — no error!
+
+4
+00:00:20,933 --> 00:00:26,733
+const locks the pointer, not array items!
+
+5
+00:00:26,733 --> 00:00:29,933
+arr = [] crashes with a TypeError!
+
+6
+00:00:29,933 --> 00:00:38,231
+length = 0 empties every shared ref too!
+
+7
+00:00:38,233 --> 00:00:43,183
+Use Object.freeze(arr) to block edits!
+
+8
+00:00:43,183 --> 00:00:50,881
+Follow Sukanta Hui • #15: Hoisting vs TDZ!
