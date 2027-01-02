@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:06,600
+Season 2: parseInt(0.0000005) = ?
+
+2
+00:00:06,600 --> 00:00:11,184
+Does it return 0 or 5? 3s to guess!
+
+3
+00:00:14,400 --> 00:00:17,250
+It actually returns 5!
+
+4
+00:00:17,250 --> 00:00:20,500
+parseInt converts input to a string!
+
+5
+00:00:20,500 --> 00:00:27,700
+Tiny decimals become "5e-7"!
+
+6
+00:00:27,700 --> 00:00:35,616
+Reads '5', stops at 'e' → returns 5!
+
+7
+00:00:35,617 --> 00:00:42,217
+Use Math.floor/trunc for numbers!
+
+8
+00:00:42,217 --> 00:00:48,625
+Follow Sukanta Hui • #22: Safe Int!
