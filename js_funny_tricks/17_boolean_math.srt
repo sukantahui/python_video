@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,900
+Boolean math: true + true + true?
+
+2
+00:00:05,900 --> 00:00:11,064
+Error, true, or 3? 3s to guess!
+
+3
+00:00:14,267 --> 00:00:17,117
+It returns the number 3!
+
+4
+00:00:17,117 --> 00:00:24,117
+No strings → JS uses ToNumber()!
+
+5
+00:00:24,117 --> 00:00:28,617
+true becomes 1, false becomes 0!
+
+6
+00:00:28,617 --> 00:00:36,107
+1 + 1 + 1 silently equals 3!
+
+7
+00:00:36,117 --> 00:00:41,317
+Cast flags with Number() explicitly!
+
+8
+00:00:41,317 --> 00:00:48,693
+Follow Sukanta Hui • #18: rocket.length=2!
