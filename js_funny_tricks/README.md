@@ -51,6 +51,44 @@ Every trick looks funny or broken at first glance — then reveals the **exact E
 | 19 | `{ a: 1 } === { a: 1 }` is `false` | Reference identity vs value equality |
 | 20 | Making `a == 1 && a == 2 && a == 3` be `true`! | Custom `valueOf()` / `Symbol.toPrimitive` hooks |
 
+## Season 2 — 20 More Mind-Benders (`#21`–`#40`)
+
+### Series E — Numbers, Strings & Parsing Madness
+| # | Title / Hook | What Students Actually Learn |
+|---|---|---|
+| 21 | `parseInt(0.0000005)` → `5`?! | Scientific notation `"5e-7"` coerced to string first |
+| 22 | `9999999999999999 === 10000000000000000` → `true` | IEEE 754 `MAX_SAFE_INTEGER` & when to use `BigInt` |
+| 23 | `typeof (typeof 1)` → `"string"` | `typeof` always returns a lowercase type-name string |
+| 24 | `(![] + [])[+[]]` → `"f"` | How JSFuck builds strings from booleans & arrays |
+| 25 | `0 == "0"` & `0 == []`, yet `"0" == []` is `false`! | Why loose equality `==` is NOT transitive |
+
+### Series F — Arrays, Sparse Holes & Object Tricks
+| # | Title / Hook | What Students Actually Learn |
+|---|---|---|
+| 26 | `[,,,].length` → `3` | Trailing comma rule & sparse array holes |
+| 27 | `[, , ,].map(() => 1)` → `[ <3 empty items> ]` | Array methods skip uninitialized sparse slots |
+| 28 | `[1, 2] + [3, 4]` → `"1,23,4"` | `+` calls `Array.prototype.toString()` & joins strings |
+| 29 | `new Array(3)` vs `new Array("3")` | Overloaded `Array` constructor gotcha |
+| 30 | `Object.is(NaN, NaN)` vs `Object.is(+0, -0)` | `SameValue` equality vs `===` |
+
+### Series G — Functions, `this` & Async Mind-Benders
+| # | Title / Hook | What Students Actually Learn |
+|---|---|---|
+| 31 | `log(1); setTimeout(log(2), 0); log(3)` → `1, 3, 2` | Call stack finishes before timer callbacks run |
+| 32 | `Promise.resolve().then(...)` beats `setTimeout(..., 0)` | Microtask queue priority over macrotask queue |
+| 33 | `let x = 1; { log(x); let x = 2; }` → `ReferenceError` | Block-level TDZ shadows outer variable |
+| 34 | `((a, b = 2, c) => {}).length` → `1` | `Function.length` stops at the first default param |
+| 35 | `{ x: 42, f: () => this.x }.f()` → `undefined` | Arrow functions capture lexical `this`, not caller |
+
+### Series H — Deep JS Gotchas & Season 2 Finale
+| # | Title / Hook | What Students Actually Learn |
+|---|---|---|
+| 36 | `delete arr[1]` keeps `arr.length` unchanged! | `delete` creates sparse holes; use `splice()` instead |
+| 37 | `try { return 1; } finally { return 2; }` → `2` | `finally` silently overrides pending returns & throws |
+| 38 | `Math.round(-1.5)` → `-1` (NOT `-2`!) | JS rounds half-integers toward `+Infinity` |
+| 39 | `"foo" instanceof String` is `false` | Primitive values vs boxed `new String()` wrappers |
+| 40 | **Season 2 Finale:** `1 / 0 === 1 / -0` is `false`! | `+Infinity`, `-Infinity`, signed zero & `Infinity - Infinity` |
+
 ## Output Folder Layout (Zero Extra Disk Space via Hardlinks)
 After rendering, run `.\.venv\Scripts\python.exe common/organize_videos.py` to keep final outputs neatly sorted in `./videos/`:
 ```
