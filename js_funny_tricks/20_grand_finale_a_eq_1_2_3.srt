@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:06,400
+Finale #20: a==1 && a==2 && a==3?
+
+2
+00:00:06,400 --> 00:00:11,640
+Impossible or true? 3s to guess!
+
+3
+00:00:14,850 --> 00:00:18,100
+It can actually be true!
+
+4
+00:00:18,100 --> 00:00:25,350
+Object a with n=1 & custom valueOf()!
+
+5
+00:00:25,350 --> 00:00:32,700
+Loose == calls a.valueOf() every time!
+
+6
+00:00:32,700 --> 00:00:39,762
+Checks get 1, 2, then 3 → all true!
+
+7
+00:00:39,767 --> 00:00:45,667
+Strict === skips valueOf() — stay safe!
+
+8
+00:00:45,667 --> 00:00:51,959
+20/20 Complete! Follow Sukanta Hui!
